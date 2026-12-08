@@ -67,5 +67,9 @@ Combine com o Narrador; tudo isso pode ser ajustado nos campos “outros”.
 6. **Grau do personagem:** a ficha sugere pelo nível (p. 45), mas quem decide é o Narrador.
 7. **Corpo Amaldiçoado Mutante:** os núcleos não são automatizados. Sugestão: duplicar a ficha por núcleo.
 8. **Restringido:** a aba Técnica vira Estilo Marcial; técnicas passivas tiram 2 × nível da estamina máxima.
-9. **Técnicas prontas da Enciclopédia Amaldiçoada** não estão no site (o livro não está no projeto). A técnica é montada por você.
+9. **Enciclopédia Maldita 2.5.2:** só as 20 fichas de invocação (Garuda, Rika em 5 graus, Dez Sombras e quimeras) estão no catálogo. Elas usam os valores do livro (usuário nível 1, treino +2); as perícias somam o seu treino atual. As técnicas da Enciclopédia continuam sendo montadas por você.
 10. **Descanso curto:** a ficha devolve metade do PE; os dados de vida você rola e anota.
+11. **Clã Kamo:** a ficha segue o livro (+1 PV a cada nível *subido*, então N−1). A planilha modelo soma N.
+12. **Físico Controlado:** a ficha aplica o limite de +4 do livro; a planilha modelo não tem limite.
+13. **Treinamentos:** os bônus de etapas diferentes somam (ex.: Compreensão dá +1 e depois +2 em Feitiçaria/Ocultismo, total +3). Só PV, PE/estamina, Defesa, Deslocamento, Iniciativa, Acrobacia, Feitiçaria, Ocultismo, Reflexos e Fortitude entram nas contas.
+14. **Importar .xlsx (Modelo de Ficha 2.5):** sobrescreve a ficha aberta (dá para desfazer logo depois). PE da planilha é digitado à mão, então a ficha recalcula pelo livro. Habilidades de base da especialização não são duplicadas. Listas vazias na planilha não apagam as da ficha.
