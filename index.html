@@ -1,5 +1,1698 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#141414">
 <title>Ficha Feiticeiros & Maldições</title>
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0d0b14;color:#ece6f2;font:18px/1.5 system-ui,sans-serif;text-align:center;padding:20px}b{color:#8f7cff}</style></head>
-<body><main><h1>Ficha de <b>Feiticeiros & Maldições</b></h1><p>O site está sendo construído. Volte em breve.</p></main></body></html>
+<meta name="description" content="Ficha de personagem automatizada para Feiticeiros & Maldições (Livro de Regras v2.5.2): atributos, perícias, vida, PE, aptidões, feitiços com custo e assistente de equilíbrio, domínio, votos, invocações e ferramentas amaldiçoadas, com campanhas e escudo do mestre.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kaisei+Tokumin:wght@700;800&family=Yuji+Syuku&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<script>
+window.TEMA_FONTES={"jujutsu": "RocknRoll+One", "ofuda": "Shippori+Antique+B1", "noite": "Shippori+Mincho+B1:wght@800", "agua": "Zen+Antique", "chamas": "Dela+Gothic+One", "trovao": "Reggae+One", "glicinia": "Kaisei+Decol:wght@700", "pergaminho": "Zen+Old+Mincho:wght@900", "fofo": "Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@400;500;700", "yozakura": "Space+Mono:wght@400;700", "caverna": "M+PLUS+Rounded+1c:wght@500;800", "violeta": "Zen+Maru+Gothic:wght@500;700"};
+window.carregaFonte=function(t){var q=TEMA_FONTES[t];if(!q||document.getElementById('fonte-'+t))return;var l=document.createElement('link');l.id='fonte-'+t;l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+q+'&display=swap';document.head.appendChild(l)};
+try{var t=localStorage.getItem('fm-tema')||'washi',m=localStorage.getItem('fm-modo')||'';document.documentElement.setAttribute('data-tema',t);carregaFonte(t);if(t==='washi'&&m)document.documentElement.setAttribute('data-theme',m)}catch(e){}
+</script>
+<style>
+/* VOICE: ficha de mesa, direta; consulta rápida no meio do combate
+   IDEA: caderno de um feiticeiro jujutsu: papel washi, tinta sumi, faixa com ondas seigaiha, vermelho de selo
+   PICTURE: a própria ficha; cabeçalho escuro com ondas e os números vitais grandes logo abaixo
+   COLOUR and TYPE: washi #f3efe6 / sumi #141414 / vermelho #b3202a / índigo #23395b; Kaisei Tokumin (títulos em serifa de pincel) + Zen Kaku Gothic New
+   LAYOUT: abas; grade de painéis que vira uma coluna abaixo de 760px */
+:root{color-scheme:light dark;
+--bg:light-dark(#f3efe6,#0e0f12);--paper:light-dark(#fffdf8,#181a1f);--ink:light-dark(#141414,#ece8df);
+--mute:light-dark(#655f55,#a29c91);--line:light-dark(#d8d0c0,#30333a);--red:light-dark(#b3202a,#ff5a63);
+--redbg:light-dark(#f8e1e2,#3b1519);--ind:light-dark(#23395b,#8fb0e0);--field:light-dark(#fff,#111317)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+
+/* ===== TEMAS: cada tema só troca variáveis ===== */
+:root{--onred:#fff;--acc2:var(--ind);--onacc2:#fff;--hd:#141414;--hdink:#f3efe6;--hdacc:#b3202a;--hdshadow:#b3202a;--gold:#d9b45a;--frA:#141414;--frB:#2e6b4f;
+ --display:"Kaisei Tokumin",serif;--kfont:"Yuji Syuku",serif;--r1:10px;--r2:14px;--shadow:none;
+ --pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20'%3E%3Cg fill='none' stroke='white' stroke-width='1.3'%3E%3Ccircle cx='20' cy='20' r='18'/%3E%3Ccircle cx='20' cy='20' r='13'/%3E%3Ccircle cx='20' cy='20' r='8'/%3E%3Ccircle cx='0' cy='10' r='18'/%3E%3Ccircle cx='40' cy='10' r='18'/%3E%3C/g%3E%3C/svg%3E");--patsize:40px 20px;--patop:.13}
+[data-tema=washi]{--bg:light-dark(#f3efe6,#0e0f12);--paper:light-dark(#fffdf8,#181a1f);--ink:light-dark(#141414,#ece8df);--mute:light-dark(#655f55,#a29c91);--line:light-dark(#d8d0c0,#30333a);--red:light-dark(#b3202a,#ff5a63);--redbg:light-dark(#f8e1e2,#3b1519);--ind:light-dark(#23395b,#8fb0e0);--field:light-dark(#fff,#111317)}
+.tcard[data-tema=washi]{color-scheme:light}
+[data-tema=noite]{color-scheme:dark;--bg:#0b0a10;--paper:#15131c;--ink:#ece6f2;--mute:#a59fb4;--line:#2c2838;--red:#e0313f;--redbg:#3a1118;--ind:#9a7cff;--field:#0f0d15;
+ --acc2:#4b2f8f;--hd:#07060b;--hdink:#ece6f2;--hdacc:#e0313f;--hdshadow:#5c0d16;--gold:#c9c3d9;--frA:#07060b;--frB:#4a1018;--display:"Shippori Mincho B1",serif;
+ --bgimg:radial-gradient(ellipse 80% 40% at 50% -10%,#e0313f22,transparent 70%);--herobg:radial-gradient(circle at 85% 30%,#e0313f55 0 60px,#e0313f18 61px 120px,transparent 121px);
+ --pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cg fill='white'%3E%3Ccircle cx='10' cy='14' r='1.2'/%3E%3Ccircle cx='52' cy='8' r='.8'/%3E%3Ccircle cx='75' cy='40' r='1.4'/%3E%3Ccircle cx='30' cy='55' r='.9'/%3E%3Ccircle cx='62' cy='78' r='1.1'/%3E%3Ccircle cx='14' cy='82' r='.7'/%3E%3C/g%3E%3C/svg%3E");--patsize:90px 90px;--patop:.55;--hdline:linear-gradient(90deg,transparent,#e0313f,transparent);--shadow:0 1px 0 #ffffff08 inset,0 8px 24px #0006}
+[data-tema=agua]{color-scheme:light;--bg:#e9f2f9;--paper:#ffffff;--ink:#0d2238;--mute:#4f6378;--line:#c9d9e8;--red:#1f6fb2;--redbg:#dcecf8;--ind:#0f3a63;--field:#f7fbfe;
+ --acc2:#0f3a63;--hd:#0f3a63;--hdink:#eef6fd;--hdacc:#7fc4e8;--hdshadow:#061a2e;--gold:#9fd3f0;--frA:#0f3a63;--frB:#5aa6d8;--display:"Zen Antique",serif;--r1:14px;--r2:20px;
+ --pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20'%3E%3Cg fill='none' stroke='white' stroke-width='1.3'%3E%3Ccircle cx='20' cy='20' r='18'/%3E%3Ccircle cx='20' cy='20' r='13'/%3E%3Ccircle cx='20' cy='20' r='8'/%3E%3Ccircle cx='0' cy='10' r='18'/%3E%3Ccircle cx='40' cy='10' r='18'/%3E%3C/g%3E%3C/svg%3E");--patop:.22;--hdline:#7fc4e8;--shadow:0 6px 18px #0f3a6312}
+[data-tema=chamas]{color-scheme:dark;--bg:#140d09;--paper:#1f1510;--ink:#fbeee0;--mute:#c4a58c;--line:#3d2a1e;--red:#ff6a1a;--redbg:#3d1a08;--ind:#ffb21e;--field:#170f0b;--onred:#1a0a02;
+ --acc2:#ffb21e;--onacc2:#1a0a02;--hd:#1a0703;--hdink:#fff1e0;--hdacc:#ffb21e;--hdshadow:#b3200a;--gold:#ffcf5a;--frA:#c0260b;--frB:#ffb21e;--display:"Dela Gothic One",sans-serif;
+ --bgimg:linear-gradient(180deg,#ff6a1a14,transparent 400px);--herobg:linear-gradient(0deg,#ff6a1a55,transparent 70%);
+ --pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='48'%3E%3Cpath d='M6 48C-2 34 14 26 6 12 4 8 6 3 8 0M18 48C10 34 26 26 18 12 16 8 18 3 20 0' fill='none' stroke='%23ffb21e' stroke-width='1.6'/%3E%3C/svg%3E");--patsize:24px 48px;--patop:.25;--hdline:linear-gradient(90deg,#c0260b,#ff6a1a,#ffcf5a,#ff6a1a,#c0260b);--shadow:0 8px 24px #0007}
+[data-tema=trovao]{color-scheme:light;--bg:#fbf6df;--paper:#fffdf3;--ink:#1d1806;--mute:#6a5f3a;--line:#e3d7a6;--red:#e0a800;--redbg:#fbefc0;--ind:#c46a00;--field:#ffffff;--onred:#1d1806;
+ --acc2:#1d1806;--onacc2:#ffd23f;--hd:#16130a;--hdink:#fff7d6;--hdacc:#ffd23f;--hdshadow:#8a6400;--gold:#ffd23f;--frA:#ffd23f;--frB:#e07b00;--display:"Reggae One",sans-serif;--r1:4px;--r2:6px;
+ --pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='28'%3E%3Cpath d='M0 28 16 0 32 28Z' fill='%23ffd23f'/%3E%3C/svg%3E");--patsize:32px 28px;--patop:.12;--hdline:repeating-linear-gradient(135deg,#ffd23f 0 10px,#16130a 10px 20px);--shadow:3px 3px 0 #1d180614}
+[data-tema=glicinia]{color-scheme:light;--bg:#f3eefa;--paper:#fffdff;--ink:#2a1f3d;--mute:#6c5f82;--line:#ddd0ee;--red:#8b4fc4;--redbg:#efe3fb;--ind:#4a3a8c;--field:#ffffff;
+ --acc2:#4a3a8c;--hd:#2a1f3d;--hdink:#f6effd;--hdacc:#d6b4f0;--hdshadow:#120a20;--gold:#d6b4f0;--frA:#5b3a8c;--frB:#c9a3ee;--display:"Kaisei Decol",serif;--r1:16px;--r2:22px;
+ --bgimg:radial-gradient(circle at 100% 0,#c9a3ee33,transparent 40%);
+ --pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30'%3E%3Cg fill='none' stroke='white' stroke-width='1.1'%3E%3Ccircle cx='0' cy='0' r='15'/%3E%3Ccircle cx='30' cy='0' r='15'/%3E%3Ccircle cx='0' cy='30' r='15'/%3E%3Ccircle cx='30' cy='30' r='15'/%3E%3Ccircle cx='15' cy='15' r='15'/%3E%3C/g%3E%3C/svg%3E");--patsize:30px 30px;--patop:.16;--hdline:linear-gradient(90deg,#8b4fc4,#d6b4f0,#8b4fc4);--shadow:0 6px 20px #4a3a8c14}
+[data-tema=pergaminho]{color-scheme:light;--bg:#e9dcbc;--paper:#f6ecd2;--ink:#33230f;--mute:#6e5a3c;--line:#d2bf94;--red:#8c2f1c;--redbg:#f0d9c4;--ind:#3e5a3a;--field:#fbf4e1;
+ --acc2:#3e5a3a;--hd:#33230f;--hdink:#f6ecd2;--hdacc:#d9a441;--hdshadow:#8c2f1c;--gold:#c89b3c;--frA:#3e5a3a;--frB:#8c2f1c;--display:"Zen Old Mincho",serif;--r1:3px;--r2:4px;
+ --bgimg:radial-gradient(ellipse at center,transparent 55%,#a0805033);
+ --pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='42' height='48'%3E%3Cpath d='M21 0 42 12V36L21 48 0 36V12Z' fill='none' stroke='white' stroke-width='1.2'/%3E%3C/svg%3E");--patsize:42px 48px;--patop:.12;--hdline:#c89b3c;--vitline:#8c2f1c;--shadow:0 1px 0 #fff8 inset,0 2px 6px #6e5a3c22}
+[data-tema=contraste]{color-scheme:dark;--bg:#000;--paper:#000;--ink:#fff;--mute:#e6e6e6;--line:#fff;--red:#ffe14d;--redbg:#332b00;--ind:#7fd4ff;--field:#000;--onred:#000;
+ --acc2:#7fd4ff;--onacc2:#000;--hd:#000;--hdink:#fff;--hdacc:#ffe14d;--hdshadow:#000;--gold:#ffe14d;--frA:#000;--frB:#fff;--display:"Zen Kaku Gothic New",sans-serif;--pat:none;--patop:0;--hdline:#ffe14d}
+[data-tema=contraste] h1,[data-tema=contraste] h2,[data-tema=contraste] h3{font-weight:700}
+[data-tema=contraste] .p,[data-tema=contraste] .hab,[data-tema=contraste] input,[data-tema=contraste] select{border-width:2px}
+[data-tema=fofo]{color-scheme:light;--bg:#fff0f6;--paper:#fffafc;--ink:#4a2238;--mute:#8a5a74;--line:#f7cfe0;--red:#c9307a;--redbg:#ffe3ef;--ind:#7f5bd0;--field:#ffffff;
+ --acc2:#7f5bd0;--hd:#ffd9ea;--hdink:#5a2340;--hdacc:#e75a9a;--hdshadow:#ffffff;--gold:#ff8fbf;--frA:#ffc2dc;--frB:#ffffff;--display:"Mochiy Pop One",sans-serif;--body:"Zen Maru Gothic";--r1:20px;--r2:28px;
+ --bgimg:radial-gradient(#ffc2dc 1.6px,transparent 1.8px) 0 0/24px 24px;--herobg:linear-gradient(135deg,#ffd9ea,#ffe9f3 50%,#efe4ff);
+ --pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Ccircle cx='18.0' cy='15.6' r='4.2' fill='%23ff8fbf'/%3E%3Ccircle cx='22.2' cy='18.6' r='4.2' fill='%23ff8fbf'/%3E%3Ccircle cx='20.6' cy='23.6' r='4.2' fill='%23ff8fbf'/%3E%3Ccircle cx='15.4' cy='23.6' r='4.2' fill='%23ff8fbf'/%3E%3Ccircle cx='13.8' cy='18.6' r='4.2' fill='%23ff8fbf'/%3E%3Ccircle cx='18' cy='20' r='2.9' fill='%23ffe27a'/%3E%3Cpolygon points='62.0,10.0 63.5,13.9 67.7,14.1 64.5,16.8 65.5,20.9 62.0,18.6 58.5,20.9 59.5,16.8 56.3,14.1 60.5,13.9' fill='%23ffd35c'/%3E%3Ccircle cx='70.0' cy='62.6' r='3.2' fill='%23ffffff'/%3E%3Ccircle cx='73.2' cy='65.0' r='3.2' fill='%23ffffff'/%3E%3Ccircle cx='72.0' cy='68.7' r='3.2' fill='%23ffffff'/%3E%3Ccircle cx='68.0' cy='68.7' r='3.2' fill='%23ffffff'/%3E%3Ccircle cx='66.8' cy='65.0' r='3.2' fill='%23ffffff'/%3E%3Ccircle cx='70' cy='66' r='2.2' fill='%23ff8fbf'/%3E%3Cpolygon points='24.0,65.5 25.2,68.4 28.3,68.6 25.9,70.6 26.6,73.6 24.0,72.0 21.4,73.6 22.1,70.6 19.7,68.6 22.8,68.4' fill='%23c7a8ff'/%3E%3Cpolygon points='88.0,37.0 88.8,38.9 90.9,39.1 89.2,40.4 89.8,42.4 88.0,41.3 86.2,42.4 86.8,40.4 85.1,39.1 87.2,38.9' fill='%23ff8fbf'/%3E%3Ccircle cx='44' cy='44' r='1.8' fill='%23ffffff'/%3E%3Ccircle cx='46' cy='86' r='1.5' fill='%23ffd35c'/%3E%3C/svg%3E");--patsize:96px 96px;--patop:.95;--hdline:repeating-linear-gradient(90deg,#ff8fbf 0 10px,transparent 10px 16px);--shadow:0 4px 0 #f7cfe0}
+[data-tema=fofo] .p{border:2px dashed #f5b3cf}
+[data-tema=fofo] .p>h2::before{content:"✿";width:auto;height:auto;background:none;color:#e75a9a;font-size:1em}
+[data-tema=fofo] .bar{height:10px;border-radius:999px}
+[data-tema=fofo] .bar i{background-image:repeating-linear-gradient(45deg,#ffffff66 0 6px,transparent 6px 12px);border-radius:999px}
+[data-tema=fofo] .frame .tsuba{background:#fff;border-color:#ff8fbf;box-shadow:none;display:grid;place-items:center}
+[data-tema=fofo] .frame .tsuba::before{content:"✿";color:#e75a9a;font-size:18px;line-height:1}
+[data-tema=fofo] .hkanji{color:#ff8fbf;opacity:.35}
+[data-tema=fofo] .hero h2::after{content:" ✧";color:#ffd35c;text-shadow:none}
+[data-tema=fofo] header::before{opacity:.5}
+[data-tema=fofo] .hero::after{opacity:.4}
+[data-tema=fofo] .chars button,[data-tema=fofo] .chars select{background:#ffffffb3}
+[data-tema=fofo] .brand p,[data-tema=fofo] #status{opacity:1;background:#ffffffb3;border-radius:999px;padding:1px 8px;display:inline-block}
+[data-tema=fofo] .plate small{color:#c9307a}
+[data-tema=fofo]{--vitline:#e9a3c4}
+[data-tema=fofo] .seal{border-radius:40% 60% 55% 45%/50% 45% 55% 50%}
+[data-tema=yozakura]{color-scheme:dark;--bg:#0b090c;--paper:#120e13;--ink:#ffd9ea;--mute:#c48aa8;--line:#5a2d47;--red:#ff7ab6;--redbg:#3a1029;--ind:#c9a3ff;--field:#0b090c;--onred:#1a0612;
+ --acc2:#c9a3ff;--onacc2:#0b090c;--hd:#2a1023;--hdink:#ffe3f0;--hdacc:#ff7ab6;--hdshadow:#ff3d9a55;--gold:#ff9fcb;--frA:#3a1530;--frB:#120e13;--display:"Space Mono",monospace;--body:"Space Mono";--r1:12px;--r2:16px;
+ --bgimg:radial-gradient(ellipse 90% 50% at 50% -10%,#ff7ab61f,transparent 70%);--herobg:linear-gradient(180deg,#3b1734,#1c0b19);
+ --pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Crect x='17' y='16' width='3' height='3' fill='%23ff7ab6'/%3E%3Crect x='20' y='16' width='3' height='3' fill='%23ff7ab6'/%3E%3Crect x='26' y='16' width='3' height='3' fill='%23ff7ab6'/%3E%3Crect x='29' y='16' width='3' height='3' fill='%23ff7ab6'/%3E%3Crect x='14' y='19' width='3' height='3' fill='%23ff7ab6'/%3E%3Crect x='17' y='19' width='3' height='3' fill='%23ff7ab6'/%3E%3Crect x='20' y='19' width='3' height='3' fill='%23ff7ab6'/%3E%3Crect x='23' y='19' width='3' height='3' fill='%23ff7ab6'/%3E%3Crect x='26' y='19' width='3' height='3' fill='%23ff7ab6'/%3E%3Crect x='29' y='19' width='3' height='3' fill='%23ff7ab6'/%3E%3Crect x='32' y='19' width='3' height='3' fill='%23ff7ab6'/%3E%3Crect x='14' y='22' width='3' height='3' fill='%23ff7ab6'/%3E%3Crect x='17' y='22' width='3' height='3' fill='%23ff7ab6'/%3E%3Crect x='20' y='22' width='3' height='3' fill='%23ff7ab6'/%3E%3Crect x='23' y='22' width='3' height='3' fill='%23ff7ab6'/%3E%3Crect x='26' y='22' width='3' height='3' fill='%23ff7ab6'/%3E%3Crect x='29' y='22' width='3' height='3' fill='%23ff7ab6'/%3E%3Crect x='32' y='22' width='3' height='3' fill='%23ff7ab6'/%3E%3Crect x='17' y='25' width='3' height='3' fill='%23ff7ab6'/%3E%3Crect x='20' y='25' width='3' height='3' fill='%23ff7ab6'/%3E%3Crect x='23' y='25' width='3' height='3' fill='%23ff7ab6'/%3E%3Crect x='26' y='25' width='3' height='3' fill='%23ff7ab6'/%3E%3Crect x='29' y='25' width='3' height='3' fill='%23ff7ab6'/%3E%3Crect x='20' y='28' width='3' height='3' fill='%23ff7ab6'/%3E%3Crect x='23' y='28' width='3' height='3' fill='%23ff7ab6'/%3E%3Crect x='26' y='28' width='3' height='3' fill='%23ff7ab6'/%3E%3Crect x='23' y='31' width='3' height='3' fill='%23ff7ab6'/%3E%3Crect x='84' y='74' width='2' height='2' fill='%23ff9fcb'/%3E%3Crect x='86' y='74' width='2' height='2' fill='%23ff9fcb'/%3E%3Crect x='90' y='74' width='2' height='2' fill='%23ff9fcb'/%3E%3Crect x='92' y='74' width='2' height='2' fill='%23ff9fcb'/%3E%3Crect x='82' y='76' width='2' height='2' fill='%23ff9fcb'/%3E%3Crect x='84' y='76' width='2' height='2' fill='%23ff9fcb'/%3E%3Crect x='86' y='76' width='2' height='2' fill='%23ff9fcb'/%3E%3Crect x='88' y='76' width='2' height='2' fill='%23ff9fcb'/%3E%3Crect x='90' y='76' width='2' height='2' fill='%23ff9fcb'/%3E%3Crect x='92' y='76' width='2' height='2' fill='%23ff9fcb'/%3E%3Crect x='94' y='76' width='2' height='2' fill='%23ff9fcb'/%3E%3Crect x='82' y='78' width='2' height='2' fill='%23ff9fcb'/%3E%3Crect x='84' y='78' width='2' height='2' fill='%23ff9fcb'/%3E%3Crect x='86' y='78' width='2' height='2' fill='%23ff9fcb'/%3E%3Crect x='88' y='78' width='2' height='2' fill='%23ff9fcb'/%3E%3Crect x='90' y='78' width='2' height='2' fill='%23ff9fcb'/%3E%3Crect x='92' y='78' width='2' height='2' fill='%23ff9fcb'/%3E%3Crect x='94' y='78' width='2' height='2' fill='%23ff9fcb'/%3E%3Crect x='84' y='80' width='2' height='2' fill='%23ff9fcb'/%3E%3Crect x='86' y='80' width='2' height='2' fill='%23ff9fcb'/%3E%3Crect x='88' y='80' width='2' height='2' fill='%23ff9fcb'/%3E%3Crect x='90' y='80' width='2' height='2' fill='%23ff9fcb'/%3E%3Crect x='92' y='80' width='2' height='2' fill='%23ff9fcb'/%3E%3Crect x='86' y='82' width='2' height='2' fill='%23ff9fcb'/%3E%3Crect x='88' y='82' width='2' height='2' fill='%23ff9fcb'/%3E%3Crect x='90' y='82' width='2' height='2' fill='%23ff9fcb'/%3E%3Crect x='88' y='84' width='2' height='2' fill='%23ff9fcb'/%3E%3Ccircle cx='82.9' cy='24.0' r='2.6' fill='%23fff4fa'/%3E%3Ccircle cx='80.9' cy='26.7' r='2.6' fill='%23fff4fa'/%3E%3Ccircle cx='77.7' cy='25.7' r='2.6' fill='%23fff4fa'/%3E%3Ccircle cx='77.7' cy='22.3' r='2.6' fill='%23fff4fa'/%3E%3Ccircle cx='80.9' cy='21.3' r='2.6' fill='%23fff4fa'/%3E%3Ccircle cx='80' cy='24' r='2.1' fill='%23ffd76a'/%3E%3Ccircle cx='28.4' cy='88.0' r='2.2' fill='%23fff4fa'/%3E%3Ccircle cx='26.7' cy='90.3' r='2.2' fill='%23fff4fa'/%3E%3Ccircle cx='24.0' cy='89.4' r='2.2' fill='%23fff4fa'/%3E%3Ccircle cx='24.0' cy='86.6' r='2.2' fill='%23fff4fa'/%3E%3Ccircle cx='26.7' cy='85.7' r='2.2' fill='%23fff4fa'/%3E%3Ccircle cx='26' cy='88' r='1.8' fill='%23ffd76a'/%3E%3Ccircle cx='56' cy='54' r='1.2' fill='%23ff9fcb'/%3E%3Ccircle cx='104' cy='106' r='1' fill='%23fff'/%3E%3Ccircle cx='8' cy='60' r='1' fill='%23ff7ab6'/%3E%3C/svg%3E");--patsize:120px 120px;--patop:.5;--hdline:repeating-linear-gradient(90deg,#ff7ab6 0 8px,transparent 8px 14px);--shadow:0 0 0 1px #ff7ab626,0 0 22px #ff4fa040;--vitline:#6b2a52}
+[data-tema=yozakura] body{font-size:15px;letter-spacing:-.01em}
+[data-tema=yozakura] .p{border:2px solid #ff8ec4cc}
+[data-tema=yozakura] .p>h2{border-bottom:1px dashed #ff8ec466;padding-bottom:8px;text-shadow:0 0 10px #ff4fa080}
+[data-tema=yozakura] .p>h2::before{content:">_";width:auto;height:auto;background:none;color:#ff7ab6;font-size:.9em;letter-spacing:-.05em}
+[data-tema=yozakura] .brand h1,[data-tema=yozakura] .hero h2{text-shadow:0 0 12px #ff4fa0aa,2px 2px 0 #ff3d9a55}
+[data-tema=yozakura] button,[data-tema=yozakura] .tbtn{border-radius:8px}
+[data-tema=yozakura] button.pri,[data-tema=yozakura] .tbtn{box-shadow:0 0 12px #ff4fa066}
+[data-tema=yozakura] input:focus,[data-tema=yozakura] select:focus,[data-tema=yozakura] textarea:focus{box-shadow:0 0 0 2px #ff7ab655,0 0 14px #ff4fa055}
+[data-tema=yozakura] .bar{height:10px;border-radius:2px}
+[data-tema=yozakura] .bar i{background-image:repeating-linear-gradient(90deg,#0b090c55 0 2px,transparent 2px 8px);border-radius:2px;box-shadow:0 0 10px #ff4fa0aa}
+[data-tema=yozakura] .frame .tsuba{background:#120e13;border-color:#ff7ab6;box-shadow:0 0 8px #ff4fa080;display:grid;place-items:center;border-radius:4px}
+[data-tema=yozakura] .frame .tsuba::before{content:"♥";color:#ff7ab6;font-size:15px;line-height:1}
+[data-tema=yozakura] .hkanji{color:#ff7ab6;opacity:.22;text-shadow:0 0 18px #ff4fa0}
+[data-tema=yozakura] .hero h2::after{content:" ♥";color:#ff7ab6}
+[data-tema=yozakura] header::before{opacity:.35}
+[data-tema=yozakura] .hero::after{opacity:.35}
+[data-tema=yozakura] .hero{box-shadow:0 0 26px #ff4fa04d}
+[data-tema=yozakura] .chars button,[data-tema=yozakura] .chars select{background:#0b090cb3}
+[data-tema=yozakura] .brand p,[data-tema=yozakura] #status{opacity:1;background:#0b090cb3;border-radius:6px;padding:1px 8px;display:inline-block}
+[data-tema=yozakura] .plate small{color:#ff9fcb}
+[data-tema=yozakura] .seal{border-radius:6px}
+[data-tema=caverna]{color-scheme:dark;--bg:#040a14;--paper:#0a1624;--ink:#d8f6ff;--mute:#82a9c0;--line:#18374d;--red:#3fe0ff;--redbg:#06293a;--ind:#8fb4ff;--field:#06101b;--onred:#021018;
+ --acc2:#ffd86b;--onacc2:#1a1400;--hd:#051322;--hdink:#dff8ff;--hdacc:#3fe0ff;--hdshadow:#0a6c8a;--gold:#8ff0ff;--frA:#08324a;--frB:#0a1624;--display:"M PLUS Rounded 1c",sans-serif;--r1:14px;--r2:20px;
+ --bgimg:radial-gradient(ellipse 120% 55% at 50% 112%,#0e5a7a66,transparent 62%);
+ --herobg:linear-gradient(180deg,#05101e,#0a2c43 70%,#0f5a73);
+ --pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cpath d='M20 17 L21.25 20.75 L25 22 L21.25 23.25 L20 27 L18.75 23.25 L15 22 L18.75 20.75Z' fill='%239ff6ff'/%3E%3Cpath d='M100 66.5 L100.875 69.125 L103.5 70 L100.875 70.875 L100 73.5 L99.125 70.875 L96.5 70 L99.125 69.125Z' fill='%239ff6ff'/%3E%3Cellipse cx='64.0' cy='100.0' rx='2.2' ry='2.2' fill='none' stroke='%237ff3ff' stroke-width='1'/%3E%3Cellipse cx='67.8' cy='102.8' rx='2.2' ry='2.2' fill='none' stroke='%237ff3ff' stroke-width='1'/%3E%3Cellipse cx='66.4' cy='107.2' rx='2.2' ry='2.2' fill='none' stroke='%237ff3ff' stroke-width='1'/%3E%3Cellipse cx='61.6' cy='107.2' rx='2.2' ry='2.2' fill='none' stroke='%237ff3ff' stroke-width='1'/%3E%3Cellipse cx='60.2' cy='102.8' rx='2.2' ry='2.2' fill='none' stroke='%237ff3ff' stroke-width='1'/%3E%3Cline x1='64' y1='108' x2='64' y2='116.8' stroke='%237ff3ff' stroke-width='1'/%3E%3Ccircle cx='46' cy='40' r='1.1' fill='%23cfffff'/%3E%3Ccircle cx='120' cy='24' r='0.9' fill='%23cfffff'/%3E%3Ccircle cx='8' cy='84' r='0.8' fill='%23cfffff'/%3E%3Ccircle cx='84' cy='10' r='0.7' fill='%23cfffff'/%3E%3Ccircle cx='30' cy='120' r='1.6' fill='%23ffe27a'/%3E%3Ccircle cx='118' cy='116' r='1.3' fill='%23ffe27a'/%3E%3Ccircle cx='76' cy='54' r='1.2' fill='%23ffe27a'/%3E%3C/svg%3E");--patsize:140px 140px;--patop:.6;--hdline:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='16'%3E%3Cpath d='M0 9 Q15 1 30 9 T60 9 T90 9 T120 9 V16 H0Z' fill='%233fe0ff' fill-opacity='.55'/%3E%3Cpath d='M0 12 Q15 5 30 12 T60 12 T90 12 T120 12 V16 H0Z' fill='%230b6f8f'/%3E%3C/svg%3E") repeat-x 0 0/120px 16px;--shadow:0 0 0 1px #3fe0ff14,0 10px 30px #0008,0 0 24px #3fe0ff14;--vitline:#155a74}
+[data-tema=caverna] header::after{height:16px;animation:cdOnda 6s linear infinite}
+[data-tema=caverna] .tprev::after{height:8px;background-size:60px 8px}
+@keyframes cdOnda{to{background-position-x:120px}}
+@keyframes cdBrilho{0%{opacity:.35}50%{opacity:.75}100%{opacity:.35}}
+@keyframes cdCorre{to{background-position-x:24px}}
+@keyframes cdCai{to{background-position:0 0,0 0}}
+[data-tema=caverna] header::before,[data-tema=caverna] .hero::after{animation:cdBrilho 7s ease-in-out infinite}
+[data-tema=caverna] .p{border:1px solid #1d4a63;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20'%3E%3Cg fill='none' stroke='%233fe0ff' stroke-opacity='.16' stroke-width='1.2'%3E%3Ccircle cx='20' cy='20' r='18'/%3E%3Ccircle cx='20' cy='20' r='12'/%3E%3Ccircle cx='20' cy='20' r='6'/%3E%3Ccircle cx='0' cy='10' r='18'/%3E%3Ccircle cx='40' cy='10' r='18'/%3E%3C/g%3E%3C/svg%3E") repeat-x bottom left/40px 20px}
+[data-tema=caverna] .p>h2{padding-bottom:9px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='8'%3E%3Cpath d='M0 4 Q10 0 20 4 T40 4' fill='none' stroke='%233fe0ff' stroke-opacity='.55' stroke-width='1.4'/%3E%3C/svg%3E") repeat-x bottom left/40px 8px;text-shadow:0 0 12px #3fe0ff66}
+[data-tema=caverna] .p>h2::before{content:"≋";width:auto;height:auto;background:none;color:#3fe0ff;font-size:1.05em;text-shadow:0 0 10px #3fe0ff}
+[data-tema=caverna] .brand h1,[data-tema=caverna] .hero h2{text-shadow:0 0 16px #3fe0ff88,2px 2px 0 #0a6c8a}
+[data-tema=caverna] .hero{border-color:#2aa9c9;box-shadow:0 0 30px #3fe0ff26,inset 0 -40px 60px #3fe0ff14}
+[data-tema=caverna] .hero h2::after{content:" ✦";color:#ffd86b;text-shadow:0 0 12px #ffd86b}
+[data-tema=caverna] button.pri,[data-tema=caverna] .tbtn{box-shadow:0 0 14px #3fe0ff55}
+[data-tema=caverna] input:focus,[data-tema=caverna] select:focus,[data-tema=caverna] textarea:focus{box-shadow:0 0 0 2px #3fe0ff44,0 0 16px #3fe0ff44}
+[data-tema=caverna] .bar{height:10px;border-radius:999px;background:#0b2233}
+[data-tema=caverna] .bar i{border-radius:999px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='10'%3E%3Cpath d='M0 5 Q6 1 12 5 T24 5' fill='none' stroke='%23ffffff' stroke-opacity='.45' stroke-width='1.6'/%3E%3C/svg%3E");background-size:24px 10px;animation:cdCorre 1.6s linear infinite;box-shadow:0 0 12px #3fe0ff77}
+[data-tema=caverna] .frame .tsuba{background:#0a1624;border-color:#3fe0ff;box-shadow:0 0 10px #3fe0ff88;display:grid;place-items:center;border-radius:50%}
+[data-tema=caverna] .frame .tsuba::before{content:"≋";color:#7ff3ff;font-size:15px;line-height:1}
+[data-tema=caverna] .hkanji{color:#7ff3ff;opacity:.18;text-shadow:0 0 24px #3fe0ff}
+[data-tema=caverna] .chars button,[data-tema=caverna] .chars select{background:#040a14b3}
+[data-tema=caverna] .brand p,[data-tema=caverna] #status{opacity:1;background:#040a14b3;border-radius:999px;padding:1px 8px;display:inline-block}
+[data-tema=caverna] .seal{border-radius:50%;box-shadow:0 0 10px #3fe0ff55}
+[data-tema=caverna] .plate small{color:#7ff3ff}
+@media (prefers-reduced-motion:reduce){[data-tema=caverna] *,[data-tema=caverna] *::before,[data-tema=caverna] *::after{animation:none!important}}
+[data-tema=violeta]{color-scheme:dark;--bg:#030305;--paper:#111114;--ink:#ece6ff;--mute:#a49cc7;--line:#2a2640;--red:#7c5ce0;--redbg:#251c4a;--ind:#c9b8ff;--field:#0b0a14;--onred:#fff;
+ --acc2:#c9b8ff;--onacc2:#140f2e;--hd:#08070f;--hdink:#f1ecff;--hdacc:#b49cf5;--hdshadow:#3b2a8a;--gold:#c9b8ff;--frA:#1f1868;--frB:#111114;--display:"Zen Maru Gothic",sans-serif;--r1:12px;--r2:18px;
+ --bgimg:radial-gradient(ellipse 90% 60% at 80% -10%,#3b2a8a40,transparent 65%);--herobg:linear-gradient(160deg,#07061a,#141048 60%,#1f1868);
+ --pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23d9ccff' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23d9ccff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cellipse cx='120' cy='96' rx='16' ry='6' fill='%231a1550'/%3E%3Cpath d='M120 96 L134 92' stroke='%23030305' stroke-width='1.4'/%3E%3Cellipse cx='16' cy='60' rx='12' ry='4.5' fill='%231a1550'/%3E%3Cpath d='M70 8 L118 44' stroke='url(%23g)' stroke-width='1.3'/%3E%3Cpath d='M119 40 L120.1 43.9 L124 45 L120.1 46.1 L119 50 L117.9 46.1 L114 45 L117.9 43.9Z' fill='%23efe8ff'/%3E%3Cpolygon points='30.0,29.0 31.3,32.2 34.8,32.5 32.1,34.7 32.9,38.0 30.0,36.2 27.1,38.0 27.9,34.7 25.2,32.5 28.7,32.2' fill='%23d9ccff'/%3E%3Cpath d='M140 106 L140.88 109.12 L144 110 L140.88 110.88 L140 114 L139.12 110.88 L136 110 L139.12 109.12Z' fill='%23c9b8ff'/%3E%3Cpolygon points='96.0,128.5 96.9,130.7 99.3,130.9 97.5,132.5 98.1,134.8 96.0,133.6 93.9,134.8 94.5,132.5 92.7,130.9 95.1,130.7' fill='%23b49cf5'/%3E%3Cg fill='none' stroke='%23b49cf5' stroke-width='1.1'%3E%3Cpath d='M44 112 C41 108 41 104 44 101 C47 104 47 108 44 112Z'/%3E%3Cpath d='M44 112 C38 110 35 106 35 103 C39 104 42 107 44 112Z'/%3E%3Cpath d='M44 112 C50 110 53 106 53 103 C49 104 46 107 44 112Z'/%3E%3Cpath d='M33 113 Q44 117 55 113'/%3E%3C/g%3E%3Ccircle cx='12' cy='80' r='0.9' fill='%23fff'/%3E%3Ccircle cx='84' cy='82' r='1.1' fill='%23d9ccff'/%3E%3Ccircle cx='150' cy='20' r='0.8' fill='%23fff'/%3E%3Ccircle cx='124' cy='150' r='0.9' fill='%23fff'/%3E%3Ccircle cx='60' cy='58' r='0.7' fill='%23c9b8ff'/%3E%3Ccircle cx='20' cy='150' r='1' fill='%23d9ccff'/%3E%3C/svg%3E");--patsize:160px 160px;--patop:.75;--hdline:linear-gradient(90deg,transparent,#6f52d9,#c9b8ff,#6f52d9,transparent);--shadow:0 0 0 1px #8f6cf01a,0 12px 30px #0009;--vitline:#3a2f6e}
+[data-tema=violeta] .p{border:1px solid #2f2a4d}
+[data-tema=violeta] .p>h2::before{content:"✦";width:auto;height:auto;background:none;color:#c9b8ff;font-size:.9em;text-shadow:0 0 10px #c9b8ffaa}
+[data-tema=violeta] .brand h1,[data-tema=violeta] .hero h2{text-shadow:0 0 18px #8f6cf099,2px 2px 0 #3b2a8a}
+[data-tema=violeta] .brand h1 .amp,[data-tema=violeta] .hero h2 .amp{color:#c9b8ff}
+[data-tema=violeta] .hero{border-color:#6f52d9;box-shadow:0 0 34px #8f6cf033}
+[data-tema=violeta] .hero h2::after{content:" ✦";color:#c9b8ff;text-shadow:0 0 14px #b49cf5}
+[data-tema=violeta] header::before,[data-tema=violeta] .hero::after{animation:cdBrilho 6s ease-in-out infinite}
+[data-tema=violeta] .tag,[data-tema=violeta] .chip{border-color:#6f52d9;color:#c9b8ff}
+[data-tema=violeta] .seal{background:#7c5ce0;color:#fff}
+[data-tema=violeta] button.pri,[data-tema=violeta] .tbtn{box-shadow:0 0 14px #8f6cf066}
+[data-tema=violeta] input:focus,[data-tema=violeta] select:focus,[data-tema=violeta] textarea:focus{box-shadow:0 0 0 2px #8f6cf055,0 0 16px #8f6cf044}
+[data-tema=violeta] .bar{height:9px;border-radius:999px;background:#1d1936}
+[data-tema=violeta] .bar i{border-radius:999px;background-image:linear-gradient(90deg,#6f52d9,#b49cf5);box-shadow:0 0 10px #8f6cf088}
+[data-tema=violeta] .frame .tsuba{background:#111114;border-color:#c9b8ff;box-shadow:0 0 10px #c9b8ff66;display:grid;place-items:center;border-radius:50%}
+[data-tema=violeta] .frame .tsuba::before{content:"★";color:#c9b8ff;font-size:14px;line-height:1}
+[data-tema=violeta] .hkanji{color:#c9b8ff;opacity:.16;text-shadow:0 0 24px #8f6cf0}
+[data-tema=violeta] .chars button,[data-tema=violeta] .chars select{background:#07060fb3}
+[data-tema=violeta] .brand p,[data-tema=violeta] #status{opacity:1;background:#07060fb3;border-radius:999px;padding:1px 8px;display:inline-block}
+[data-tema=violeta] .seal{border-radius:50%;box-shadow:0 0 10px #8f6cf055}
+[data-tema=violeta] .plate small{color:#c9b8ff}
+@media (prefers-reduced-motion:reduce){[data-tema=violeta] *,[data-tema=violeta] *::before,[data-tema=violeta] *::after{animation:none!important}}
+[data-tema=trovao] .p{border:2px solid var(--ink)}
+[data-tema=contraste] .hkanji,[data-tema=contraste] .kanji{display:none}
+[data-tema=pergaminho] .p{border-style:double;border-width:3px}
+/* aba Temas */
+.themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.tcard{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;border-radius:14px;overflow:hidden;background:var(--paper);color:var(--ink);border:2px solid var(--line);transition:transform .15s,box-shadow .15s}
+.tcard:hover{transform:translateY(-3px);box-shadow:0 10px 24px #0003}
+.tcard:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.tcard.on{border-color:var(--red);box-shadow:0 0 0 2px var(--red)}
+.tprev{position:relative;height:96px;background:var(--hd) var(--herobg,none);color:var(--hdink);padding:12px 14px;overflow:hidden}
+.tprev::before{content:"";position:absolute;inset:0;background-image:var(--pat);background-size:var(--patsize);opacity:var(--patop)}
+.tprev::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--hdline,transparent)}
+.tprev b{position:relative;display:block;font:800 22px/1.05 var(--display);text-transform:uppercase;text-shadow:2px 2px 0 var(--hdshadow)}
+.tprev i{position:absolute;right:12px;top:6px;font:44px/1 var(--kfont);font-style:normal;color:var(--hdacc);opacity:.6}
+.tbody{background:var(--bg) var(--bgimg,none);padding:12px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.tmini{background:var(--paper);border:1px solid var(--line);border-radius:var(--r1);padding:8px 10px;display:flex;align-items:center;gap:10px}
+.tmini .big{font:800 24px/1 var(--display)}
+.tmini .bar{flex:1;margin:0}
+.tsw{display:flex;gap:6px}.tsw span{width:20px;height:20px;border-radius:50%;border:1px solid #0003}
+.tbtn{align-self:flex-start;background:var(--red);color:var(--onred);border-radius:6px;padding:4px 10px;font-size:13px;font-weight:700}
+.tname{font-weight:700;color:var(--ink)}.tdesc{font-size:13px;color:var(--mute)}
+
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg) var(--bgimg,none) fixed;color:var(--ink);font:16px/1.5 var(--body,"Zen Kaku Gothic New"),system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--display),serif;font-weight:800;line-height:1.05;margin:0}
+h2{font-size:20px;margin-bottom:10px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+h2 small{font-family:var(--body,"Zen Kaku Gothic New");font-size:13px;color:var(--mute);font-weight:500}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{background:var(--field);border:1px solid var(--line);border-radius:6px;padding:6px 8px;font-size:16px;width:100%}
+textarea{min-height:90px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible,summary:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--red);padding:0;margin:0;flex:none}
+input[type=number]{text-align:right}
+button{cursor:pointer;border:1px solid var(--ink);background:var(--paper);border-radius:6px;padding:8px 12px;min-height:40px}
+button.pri{background:var(--red);border-color:var(--red);color:var(--onred)}
+button.ghost{border-color:var(--line)}
+button.sm{min-height:32px;padding:4px 9px;font-size:14px}
+header{background:var(--hd);color:var(--hdink);padding:14px max(4vw,14px) 0;position:relative;overflow:hidden}
+header .waves{display:none}
+header::before{content:"";position:absolute;inset:0;background-image:var(--pat);background-size:var(--patsize);opacity:var(--patop);pointer-events:none}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--hdline,transparent)}
+header>*:not(.waves){position:relative}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.brand{display:flex;gap:12px;align-items:center}
+.brand svg{width:46px;height:46px;flex:none}
+.brand h1{font-size:clamp(22px,3.4vw,34px);letter-spacing:.02em;text-transform:uppercase;text-shadow:2px 2px 0 var(--hdshadow)}
+.brand h1 .amp{color:var(--hdacc);text-shadow:none}
+.kanji{font-family:var(--kfont),serif;color:var(--hdacc);writing-mode:vertical-rl;font-size:20px;line-height:1;letter-spacing:.1em;opacity:.9}
+.brand p{margin:0;font-size:13px;opacity:.75}
+.chars{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chars select{background:#0000;color:inherit;border-color:color-mix(in srgb,currentColor 35%,transparent);max-width:220px}
+.chars select option{color:#000}
+.chars button{background:#0000;color:inherit;border-color:color-mix(in srgb,currentColor 35%,transparent)}
+#acct{display:flex;gap:8px;align-items:center;color:var(--hdink);font-size:14px}
+#acct img{width:28px;height:28px;border-radius:50%;border:2px solid var(--hdink)}
+button.danger{background:var(--red)!important;color:var(--onred)!important;border-color:var(--red)!important}
+#status{font-size:13px;opacity:.8;white-space:nowrap}
+nav{display:flex;gap:4px;margin-top:12px;overflow-x:auto}
+nav a{flex:none;color:inherit;text-decoration:none;padding:10px 14px;border-radius:8px 8px 0 0;white-space:nowrap;opacity:.75;font-weight:500}
+nav a.on{background:var(--bg);color:var(--ink);opacity:1;box-shadow:inset 0 3px 0 var(--red)}
+main{padding:18px max(4vw,14px) 60px;max-width:1320px;margin:0 auto}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(12,minmax(0,1fr))}
+.p{background:var(--paper);border:1px solid var(--line);border-radius:var(--r1);padding:14px;box-shadow:var(--shadow)}
+.p>h2::before{content:"";width:5px;height:.95em;background:var(--red);border-radius:2px;align-self:center;flex:none}
+.c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}.c8{grid-column:span 8}.c12{grid-column:span 12}
+@media(max-width:1050px){.c4,.c5,.c6,.c7,.c8{grid-column:span 12}}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.row>label{flex:1 1 140px}
+label{display:block;font-size:13px;color:var(--mute);font-weight:500}
+label>input,label>select,label>textarea{margin-top:3px;color:var(--ink)}
+.chk{display:flex;gap:8px;align-items:center;font-size:15px;color:var(--ink);font-weight:400}
+.vitals{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.vit{border:2px solid var(--vitline,var(--ink));border-radius:var(--r1);padding:10px 12px;background:var(--paper)}
+.vit .big{font-family:var(--display);font-weight:800;font-size:clamp(28px,4vw,40px);line-height:1}
+.vit .big small{font-size:.45em;color:var(--mute)}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--red);transition:width .3s}
+.bar.pe i{background:var(--ind)}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.mini label{font-size:12px}
+table{width:100%;border-collapse:collapse}
+th{font-size:12px;color:var(--mute);text-align:left;font-weight:500;padding:4px}
+td{padding:3px 4px;border-top:1px solid var(--line);vertical-align:middle}
+td.n,th.n{text-align:right;white-space:nowrap}
+td.tot{font-family:var(--display);font-weight:800;font-size:18px;text-align:right;white-space:nowrap}
+td input[type=number]{width:62px}
+td select{padding:3px;width:76px}
+.attrs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.attr{border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
+.attr b{display:block;font-family:var(--display);font-weight:800;font-size:13px}
+.attr .mod{font-family:var(--display);font-weight:800;font-size:34px;line-height:1.1}
+.attr .val{font-size:13px;color:var(--mute)}
+.attr .ins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:6px}
+.attr .ins label{font-size:11px}
+.attr .ins input{padding:4px;text-align:center}
+.attr .auto{font-size:12px;color:var(--red);min-height:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.stat{border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.stat>span{font-size:12px;color:var(--mute);display:block}
+.stat b{font-family:var(--display);font-size:24px;font-weight:800;display:block}
+.stat input,.stat select{margin-top:4px;padding:3px 6px;font-size:14px}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:1px 8px;color:var(--mute);white-space:nowrap}
+.tag.red{border-color:var(--red);color:var(--red)}
+.note{font-size:13px;color:var(--mute)}
+.warn{background:var(--redbg);border-left:3px solid var(--red);padding:8px 10px;border-radius:6px;font-size:14px}
+.list{display:flex;flex-direction:column;gap:8px}
+.card{border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+.card>summary{list-style:none;cursor:pointer;padding:10px 12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.card>summary::-webkit-details-marker{display:none}
+.card>summary b{flex:1 1 200px}
+.card .body{padding:0 12px 12px;white-space:pre-line;font-size:15px}
+.card.have{border-color:var(--red)}
+.tag.ind{border-color:var(--ind);color:var(--ind)}
+td.over input{border-color:var(--red);background:var(--redbg)}
+.lemb{padding:10px 12px}
+.lrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
+.lchip{display:flex;flex-direction:column;gap:1px;padding:8px 12px;border-radius:var(--r1,10px);border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 50%,var(--paper));border-left:4px solid var(--line)}
+.lchip span{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.lchip b{font-family:var(--display);font-size:22px;line-height:1.15}
+.lchip small{font-size:12px;color:var(--mute)}
+.lchip.ok{border-left-color:var(--ind)}
+.lchip.falta{border-left-color:var(--gold)}
+.lchip.falta small{color:var(--ink)}
+.lchip.over{border-left-color:var(--red);background:var(--redbg)}
+.lchip.over small{color:var(--red);font-weight:700}
+table.gt{font-size:14px;margin:6px 0 10px}
+table.gt th{background:color-mix(in srgb,var(--bg) 60%,var(--paper));padding:6px 8px}
+table.gt td{padding:5px 8px}
+table.gt td.g0{font-weight:700;white-space:nowrap}
+table.gt tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--bg) 35%,transparent)}
+.body.guia{white-space:normal}
+.body.guia h4{margin:12px 0 4px;font-family:var(--display);font-size:15px}
+.body.guia ul,.body.guia ol{padding-left:20px;margin:6px 0}
+.body.guia li{margin:3px 0}
+.gref{font-size:13px;border-left:3px solid var(--gold);padding:4px 10px;background:color-mix(in srgb,var(--gold) 12%,transparent);border-radius:4px}
+.gcats{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+details.regra{margin-top:10px;border:1px dashed var(--line);border-radius:var(--r1,10px);padding:6px 12px}
+details.regra summary{cursor:pointer;font-weight:700}
+details.regra ul{margin:8px 0 4px;padding-left:20px;font-size:14px}
+details.regra li{margin:3px 0}
+.tag.ok{border-color:var(--red);color:var(--onred);background:var(--red)}
+/* respirações próprias */
+.rpc{border-left:4px solid var(--ind)}
+.rpc[open]{box-shadow:var(--shadow,none)}
+.rpk{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ind);color:var(--paper);font-family:var(--kfont,serif);font-size:16px;flex:0 0 auto}
+.rph{font-family:var(--display);font-size:17px;margin:14px 0 8px;padding-bottom:4px;border-bottom:1px dashed var(--line)}
+.rpf{padding:10px 12px;background:color-mix(in srgb,var(--bg) 55%,var(--paper))}
+.rpf .row{align-items:flex-end}
+.rpnum{display:inline-grid;place-items:center;min-width:28px;height:28px;border-radius:8px;border:1px solid var(--line);font-family:var(--display);font-weight:800;color:var(--red);align-self:center}
+.rpact{gap:8px;align-items:center;margin-top:8px}
+.rpf textarea{min-height:84px}
+/* início */
+.home{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.hero{position:relative;overflow:hidden;border-radius:var(--r2);padding:28px clamp(16px,4vw,40px);background:var(--hd) var(--herobg,none);color:var(--hdink);border:2px solid var(--hdacc)}
+.hero::after{content:"";position:absolute;inset:0;background-image:var(--pat);background-size:var(--patsize);opacity:var(--patop);pointer-events:none}
+.hero h2{font-size:clamp(30px,6vw,58px);text-transform:uppercase;letter-spacing:.02em;text-shadow:3px 3px 0 var(--hdshadow);display:block}
+.hero .amp{color:var(--hdacc);text-shadow:none}
+.hero p{opacity:.85;margin:8px 0 18px}
+.hkanji{position:absolute;right:clamp(10px,4vw,40px);top:10px;font:clamp(60px,12vw,140px)/1 var(--kfont),serif;color:var(--hdacc);opacity:.28;pointer-events:none}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;position:relative;z-index:1}
+.choice{all:unset;cursor:pointer;display:grid;grid-template-columns:auto 1fr;gap:2px 14px;align-items:center;padding:16px 18px;border-radius:12px;background:var(--red);color:var(--onred);box-shadow:0 4px 0 color-mix(in srgb,var(--red) 55%,#000);transition:transform .12s}
+.choice.ind{background:var(--acc2);color:var(--onacc2);box-shadow:0 4px 0 color-mix(in srgb,var(--acc2) 55%,#000)}
+.choice:hover{transform:translateY(-2px)}.choice:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.choice .ck{grid-row:span 2;font:40px/1 var(--kfont),serif;width:56px;height:56px;display:grid;place-items:center;border:2px solid color-mix(in srgb,currentColor 55%,transparent);border-radius:50%}
+.choice b{font:800 22px/1.1 var(--display),serif}.choice small{opacity:.9;font-size:14px}
+.fcgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.fc{display:flex;gap:12px;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--paper)}
+.fc.on{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+.fcimg{width:70px;height:92px;flex:none;border-radius:6px;overflow:hidden;background:repeating-conic-gradient(var(--frA) 0 25%,var(--frB) 0 50%) 0 0/14px 14px;display:grid;place-items:center;border:2px solid var(--gold)}
+.fcimg img{width:100%;height:100%;object-fit:cover}.fcimg span{font:30px/1 var(--kfont),serif;color:#fff;text-shadow:0 1px 3px #000}
+.fcb{display:flex;flex-direction:column;gap:2px;min-width:0}.fcb b{font:800 18px/1.15 var(--display),serif}.fcb small{color:var(--mute);font-size:13px}
+/* campanhas e escudo */
+.pjgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.pj{border:1px solid var(--line);border-left:5px solid var(--red);border-radius:12px;padding:12px;background:var(--paper);display:flex;flex-direction:column;gap:6px}
+.pjh{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.pjh b{font:800 17px/1.1 var(--display),system-ui}
+.pjv{display:flex;justify-content:space-between;font-size:14px}.pjv b{font-variant-numeric:tabular-nums}
+.pjs{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mute)}.pjs b{color:var(--ink)}
+.code{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px;padding:10px 12px;border:1px dashed var(--red);border-radius:10px;background:var(--redbg)}
+.code span{font-weight:700;font-size:13px}.code code{flex:1 1 260px;word-break:break-all;font-size:13px}
+.shield{border-top:4px solid var(--ind)}
+table.ini{width:100%;margin-top:10px}table.ini td input{width:100%}table.ini td:first-child input{width:64px}
+.gfcd{font:800 28px/1.1 var(--display),system-ui;margin:12px 0 4px}.gfcd b{color:var(--red)}
+h3.cg{font-size:15px;margin:12px 0 6px;color:var(--k)}h3.cg:first-child{margin-top:0}
+dl.conds{margin:0;display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:6px 14px}
+dl.conds dt{font-weight:700}dl.conds dd{margin:0;color:var(--ink)}
+@media(max-width:600px){dl.conds{grid-template-columns:1fr}dl.conds dd{margin-bottom:6px}}
+.escudo table{border-collapse:collapse}.escudo .body table{width:100%;font-size:14px;margin:8px 0}.escudo .body th,.escudo .body td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}
+ul.joga{margin:6px 0 0;padding-left:18px}ul.joga li{margin:4px 0}
+/* cartões de habilidade */
+.hab{--k:var(--mute);--kb:transparent;border:1px solid var(--line);border-left:5px solid var(--k);border-radius:12px;background:var(--paper);box-shadow:0 1px 0 var(--line);transition:box-shadow .15s,transform .15s}
+.hab:hover{box-shadow:0 4px 14px light-dark(#0000001a,#0006)}
+.hab[open]{box-shadow:0 6px 20px light-dark(#0000001f,#0008)}
+.hab>summary{position:relative;list-style:none;cursor:pointer;padding:12px 12px 12px 10px;display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px;align-items:center}
+.hab>summary::-webkit-details-marker{display:none}
+.seal{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--k);color:light-dark(#fff,#111);font:800 15px/1 var(--display),system-ui;text-align:center;flex:none;grid-row:span 2}
+.seal small{display:block;font:700 8px/1 "Zen Kaku Gothic New",system-ui;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+.ht{display:flex;flex-direction:column;gap:2px}
+.ht b{font:800 17px/1.15 var(--display),system-ui;letter-spacing:.01em}
+.hsub{color:var(--mute);font-size:14px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hab[open] .hsub{display:none}
+.chips{display:flex;gap:6px;flex-wrap:wrap;grid-column:2/4;align-items:center}
+.chip{font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;background:var(--kb);color:var(--k);border:1px solid color-mix(in srgb,var(--k) 35%,transparent);white-space:nowrap}
+.chip.plain{background:transparent;color:var(--mute);border-color:var(--line);font-weight:500}
+.chip.pe{background:var(--ind);color:light-dark(#fff,#111);border-color:transparent}
+.seal{grid-column:1;grid-row:1/3}.ht{grid-column:2;grid-row:1}.hend{display:flex;gap:6px;align-items:center;grid-column:3;grid-row:1}.chips{grid-row:2}
+.chev{width:22px;height:22px;display:grid;place-items:center;color:var(--mute);transition:transform .2s}
+.chev::before{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translate(-2px,-2px)}
+.hab[open] .chev{transform:rotate(180deg)}
+.hab .body{padding:4px 16px 16px 64px;white-space:pre-line;font-size:15px;line-height:1.6;border-top:1px dashed var(--line);margin-top:2px;padding-top:12px}
+.ribbon{position:absolute;top:-1px;right:14px;background:var(--k);color:light-dark(#fff,#111);font:700 11px/1 "Zen Kaku Gothic New",system-ui;letter-spacing:.05em;text-transform:uppercase;padding:5px 9px 7px;border-radius:0 0 6px 6px}
+.hab.has-ribbon>summary{padding-top:22px}
+.hctl{display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin-bottom:10px;padding:10px;border-radius:10px;background:light-dark(#f6f2ea,#111317)}
+.hctl label{width:80px}.hctl label.w{width:110px}
+.k-esp{--k:var(--ind);--kb:light-dark(#e3e9f3,#1c2738)}
+.k-tal{--k:light-dark(#8a5a12,#e0b66a);--kb:light-dark(#f6ead3,#33280f)}
+.k-ori{--k:var(--red);--kb:var(--redbg)}
+.k-dom{--k:light-dark(#2f6b4f,#7fd1a6);--kb:light-dark(#dcefe5,#14301f)}
+.k-oni{--k:light-dark(#6a2f6b,#d79be0);--kb:light-dark(#f1e1f2,#2e1630)}
+.k-desp{--k:light-dark(#b3202a,#ff8a90);--kb:var(--redbg)}
+.k-gen{--k:light-dark(#655f55,#a29c91);--kb:light-dark(#efebe3,#24262b)}
+.hgroup{border:1px solid var(--line);border-radius:14px;padding:12px;background:linear-gradient(180deg,var(--kb),transparent 120px);display:flex;flex-direction:column;gap:10px}
+.hgroup>.hhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.hgroup>.hhead h3{font-size:17px;color:var(--k)}
+.hgroup>.hhead .chip{margin-left:auto}
+.hab.have .seal{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--k)}
+.hlist{display:flex;flex-direction:column;gap:10px}
+@media(max-width:600px){.hab .body{padding-left:14px}.seal{width:36px;height:36px;font-size:13px}.ht b{font-size:16px}}
+.filters{display:grid;grid-template-columns:2fr 1.4fr 1fr auto;gap:10px;align-items:end;margin-bottom:12px}
+@media(max-width:760px){.filters{grid-template-columns:1fr 1fr}}
+.counts{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.count{border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:14px}
+.count b{font-family:var(--display);font-weight:800}
+.count.over{border-color:var(--red);color:var(--red)}
+.toggles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px}
+.tog{border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.tog.on{border-color:var(--red);background:var(--redbg)}
+.tog small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
+.dots{display:flex;gap:6px;align-items:center}
+.frame{position:relative;padding:16px;border-radius:6px;background:
+  repeating-conic-gradient(var(--frA) 0 25%,var(--frB) 0 50%) 0 0/16px 16px;box-shadow:0 0 0 3px var(--red),0 8px 24px #0005}
+.frame::before{content:"";position:absolute;inset:7px;border:2px solid var(--gold);border-radius:3px;pointer-events:none;z-index:1}
+.frame .tsuba{position:absolute;z-index:2;width:30px;height:30px;border-radius:50%;background:var(--hd);border:3px solid var(--gold);box-shadow:0 0 0 2px var(--red)}
+.frame .tsuba.a{top:-10px;left:-10px}.frame .tsuba.b{top:-10px;right:-10px}.frame .tsuba.c{bottom:-10px;left:-10px}.frame .tsuba.d{bottom:-10px;right:-10px}
+.plate{margin-top:12px;text-align:center;background:var(--hd);color:var(--hdink);border:2px solid var(--gold);border-radius:4px;padding:8px 10px;position:relative}
+.plate b{display:block;font:800 22px/1.1 var(--display),serif;letter-spacing:.03em;text-transform:uppercase;text-shadow:2px 2px 0 var(--hdshadow);word-break:break-word}
+.plate small{display:block;font-size:12px;color:var(--gold);letter-spacing:.12em;text-transform:uppercase;margin-top:4px}
+.plate .hanko{position:absolute;top:-14px;right:-10px;width:44px;height:44px;border-radius:6px;background:var(--red);color:var(--onred);display:grid;place-items:center;font:20px/1 var(--kfont),serif;transform:rotate(8deg);box-shadow:0 2px 6px #0006}
+.portrait{width:100%;aspect-ratio:3/4;max-height:340px;border:0;border-radius:2px;position:relative;display:grid;place-items:center;overflow:hidden;background:var(--field);color:var(--mute);font-size:14px;text-align:center;cursor:pointer}
+.portrait img{width:100%;height:100%;object-fit:cover}
+.scroll{overflow-x:auto}
+.del{border:none;background:none;color:var(--mute);min-height:32px;padding:2px 6px;font-size:18px}
+.del:hover{color:var(--red)}
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);max-width:min(640px,92vw);width:100%}
+dialog::backdrop{background:#0008}
+.muted{color:var(--mute)}
+.hidden{display:none!important}
+@media(max-width:600px){table{font-size:14px}td input[type=number]{width:52px}.mini{grid-template-columns:1fr 1fr}}
+
+/* ===== F&M: temas novos ===== */
+[data-tema=jujutsu]{color-scheme:dark;--bg:#0b0b17;--paper:#14142a;--ink:#e9e6ff;--mute:#a39fc9;--line:#2b2a4d;--red:#7d5cff;--redbg:#221a4a;--ind:#3fb6ff;--field:#0e0e20;--onred:#fff;
+ --acc2:#3fb6ff;--onacc2:#04121d;--hd:#07071a;--hdink:#eeeaff;--hdacc:#9b7dff;--hdshadow:#2a1a7a;--gold:#8fd8ff;--frA:#1a1450;--frB:#0b0b17;--display:"RocknRoll One",sans-serif;--r1:10px;--r2:16px;
+ --bgimg:radial-gradient(ellipse 70% 45% at 15% -5%,#7d5cff2e,transparent 70%),radial-gradient(ellipse 60% 40% at 100% 0,#3fb6ff22,transparent 70%);
+ --herobg:radial-gradient(circle at 80% 35%,#7d5cff66 0 50px,#3fb6ff22 51px 130px,transparent 131px),linear-gradient(160deg,#07071a,#16104a);
+ --pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='41.57'%3E%3Cpath d='M0 0L24 41.57M24 0L0 41.57M0 20.78H24' fill='none' stroke='white' stroke-width='1'/%3E%3C/svg%3E");--patsize:24px 41.57px;--patop:.1;--hdline:linear-gradient(90deg,#7d5cff,#3fb6ff,#7d5cff)}
+[data-tema=jujutsu] .p{border:1px solid #2f2b5e}
+[data-tema=jujutsu] .p>h2::before{background:linear-gradient(#9b7dff,#3fb6ff)}
+[data-tema=jujutsu] .brand h1,[data-tema=jujutsu] .hero h2{text-shadow:0 0 16px #7d5cffaa,2px 2px 0 #2a1a7a}
+[data-tema=jujutsu] .bar i{background-image:linear-gradient(90deg,#7d5cff,#3fb6ff);box-shadow:0 0 10px #7d5cff88}
+[data-tema=jujutsu] .hkanji{color:#9b7dff;opacity:.2;text-shadow:0 0 30px #7d5cff}
+[data-tema=jujutsu] header::before,[data-tema=jujutsu] .hero::after{animation:cdBrilho 8s ease-in-out infinite}
+[data-tema=jujutsu] .chars button,[data-tema=jujutsu] .chars select{background:#07071ab3}
+[data-tema=jujutsu] .frame .tsuba{background:#14142a;border-color:#9b7dff;box-shadow:0 0 10px #7d5cff88}
+@media (prefers-reduced-motion:reduce){[data-tema=jujutsu] *,[data-tema=jujutsu] *::before,[data-tema=jujutsu] *::after{animation:none!important}}
+[data-tema=ofuda]{color-scheme:light;--bg:#efe6cf;--paper:#fbf5e4;--ink:#1d1a14;--mute:#625a48;--line:#d9caa4;--red:#b1241c;--redbg:#f5dcd3;--ind:#1f3d5c;--field:#fffaf0;
+ --acc2:#1d1a14;--onacc2:#fbf5e4;--hd:#1d1a14;--hdink:#fbf5e4;--hdacc:#d8392c;--hdshadow:#b1241c;--gold:#d8b25c;--frA:#fbf5e4;--frB:#b1241c;--display:"Shippori Antique B1",serif;--r1:2px;--r2:4px;
+ --bgimg:linear-gradient(90deg,transparent 0 calc(100% - 6px),#b1241c14 0) 0 0/48px 100%;
+ --pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='40'%3E%3Cpath d='M0 0L10 10L20 0M0 20L10 30L20 20M10 10V20M10 30V40' fill='none' stroke='white' stroke-width='1.2'/%3E%3C/svg%3E");--patsize:20px 40px;--patop:.12;--hdline:#d8392c}
+[data-tema=ofuda] .p{border:1px solid var(--line);border-top:4px solid var(--red)}
+[data-tema=ofuda] .p>h2::before{width:14px;height:14px;border-radius:2px;background:var(--red);transform:rotate(45deg)}
+[data-tema=ofuda] .seal{border-radius:3px}
+[data-tema=ofuda] .plate .hanko{border-radius:2px}
+/* ===== F&M: peças novas ===== */
+.k-apt{--k:light-dark(#2f6b4f,#7fd1a6);--kb:light-dark(#dcefe5,#14301f)}
+.k-cla{--k:light-dark(#6a2f6b,#d79be0);--kb:light-dark(#f1e1f2,#2e1630)}
+.bar.alma i{background:var(--gold)}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.cgrid .tog{padding:6px 10px}
+.apts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.apt{border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:2px;text-align:center}
+.apt b{font:800 22px/1 var(--display),system-ui;color:var(--red)}.apt span{font-size:12px;color:var(--mute)}.apt input{text-align:center;margin-top:4px}
+.chip.okc{background:var(--ind);color:light-dark(#fff,#111);border-color:transparent}
+.chip.noc{background:transparent;color:var(--red);border-color:var(--red);border-style:dashed}
+.vrow{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;padding:8px 0;border-bottom:1px dashed var(--line)}
+.vcard{border:1px solid var(--line);border-radius:var(--r1);margin-bottom:10px}
+.balres{display:flex;flex-direction:column;gap:4px;margin:10px 0;padding:10px 12px;border-radius:8px;border-left:4px solid var(--ind);background:color-mix(in srgb,var(--ind) 10%,transparent)}
+.balres.bad{border-left-color:var(--red);background:var(--redbg)}
+.okt{color:var(--ind);font-weight:700}
+.calc{border-bottom:1px dashed var(--line);padding:6px 0 10px}.calc:last-child{border-bottom:0}.calc p{margin:4px 0}
+details.regra{white-space:normal}
+@media(max-width:600px){.lrow{grid-template-columns:1fr 1fr}.lchip{padding:6px 10px}.lchip b{font-size:18px}.lchip small{font-size:11px}}
+</style>
+</head>
+<body>
+<header>
+  <svg class="waves" aria-hidden="true"><defs><pattern id="sg" width="40" height="20" patternUnits="userSpaceOnUse"><g fill="none" stroke="#fff" stroke-width="1.4"><circle cx="20" cy="20" r="18"/><circle cx="20" cy="20" r="13"/><circle cx="20" cy="20" r="8"/><circle cx="0" cy="10" r="18"/><circle cx="40" cy="10" r="18"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#sg)"/></svg>
+  <div class="top">
+    <div class="brand">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="4" width="24" height="40" rx="2" style="fill:var(--hdink)"/><rect x="15" y="8" width="18" height="32" fill="none" style="stroke:var(--hdacc)" stroke-width="2"/><circle cx="24" cy="18" r="5" style="fill:var(--hdacc)"/><path d="M24 26v10M19 31h10" style="stroke:var(--hd)" stroke-width="2.5" stroke-linecap="round"/></svg>
+      <span class="kanji" aria-hidden="true">呪術</span><div><h1>Feiticeiros <span class="amp">&</span> Maldições</h1><p>Ficha automatizada · Livro de Regras v2.5.2</p></div>
+    </div>
+    <div class="chars">
+      <select id="charSel" aria-label="Personagem"></select>
+      <button class="sm" id="bNew">Nova</button>
+      <button class="sm" id="bDup">Duplicar</button>
+      <button class="sm" id="bIO">Exportar / importar</button>
+      <button class="sm" id="bDelTop" title="Excluir a ficha aberta">Excluir</button>
+      <span id="status">carregando…</span>
+      <span id="acct" class="hidden"></span>
+    </div>
+  </div>
+  <nav id="nav">
+    <a href="#inicio">Início</a><a href="#ficha">Ficha</a><a href="#habilidades">Habilidades</a><a href="#tecnica">Técnica amaldiçoada</a><a href="#registro">Registro e inventário</a><a href="#guia">Guia</a><a href="#campanhas">Campanhas</a><a href="#temas">Temas</a>
+  </nav>
+</header>
+<main id="main"><p class="muted">Carregando o livro…</p></main>
+
+<dialog id="dlgConv"></dialog>
+<dialog id="dlgLogin">
+  <h2>Entre para salvar suas fichas</h2>
+  <p>Com a conta Google, suas fichas ficam guardadas no banco e aparecem em qualquer aparelho em que você entrar.</p>
+  <div class="row" style="margin-top:14px"><button class="pri" id="bIn2">Entrar com Google</button><button class="ghost" id="bSem">Usar sem conta</button></div>
+  <p class="note" style="margin-top:10px">Sem conta, a ficha fica só neste navegador. Você pode entrar depois: o que já estiver aqui vai junto para a conta.</p>
+</dialog>
+<dialog id="dlgIO">
+  <h2>Exportar ou importar</h2>
+  <p class="note">A ficha já salva sozinha a cada mudança. Use isto para guardar uma cópia, mandar a ficha para o mestre ou levar para outro aparelho.</p>
+  <div class="row" style="margin-bottom:10px">
+    <button id="bCopy">Copiar ficha (texto)</button>
+    <button id="bDown">Baixar arquivo .json</button>
+    <label style="flex:1 1 200px">Importar arquivo .json<input type="file" id="fImp" accept=".json,application/json"></label>
+  </div>
+  <label>Ou cole o texto de uma ficha<textarea id="tImp" placeholder="{ ... }"></textarea></label>
+  <div class="row" style="margin-top:10px;justify-content:space-between">
+    <button class="ghost" id="bDel">Excluir esta ficha</button>
+    <span class="row"><button class="ghost" id="bClose">Fechar</button><button class="pri" id="bImp">Importar texto</button></span>
+  </div>
+  <p id="ioMsg" class="note"></p>
+</dialog>
+
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script>
+{
+/* ================= REGRAS (Livro de Regras v2.5.2) ================= */
+const ATR=['FOR','DES','CON','INT','SAB','PRE'],FIS=['FOR','DES','CON'];
+const ATRN={FOR:'Força',DES:'Destreza',CON:'Constituição',INT:'Inteligência',SAB:'Sabedoria',PRE:'Presença'};
+// PV e PE: p. 20, 21, 44 e o começo de cada especialização. fixo = valor sem rolar.
+const ESP={
+ 'Lutador':{pv1:12,dv:10,fixo:6,pe:4,chave:['FOR','DES'],tr:'Fortitude ou Reflexos',per:'1 Ofício, Atletismo ou Acrobacia e mais 3',eq:'armas simples e marciais, escudo leve',multi:'FOR ou DES 16',pg:49},
+ 'Especialista em Combate':{pv1:12,dv:10,fixo:6,pe:4,chave:['FOR','DES','SAB'],tr:'Fortitude ou Reflexos',per:'2 Ofícios, Atletismo ou Acrobacia e mais 3',eq:'todas as armas e escudos',multi:'FOR ou DES 16',pg:63},
+ 'Especialista em Técnica':{pv1:10,dv:8,fixo:5,pe:6,mod:true,chave:['INT','SAB'],tr:'Astúcia ou Vontade',per:'2 Ofícios, Feitiçaria, Ocultismo e mais 2',eq:'armas simples e a distância',multi:'INT ou SAB 16',pg:78},
+ 'Controlador':{pv1:10,dv:8,fixo:5,pe:5,mod:true,chave:['PRE','SAB'],tr:'Astúcia ou Vontade',per:'1 Ofício, Percepção, Persuasão e mais 2',eq:'armas simples e a distância',multi:'PRE ou SAB 16',pg:90},
+ 'Suporte':{pv1:10,dv:8,fixo:5,pe:5,mod:true,chave:['PRE','SAB'],tr:'Astúcia ou Vontade',per:'2 Ofícios, Medicina, Prestidigitação e mais 3',eq:'armas simples e escudos',multi:'PRE ou SAB 16',pg:102},
+ 'Restringido':{pv1:16,dv:12,fixo:7,pe:0,est:4,chave:ATR,tr:'Fortitude e Reflexos',per:'1 Ofício e mais 4 (menos Feitiçaria)',eq:'todas as armas e escudos',multi:'não faz multiclasse',pg:114}};
+// p. 284. "c" = perícia complementar (opcional na mesa)
+const PER=[['Acrobacia','DES'],['Atletismo','FOR'],['Direção','SAB',1],['Enganação','PRE'],['Feitiçaria*','INT'],['Furtividade','DES'],['História','INT'],['Intimidação','PRE'],['Intuição','SAB'],['Investigação','INT'],['Medicina*','SAB'],['Ocultismo','SAB'],['Percepção','SAB'],['Performance','PRE'],['Persuasão','PRE'],['Prestidigitação*','DES'],['Sobrevivência','SAB',1],['Tecnologia','INT'],['Teologia','INT',1]];
+const TRS=[['Astúcia','INT'],['Fortitude','CON'],['Integridade','CON'],['Reflexos','DES'],['Vontade','SAB']];
+const GRAUS=['4º Grau','3º Grau','2º Grau','1º Grau','Grau Especial'];
+const grauNivel=N=>N<=4?'4º Grau':N<=7?'3º Grau':N<=13?'2º Grau':N<=18?'1º Grau':'1º Grau ou Especial';
+const DANOS=['Geral','Físicos','Cortante','Impacto','Perfurante','Queimante','Congelante','Chocante','Sônico','Ácido','Venenoso','Energético','Psíquico','Radiante','Necrótico','Alma'];
+const UNIF={'Comum':[0,0],'Revestimento Leve':[2,0],'Revestimento Médio':[4,2],'Revestimento Robusto':[6,4],'Sob Medida':[1,0]};
+const APT=[['AU','Aura'],['CL','Controle e Leitura'],['BAR','Barreira'],['DOM','Domínio'],['ER','Energia Reversa']];
+const CUSTO_F=[0,2,5,8,12,20];          // custo do feitiço por nível (p. 199)
+const CUSTO_TM=[0,2,5,8,12];            // custo da técnica marcial (p. 124)
+const XP_TAB=[0,1000,3000,6000,10000,15000,21000,28000,36000,45000,55000,66000,78000,91000,105000,120000,136000,153000,171000,190000];
+const SEM_TEC=['Restringido','Sem Técnica'];
+
+/* ================= ESTADO ================= */
+const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
+function blank(){return{id:uid(),v:1,updated:Date.now(),nome:'Novo feiticeiro',jogador:'',campanha:'',grau:'',xp:0,imagem:'',
+  origem:'Inato',cla:'',classes:[{esp:'Lutador',nivel:1,chave:'FOR'}],atrTec:'',
+  atributos:Object.fromEntries(ATR.map(a=>[a,{base:10,bonus:0,penal:0}])),
+  pv:{perdidos:0,curados:0,temp:0},pe:{perdidos:0,curados:0,temp:0},alma:{dano:0},alt:{nome:'Valor extra',atual:0,max:0},exaustao:0,conds:[],morte:{s:0,f:0},dvGastos:0,
+  aptN:{AU:0,CL:0,BAR:0,DOM:0,ER:0},unif:'Comum',escudo:'',restDef:'',
+  per:{},perAtr:{},oficios:['','',''],extras:[{nome:'',atr:'-'},{nome:'',atr:'-'}],tr:{},
+  atk:{cc:{atr:'FOR',t:true,o:0},dist:{atr:'DES',t:true,o:0},am:{o:0}},cdAtr:'',
+  outros:{def:0,desl:0,aten:0,ini:0,cd:0,cdt:0,pv:0,pe:0},vidaNvl:0,
+  rd:[{tipo:'Geral',cond:'-',v:0}],habs:[],armas:[],inv:[],ferr:[],
+  tec:{nome:'',desc:'',func:'',benef:'',feiticos:[],dom:{nome:'',tipo:'',desc:'',efeitos:[],acerto:''},votos:[],invoc:[]},
+  reg:{aparencia:'',idade:'',genero:'',altura:'',tendencia:'',tracos:'',ideais:'',ligacoes:'',complicacoes:'',dominio:'',historia:'',notas:''}}}
+let DATA=null,S=null,ALL=[];
+const LKEY='fm-fichas-v1';
+
+/* ================= CÁLCULOS ================= */
+const mod=v=>Math.floor((v-10)/2);
+const has=n=>S.habs.some(h=>h.n===n);
+const sg=n=>n==null||n===''||isNaN(n)?'—':(n>=0?'+':'')+n;
+function calc(s){
+  const C={};
+  const N=Math.max(1,s.classes.reduce((a,c)=>a+(+c.nivel||0),0));C.N=N;C.half=Math.floor(N/2);
+  C.tb=N<=20?2+Math.floor((N-1)/4):6;C.tbM=Math.floor(C.tb*1.5);
+  const ex=Math.max(0,+s.exaustao||0);C.ex=ex;
+  const lv=e=>s.classes.filter(c=>c.esp===e).reduce((a,c)=>a+(+c.nivel||0),0);
+  // nível efetivo para efeitos com multiclasse (p. 47): nível nela + metade dos outros
+  const ef=e=>{const l=lv(e);return l?l+Math.floor((N-l)/2):0};C.lv=lv;
+  const main=[...s.classes].sort((a,b)=>(+b.nivel||0)-(+a.nivel||0))[0]||{};C.main=main.esp;
+  C.restr=s.classes.some(c=>c.esp==='Restringido'&&(+c.nivel||0)>0);
+  C.semTec=SEM_TEC.includes(s.origem)||C.restr;
+  C.orig=DATA.orig[s.origem]?s.origem:'';C.cla=s.origem==='Herdado'?s.cla:'';
+  C.at={};C.m={};C.auto={};
+  for(const a of ATR){const x=s.atributos[a];const v=(+x.base||0)+(+x.bonus||0)-(+x.penal||0);C.at[a]=v;C.m[a]=mod(v);C.auto[a]=''}
+  C.limAtr=a=>s.origem==='Restringido'&&FIS.includes(a)?30:20;
+  ATR.forEach(a=>{if(C.at[a]>C.limAtr(a))C.auto[a]='acima do limite natural ('+C.limAtr(a)+')'});
+  // atributo de técnica (CD amaldiçoada e ataque amaldiçoado, p. 279-280)
+  C.atrTec=s.atrTec||(()=>{const c=s.classes.find(c=>ESP[c.esp]&&ESP[c.esp].mod);if(c)return c.chave;return ['INT','SAB','PRE'].sort((a,b)=>C.at[b]-C.at[a])[0]})();
+  // Integridade da Alma (p. 311-312)
+  // ---- Vida (p. 20, 44, 46-47) ----
+  const con=C.m.CON;let pv=0;const dv=[],pvSrc=[];
+  s.classes.forEach((c,i)=>{const e=ESP[c.esp],n=+c.nivel||0;if(!e||!n)return;
+    pv+=i===0?e.pv1+con+(n-1)*(e.fixo+con):n*(e.fixo+con);dv.push({n,d:e.dv});
+    pvSrc.push(c.esp+': '+(i===0?(e.pv1+'+CON no 1º nível'+(n>1?`, +${e.fixo}+CON em cada um dos outros ${n-1}`:'')):(n+'× ('+e.fixo+'+CON), multiclasse')))});
+  if(C.cla==='Clã Kamo'){const k=(N-1)+(N>=10?con:0);pv+=k;pvSrc.push('Valor do Sangue +'+k)}
+  const vn=N*(+s.vidaNvl||0);if(vn){pv+=vn;pvSrc.push('extra por nível +'+vn)}
+  pv+=(+s.outros.pv||0);
+  C.pvSrc=pvSrc.join(' · ');C.pvBase=Math.max(0,pv);
+  C.almaMax=C.pvBase;C.almaDano=Math.max(0,+s.alma.dano||0);C.alma=Math.max(0,C.almaMax-C.almaDano);
+  const fr=C.almaMax?C.alma/C.almaMax:1;
+  C.almaEst=C.alma<=0?'Morto':fr<.25?'Crítico':fr<.5?'Instável':fr<.75?'Danificado':'Estável';
+  C.almaPen={Estável:0,Danificado:3,Instável:6,'Crítico':8,Morto:8}[C.almaEst];C.almaCusto={Estável:0,Danificado:2,Instável:3,'Crítico':5,Morto:5}[C.almaEst];
+  const pen=ex+C.almaPen;C.pen=pen;
+  // condições marcadas na ficha (p. 317-320): só as que mexem em números
+  const cs=new Set(s.conds||[]);C.cs=cs;
+  C.cAtk=(cs.has('Amedrontado')?3:cs.has('Abalado')?1:0)+(cs.has('Envenenado')?2:0)+(cs.has('Enredado')?2:0)+(cs.has('Caído')?3:0);
+  C.cPer=(cs.has('Amedrontado')?3:cs.has('Abalado')?1:0)+(cs.has('Envenenado')?2:0);
+  C.cTr=cs.has('Envenenado')?2:0;
+  C.cDes=cs.has('Desprevenido')&&ex<2?3:0;
+  C.cDef=C.cDes+(cs.has('Enredado')?2:0)+(cs.has('Paralisado')?10:0);
+  let mx=C.pvBase-C.almaDano;
+  if(ex>=5)mx-=Math.max(50,Math.floor(C.pvBase*.5));else if(ex>=3)mx-=Math.max(20,Math.floor(C.pvBase*.25));
+  C.pvMax=Math.max(0,mx);C.pvAtual=C.pvMax-(+s.pv.perdidos||0)+(+s.pv.curados||0)+(+s.pv.temp||0);
+  let g=+s.dvGastos||0;C.dv=dv.map(x=>{const r=Math.max(0,x.n-g);g=Math.max(0,g-x.n);return r+'d'+x.d}).join(' + ')||'—';
+  // ---- PE ou Estamina (p. 21, 44, 114) ----
+  let pe=0;const peSrc=[];
+  if(C.restr){pe=4*N;peSrc.push('Restringido: 4 × '+N+' (Pontos de Estamina)')}
+  else{s.classes.forEach(c=>{const e=ESP[c.esp],n=+c.nivel||0;if(e&&n&&e.pe){pe+=n*e.pe;peSrc.push(c.esp+': '+e.pe+' × '+n)}});
+    const c0=s.classes[0];if(c0&&ESP[c0.esp]&&ESP[c0.esp].mod){const v=C.m[c0.chave]||0;pe+=v;peSrc.push(c0.esp+': + mod. de '+c0.chave+' uma vez ('+sg(v)+')')}
+    if(C.cla==='Clã Gojo'){pe+=C.half;peSrc.push('Potencial Lendário +'+C.half)}}
+  if(C.restr){const pas=(s.tec.feiticos||[]).filter(f=>f.passiva).reduce((a,f)=>a+2*(+f.nivel||0),0);if(pas){pe-=pas;peSrc.push('técnicas marciais passivas −'+pas)}}
+  pe+=(+s.outros.pe||0);C.peNome=C.restr?'Pontos de Estamina':'Pontos de Energia (PE)';
+  C.peSrc=peSrc.join(' · ');C.peMax=Math.max(0,pe);C.peAtual=C.peMax-(+s.pe.perdidos||0)+(+s.pe.curados||0)+(+s.pe.temp||0);
+  // ---- carga (p. 129) ----
+  C.carga=8+2*C.m.FOR;const u=UNIF[s.unif]||[0,0];const esc=(DATA.escudos||[]).find(e=>e.n===s.escudo);
+  C.esp=s.inv.reduce((a,i)=>a+(+i.peso||0)*(+i.qtd||0),0);C.sobre=C.esp>C.carga;C.cargaMax=C.carga*2;
+  C.penDes=u[1]+(esc?esc.pen:0);
+  // ---- perícias e TR (p. 278-280) ----
+  const prof=(T,M)=>M?C.tbM:(T?C.tb:0);
+  const rN=lv('Restringido');C.versa=rN>=2?(ef('Restringido')>=10?2:1):0;
+  const sobMed=s.unif==='Sob Medida';
+  const perV=(n,at,p)=>C.m[at]+C.half+prof(p.t,p.m)+(+p.o||0)+C.versa-pen-C.cPer-(at==='DES'?C.penDes:0)+(sobMed&&/^(Acrobacia|Furtividade)$/.test(n)?2:0);
+  C.per={};
+  PER.forEach(([n,a])=>{const p=s.per[n]||{};C.per[n]=perV(n,s.perAtr[n]||a,p)});
+  s.oficios.forEach((o,i)=>{const p=s.per['Ofício#'+i]||{};C.per['Ofício#'+i]=perV('',s.perAtr['Ofício#'+i]||'INT',p)});
+  s.extras.forEach((o,i)=>{const p=s.per['Extra#'+i]||{};C.per['Extra#'+i]=o.atr==='-'?null:perV('',o.atr,p)});
+  const esq=rN>=3?1+(ef('Restringido')>=9?1:0)+(ef('Restringido')>=16?1:0):0;C.esq=esq;
+  const lutE=ef('Lutador');C.gosto=lv('Lutador')>=5?{atk:2+[8,12,16,20].filter(x=>lutE>=x).length,fort:1+[9,13,17].filter(x=>lutE>=x).length}:null;
+  C.tr={};TRS.forEach(([n,a])=>{const p=s.tr[n]||{};C.tr[n]=C.m[a]+C.half+prof(p.t,p.m)+(+p.o||0)-pen-C.cTr-(n==='Reflexos'?C.cDes:0)-(n==='Reflexos'&&ex>=2?3:0)+(n==='Reflexos'?esq:0)+(n==='Fortitude'&&C.gosto?C.gosto.fort:0)});
+  // ---- Defesa (p. 19, 140-141) ----
+  const db=[];const add=(v,l)=>{if(v)db.push(l+' '+sg(v));return v||0};
+  const ecN=ef('Especialista em Combate');
+  let def=10+C.m.DES+C.half+(+s.outros.def||0);
+  def+=add(u[0],s.unif);
+  if(C.restr&&s.restDef){def+=add(Math.min(C.m[s.restDef],N),'Restrito pelos Céus ('+s.restDef+')')}
+  def+=add(esq,'Esquiva Sobre-humana');
+  if(has('Estilo Defensivo'))def+=add(2+[4,8,12,16].filter(x=>ecN>=x).length,'Estilo Defensivo');
+  def-=ex+(ex>=2?3:0)+(C.sobre?5:0)+C.cDef;
+  C.def=def;C.defSrc=db.join(' · ');
+  // ---- RD automática ----
+  C.rdAuto=[];if(lv('Lutador')>=2)C.rdAuto.push(['Reflexo Evasivo','todo tipo, menos alma',Math.floor(lv('Lutador')/2)]);
+  if(esc)C.rdAuto.push([esc.n,'empunhando o escudo',esc.rd]);
+  // ---- deslocamento, iniciativa, atenção ----
+  const dl=9+(+s.outros.desl||0)+(s.origem==='Restringido'?3:0)+(ef('Restringido')>=10&&rN>=10?3:0);
+  C.desl=Math.max(0,Math.ceil(dl/1.5)*1.5-1.5*ex-(C.sobre?4.5:0));if(cs.has('Lento')||cs.has('Enredado'))C.desl=Math.floor(C.desl/3)*1.5;if(cs.has('Imóvel')||cs.has('Paralisado'))C.desl=0;
+  C.ini=C.m.DES+(+s.outros.ini||0)-pen;
+  C.aten=10+C.per['Percepção']+(+s.outros.aten||0);
+  // ---- CDs (p. 280) ----
+  const impl=e=>lv(e)>=4?2+(ef(e)>=8?1:0)+(ef(e)>=16?1:0):0;
+  const implM=Math.max(impl('Lutador'),impl('Especialista em Combate'));C.implM=implM;
+  const cdA=s.cdAtr||((s.classes[0]||{}).chave)||'FOR';C.cdAtr=cdA;
+  C.cd=10+C.half+C.tb+C.m[cdA]+(+s.outros.cd||0)+implM+(rN>=4?impl('Restringido'):0)-ex;
+  C.honrado=ef('Especialista em Técnica')>=20&&lv('Especialista em Técnica')>=20?5:0;
+  C.cdt=10+C.half+C.tb+C.m[C.atrTec]+(+s.outros.cdt||0)+implM+C.honrado-ex;
+  // ---- ataques (p. 279) ----
+  const a=s.atk,lib=rN>=20?5:0;
+  C.cc=(a.cc.t?C.tb:0)+C.half+(+a.cc.o||0)+C.m[a.cc.atr]+lib-pen-C.cAtk;
+  C.dist=(a.dist.t?C.tb:0)+C.half+(+a.dist.o||0)+C.m[a.dist.atr]+lib-pen-C.cAtk;
+  C.am=C.tb+C.half+(+a.am.o||0)+C.m[C.atrTec]+C.honrado-pen-C.cAtk;
+  // ---- progressão (p. 46, 173, 199) ----
+  C.ptsAtr=2*Math.floor(N/4)+(s.origem==='Derivado'?Math.floor(N/4):0);
+  C.habEsp=Math.max(0,N-s.classes.filter(c=>(+c.nivel||0)>0).length)
+    +(s.origem==='Inato'?1+(N>=4?1:0):0)
+    +(s.origem==='Sem Técnica'?(N>=6)+(N>=15)+(N>=19?2:0):0);
+  C.flex=s.origem==='Sem Técnica'?1+(N>=10?1:0):0; // talento ou aptidão, à escolha
+  C.aptExp=C.restr?0:Math.max(0,N-1)+(s.origem==='Derivado'?1:0)+(lv('Suporte')>=5&&ef('Suporte')>=6?1:0)+(lv('Suporte')>=5&&ef('Suporte')>=8?1:0);
+  C.aptPts=C.restr?0:Math.floor(N/2)+(N>=10?1:0)+(N>=20?1:0);
+  C.aptGasto=APT.reduce((x,[k])=>x+(+s.aptN[k]||0),0);
+  const etN=lv('Especialista em Técnica');
+  if(C.restr){C.nFeit=2+[3,5,7,9,11,13,15,17,19].filter(x=>N>=x).length;C.fMax=N>=15?4:N>=9?3:N>=5?2:1}
+  else if(C.semTec){C.nFeit=0;C.fMax=0}
+  else{C.nFeit=2+(etN?N-1:Math.floor(N/2))+(N>=10?1:0)+(N>=20?1:0)+(s.origem==='Inato'?1:0)+(C.cla==='Clã Gojo'?1+[5,10,15,20].filter(x=>N>=x).length:0);
+    C.fMax=etN>=4?(N>=15?5:N>=11?4:N>=7?3:2):(N>=17?5:N>=13?4:N>=9?3:N>=5?2:1)}
+  C.nVotos=C.tb;
+  C.nHab=s.habs.filter(h=>/^Habilidade de |^Talento$/.test(h.c)||h.o==='Tal.'&&h.custom).length;
+  C.nApt=s.habs.filter(h=>h.c==='Aptidão Amaldiçoada').length;
+  C.xpNiv=nivelXp(s.xp);C.xpProx=C.xpNiv<20?XP_TAB[C.xpNiv]:null;
+  C.grau=s.grau||grauNivel(N);
+  // avisos de regra
+  C.av=[];
+  if(C.restr&&s.classes.length>1)C.av.push('Restringidos não fazem multiclasse, e ninguém faz multiclasse para Restringido (p. 47).');
+  if(C.restr&&s.origem!=='Restringido')C.av.push('A especialização Restringido é limitada à origem Restringido (p. 114).');
+  s.classes.forEach((c,i)=>{if(i>0&&!C.restr){const e=ESP[c.esp];if(!e)return;const req=(e.multi.match(/\b(FOR|DES|INT|SAB|PRE)\b/g)||[]);if(req.length&&!req.some(x=>C.at[x]>=16))C.av.push(`Multiclasse em ${c.esp} pede ${e.multi} (p. 47).`)}});
+  if(N>20)C.av.push('O livro vai até o nível 20. Para passar disso, veja o Guia do Narrador (p. 24).');
+  if(C.sobre&&C.esp>C.cargaMax)C.av.push('Você carrega mais que o dobro do limite: o livro diz que isso é impossível (p. 129).');
+  return C;
+}
+function nivelXp(xp){xp=+xp||0;let l=1;XP_TAB.forEach((v,i)=>{if(xp>=v)l=i+1});return l}
+const milhar=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+function xpInfo(){let t=`XP dá nível ${C.xpNiv}`+(C.xpProx!=null?` · faltam ${milhar(C.xpProx-(+S.xp||0))} para o ${C.xpNiv+1}`:' (máximo)');
+  if((+S.xp||0)>0&&C.xpNiv!==C.N)t+=` · a ficha está no ${C.N}`;return t}
+function xpNivel(){C=calc(S);const alvo=nivelXp(S.xp);let d=alvo-C.N;if(!d)return false;
+  if(d>0){S.classes[0].nivel=(+S.classes[0].nivel||0)+d}
+  else{for(let k=S.classes.length-1;k>=0&&d<0;k--){const c=S.classes[k],tira=Math.min(-d,Math.max(0,(+c.nivel||0)-(k===0?1:0)));c.nivel=(+c.nivel||0)-tira;d+=tira}}
+  return true}
+function custoF(f){const n=+f.nivel||0;if(C.restr){const b=CUSTO_TM[Math.min(4,Math.max(1,n))]||0;return Math.max(1,b-(+f.red||0)+C.almaCusto)}
+  if(!n)return 0;let c=(CUSTO_F[n]??20)-(+f.red||0)-(f.marca?1:0)+C.almaCusto;return Math.max(1,c)}
+/* ================= UTIL ================= */
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=q=>document.querySelector(q);
+const getP=(o,p)=>p.split('.').reduce((a,k)=>a==null?a:a[k],o);
+function setP(o,p,v){const k=p.split('.');let x=o;for(let i=0;i<k.length-1;i++){if(x[k[i]]==null)x[k[i]]={};x=x[k[i]]}x[k[k.length-1]]=v}
+const inp=(p,type='text',extra='')=>{const v=getP(S,p);
+  if(type==='checkbox')return `<input type="checkbox" data-p="${esc(p)}" ${v?'checked':''} ${extra}>`;
+  return `<input type="${type}" data-p="${esc(p)}" value="${esc(v??'')}" ${type==='number'?'inputmode="numeric"':''} ${extra}>`};
+const sel=(p,opts,extra='')=>{const v=getP(S,p);return `<select data-p="${esc(p)}" ${extra}>${opts.map(o=>{const [val,lab]=Array.isArray(o)?o:[o,o];return `<option value="${esc(val)}" ${String(v??'')===String(val)?'selected':''}>${esc(lab)}</option>`}).join('')}</select>`};
+const ta=(p,ph='')=>`<textarea data-p="${esc(p)}" placeholder="${esc(ph)}">${esc(getP(S,p)||'')}</textarea>`;
+const cv=(k,v)=>`<span data-c="${esc(k)}">${esc(v)}</span>`;
+const findHab=n=>ALL.find(h=>h.n===n);
+
+/* ================= SALVAR ================= */
+let saveT=null;
+function loadLocal(){try{return JSON.parse(localStorage.getItem(LKEY)||'{}')}catch(e){return{}}}
+function saveLocal(all){try{localStorage.setItem(LKEY,JSON.stringify(all));return true}catch(e){return false}}
+const status=t=>$('#status').textContent=t;
+function queueSave(){S.updated=Date.now();status('salvando…');clearTimeout(saveT);saveT=setTimeout(saveNow,700)}
+const docOf=f=>({json:JSON.stringify(f),nome:f.nome||'',updated:f.updated||Date.now(),apagada:false});
+/* Banco remoto: Supabase (site próprio) ou banco do Claude (artifact). RB = {nome,save,del,list} */
+let RB=null,SB=null;
+function claudeBackend(c,id){const col=()=>c.collection('data/users/'+id+'/fichas');return{nome:'sua conta',
+  save:f=>col().doc(f.id).set(docOf(f)),
+  del:f=>col().doc(f.id).set({...docOf(f),updated:Date.now(),apagada:true}),
+  list:async()=>{const snap=await col().get();const docs=snap.docs||snap||[];return docs.map(d=>{const x=d.data?d.data():d;if(!x||!x.json)return null;try{return{f:JSON.parse(x.json),apagada:!!x.apagada,updated:+x.updated||0}}catch(e){return null}}).filter(Boolean)}}}
+function supaBackend(sb,uid){const T=()=>sb.from('fichas');const ok=({error})=>{if(error)throw error};return{nome:'sua conta Google',
+  save:async f=>{const row={user_id:uid,id:f.id,nome:f.nome||'',dados:f,updated:f.updated||Date.now(),apagada:false,campanha_id:/^[0-9a-f-]{36}$/i.test(f.campId||'')?f.campId:null};
+    let r=await T().upsert(row);if(r.error&&r.error.code==='23503'){row.campanha_id=null;r=await T().upsert(row);status('a campanha desta ficha não existe mais')}ok(r)},
+  del:async f=>ok(await T().upsert({user_id:uid,id:f.id,nome:f.nome||'',dados:{id:f.id},updated:Date.now(),apagada:true})),
+  list:async()=>{const {data,error}=await T().select('id,dados,updated,apagada');if(error)throw error;
+    return (data||[]).map(r=>({f:{...(r.dados||{}),id:r.id},apagada:!!r.apagada,updated:+r.updated||0}))}}}
+async function saveNow(){
+  clearTimeout(saveT);
+  const all=loadLocal();all.fichas=all.fichas||{};all.fichas[S.id]=S;all.atual=S.id;const okL=saveLocal(all);
+  let okD=false;if(RB){try{await RB.save(S);okD=true}catch(e){console.warn(e)}}
+  status(okD?'salvo na '+RB.nome+' ✓':RB?'sem conexão: salvo neste navegador':okL?'salvo neste navegador ✓':'não foi possível salvar');refreshChars();
+}
+const fichas=()=>Object.values(loadLocal().fichas||{});
+async function syncRemote(){
+  try{
+    const rows=await RB.list();
+    const all=loadLocal();all.fichas=all.fichas||{};let changed=false;const seen=new Set();
+    for(const x of rows){const f=x.f;if(!f||!f.id)continue;seen.add(f.id);
+      const loc=all.fichas[f.id];
+      if(x.apagada){if(loc&&(loc.updated||0)<=x.updated){delete all.fichas[f.id];changed=true}continue}
+      if(!loc||(f.updated||0)>(loc.updated||0)){all.fichas[f.id]=f;changed=true}
+      else if((loc.updated||0)>(f.updated||0))RB.save(loc).catch(()=>{})}
+    for(const f of Object.values(all.fichas))if(!seen.has(f.id))RB.save(f).catch(()=>{});
+    if(changed){saveLocal(all);const cur=all.fichas[S.id]||Object.values(all.fichas)[0];if(cur){S=migrate(cur);render()}}
+    status('sincronizado com a '+RB.nome+' ✓');refreshChars();
+  }catch(e){console.warn(e);const m=String((e&&(e.message||e.code))||'');status(/does not exist|could not find|PGRST205|42P01|schema cache/i.test(m)?'o banco ainda não tem a tabela de fichas (rode o supabase.sql): salvo neste navegador':'sem conexão com o banco ('+m.slice(0,80)+'): salvo neste navegador')}
+}
+async function initDb(){
+  try{const c=await claude.use('db'),u=await claude.use('user');if(!c||!u)return;
+    const id=await u.id();if(!id)return;RB=claudeBackend(c,id);await syncRemote()}catch(e){status('salvo neste navegador')}
+}
+/* ---------- Supabase + login com Google ---------- */
+const CFG=window.FM_CONFIG||{};
+const supaOn=()=>!!(CFG.supabaseUrl&&CFG.supabaseKey);
+async function initSupabase(){
+  const load=src=>new Promise((ok,no)=>{const el=document.createElement('script');el.src=src;el.onload=ok;el.onerror=no;document.head.appendChild(el)});
+  try{await load('supabase.js')}catch(e){try{await load('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js')}catch(e2){}}
+  if(!window.supabase||!window.supabase.createClient){status('não consegui carregar o login: salvo neste navegador');return}
+  SB=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseKey,{auth:{flowType:'pkce',detectSessionInUrl:true,persistSession:true}});
+  const {data}=await SB.auth.getSession();
+  if(location.search.includes('code='))history.replaceState(null,'',location.pathname+location.hash);
+  await onSession(data.session);
+  SB.auth.onAuthStateChange((ev,ses)=>{if(ev==='SIGNED_IN'&&!RB)onSession(ses);if(ev==='SIGNED_OUT')onSession(null)});
+}
+async function onSession(ses){
+  if(ses&&ses.user){
+    const u=ses.user,md=u.user_metadata||{};
+    RB=supaBackend(SB,u.id);
+    const all=loadLocal();
+    if(all.dono&&all.dono!==u.id){localStorage.removeItem(LKEY);S=blank();render()} // outra pessoa usou este navegador
+    const a2=loadLocal();a2.dono=u.id;saveLocal(a2);
+    acct(`${md.avatar_url?`<img src="${esc(md.avatar_url)}" alt="" referrerpolicy="no-referrer">`:''}<span>${esc((md.full_name||md.name||u.email||'').split(' ')[0])}</span><button class="sm" id="bOut">Sair</button>`);
+    $('#dlgLogin').open&&$('#dlgLogin').close();
+    await syncRemote();
+    await handleInvite();
+    if(route()==='campanhas')enterCamp();
+  }else{
+    RB=null;
+    acct(`<button class="sm pri" id="bIn">Entrar com Google</button>`);
+    if(!localStorage.getItem('fm-semconta')||localStorage.getItem('fm-convite'))$('#dlgLogin').showModal();
+    CAMPS=null;campTimer(false);
+    status('sem conta: salvo só neste navegador');
+  }
+}
+function acct(h){const el=$('#acct');el.innerHTML=h;el.classList.remove('hidden')}
+async function loginGoogle(){
+  const {error}=await SB.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});
+  if(error)status('o login falhou: '+error.message)}
+async function logout(){
+  await saveNow();await SB.auth.signOut();
+  localStorage.removeItem(LKEY);S=blank();render();refreshChars();status('você saiu da conta');
+}
+function migrate(f){const b=blank();const o=Object.assign(b,f);for(const k of ['atributos','pv','pe','alma','alt','morte','atk','outros','reg','perAtr','aptN','tec'])o[k]=Object.assign(b[k]||{},f[k]||{});o.tec.dom=Object.assign(blank().tec.dom,o.tec.dom||{});['feiticos','votos','invoc'].forEach(k=>{if(!Array.isArray(o.tec[k]))o.tec[k]=[]});return o}
+function refreshChars(){const fs=fichas();if(!fs.find(f=>f.id===S.id))fs.push(S);fs.sort((a,b)=>(a.nome||'').localeCompare(b.nome||''));
+  $('#charSel').innerHTML=fs.map(f=>`<option value="${esc(f.id)}" ${f.id===S.id?'selected':''}>${esc(f.nome||'Sem nome')}</option>`).join('')}
+
+/* ================= RENDER ================= */
+let C={};
+const route=()=>(location.hash||'#inicio').slice(1).split('?')[0];
+const VIEWS=()=>({ficha:vFicha,habilidades:vHabs,tecnica:vTec,registro:vReg,campanhas:vCamp,inicio:vHome,temas:vTemas,guia:vGuia});
+let rendering=false;
+function render(){if(rendering)return;rendering=true;try{render_()}finally{rendering=false}}
+function render_(){
+  C=calc(S);const r=route();
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+r));
+  $('#main').innerHTML=(VIEWS()[r]||vHome)();
+  if(r==='campanhas')enterCamp();else campTimer(false);
+  if(r==='habilidades')renderCatalog();
+  upd();
+}
+function flat(){
+  const pct=(a,b)=>(b?Math.max(0,Math.min(100,a/b*100)):0)+'%';
+  const m={N:C.N,tb:sg(C.tb),pvMax:C.pvMax,pvAtual:C.pvAtual,peMax:C.peMax,peAtual:C.peAtual,dv:C.dv,def:C.def,defSrc:C.defSrc||'',pvSrc:C.pvSrc||'',peSrc:C.peSrc||'',ini:sg(C.ini),aten:C.aten,
+    desl:String(C.desl).replace('.',',')+' m',cd:C.cd,cdt:C.cdt,cc:sg(C.cc),dist:sg(C.dist),am:sg(C.am),carga:C.carga,espOc:String(C.esp).replace('.',','),
+    sobre:C.sobre,ex3:C.ex>=3,pvW:pct(C.pvAtual,C.pvMax),peW:pct(C.peAtual,C.peMax),altW:pct(+S.alt.atual||0,+S.alt.max||0),
+    alma:C.alma,almaMax:C.almaMax,almaEst:C.almaEst,almaW:pct(C.alma,C.almaMax),almaRuim:C.almaPen>0,
+    almaTxt:C.almaPen?`−${C.almaPen} em testes e rolagens · técnicas +${C.almaCusto} PE`:'sem penalidade',
+    aptGasto:C.aptGasto,aptPts:C.aptPts,aptOver:C.aptGasto>C.aptPts,grauSug:grauNivel(C.N)};
+  for(const a of ATR){m['at'+a]=C.at[a];m['m'+a]=sg(C.m[a]);m['au'+a]=C.auto[a]}
+  for(const k in C.per)m['per'+k]=sg(C.per[k]);for(const k in C.tr)m['tr'+k]=sg(C.tr[k]);
+  (S.tec.feiticos||[]).forEach((f,i)=>{m['fc'+i]=custoF(f);(f.vars||[]).forEach((v,j)=>m['fv'+i+'_'+j]=custoF({...f,nivel:v.nivel}))});
+  m.xpInfo=xpInfo();
+  return m;
+}
+function upd(){C=calc(S);const m=flat();
+  document.querySelectorAll('[data-c]').forEach(el=>{const k=el.dataset.c;if(k in m)el.textContent=m[k]});
+  document.querySelectorAll('[data-w]').forEach(el=>{const k=el.dataset.w;if(k in m)el.style.width=m[k]});
+  document.querySelectorAll('[data-show]').forEach(el=>el.classList.toggle('hidden',!m[el.dataset.show]));
+  document.querySelectorAll('[data-bal]').forEach(el=>{const i=+el.dataset.bal;const f=S.tec.feiticos[i];if(f)el.innerHTML=balHtml(f)})}
+
+/* ---------- lembrete do nível ---------- */
+function nFeitUsados(){return S.tec.feiticos.reduce((a,f)=>a+1+(f.vars||[]).length,0)}
+function lembrete(){
+  const chip=(cls,html)=>`<div class="lchip ${cls}">${html}</div>`;
+  const falta=C.habEsp-C.nHab,nf=nFeitUsados(),acima=S.tec.feiticos.filter(f=>(+f.nivel||0)>C.fMax).length;
+  const nV=S.tec.votos.length;
+  return `<section class="p c12 lemb" aria-label="Lembrete do nível"><div class="lrow">
+    ${chip('',`<span>Nível · ${esc(C.grau)}</span><b>${C.N}</b><small>${cv('xpInfo',xpInfo())}</small>`)}
+    ${chip(C.nHab>C.habEsp?'over':falta>0?'falta':'ok',`<span>Hab. de especialização + talentos</span><b>${C.nHab} / ${C.habEsp}</b><small>${C.nHab>C.habEsp?'passou do limite':falta>0?`falta${falta>1?'m':''} ${falta} para escolher`:'tudo certo'}${C.flex?` · +${C.flex} talento ou aptidão (Sem Técnica)`:''}</small>`)}
+    ${C.semTec&&!C.restr?'':chip(nf>C.nFeit||acima?'over':nf<C.nFeit?'falta':'ok',`<span>${C.restr?'Técnicas marciais':'Feitiços'}</span><b>${nf} / ${C.nFeit}</b><small>nível máximo ${C.fMax}${acima?` · ${acima} acima do nível`:''}${C.restr?'':' · variações contam'}</small>`)}
+    ${C.restr?'':chip(C.nApt>C.aptExp?'over':C.nApt<C.aptExp?'falta':'ok',`<span>Aptidões amaldiçoadas</span><b>${C.nApt} / ${C.aptExp}</b><small>${C.nApt<C.aptExp?'ainda pode escolher':C.nApt>C.aptExp?'passou do limite':'no limite'}</small>`)}
+    ${C.restr?'':chip(C.aptGasto>C.aptPts?'over':C.aptGasto<C.aptPts?'falta':'ok',`<span>Pontos de aptidão</span><b>${C.aptGasto} / ${C.aptPts}</b><small>1 a cada nível par, +1 no 10 e no 20</small>`)}
+    ${chip('',`<span>Pontos de atributo</span><b>${C.ptsAtr}</b><small>2 a cada 4 níveis${S.origem==='Derivado'?' (+1 do Derivado)':''}</small>`)}
+    ${nV?chip(nV>C.nVotos?'over':'ok',`<span>Votos de restrição</span><b>${nV} / ${C.nVotos}</b><small>limite = bônus de treinamento</small>`):''}
+  </div>${C.av.length?`<div class="list" style="margin-top:8px">${C.av.map(a=>`<p class="warn">${esc(a)}</p>`).join('')}</div>`:''}</section>`}
+
+/* ---------- Ficha ---------- */
+const CONDS_FICHA=['Abalado','Amedrontado','Envenenado','Desprevenido','Enredado','Caído','Lento','Imóvel','Paralisado','Agarrado','Cego','Surdo','Atordoado','Condenado','Enjoado','Exposto','Fragilizado','Sangramento'];
+function vFicha(){
+  const cls=S.classes.map((c,i)=>`<div class="row" style="margin-bottom:6px">
+    <label style="flex:2 1 190px">${i===0?'Especialização':'Multiclasse'}${sel('classes.'+i+'.esp',Object.keys(ESP),'data-r')}</label>
+    <label style="flex:0 1 90px">Nível${inp('classes.'+i+'.nivel','number','min="0" max="20" data-r')}</label>
+    <label style="flex:1 1 130px">Atributo-chave${sel('classes.'+i+'.chave',ESP[c.esp].chave.map(a=>[a,ATRN[a]]),'data-r')}</label>
+    ${i>0?`<button class="del" data-act="delClass" data-i="${i}" aria-label="Remover multiclasse">×</button>`:''}</div>`).join('');
+  const m=flat(),orgs=Object.keys(DATA.orig),clas=Object.keys(DATA.clas);
+  const tecOpts=[['','Automático ('+C.atrTec+')'],...['INT','SAB','PRE','FOR','DES','CON'].map(a=>[a,ATRN[a]])];
+  return `<div class="grid">${lembrete()}
+  <section class="p c8"><h2>Personagem</h2>
+    <div class="row"><label style="flex:2 1 200px">Nome${inp('nome','text','data-r="names"')}</label><label>Jogador${inp('jogador')}</label><label>Campanha${inp('campanha')}</label></div>
+    <div class="row" style="margin-top:8px">
+      <label>Origem${sel('origem',orgs,'data-r')}</label>
+      ${S.origem==='Herdado'?`<label>Clã${sel('cla',[['','Escolha o clã'],...clas,['Outro','Outro (escreva nas notas)']],'data-r')}</label>`:''}
+      <label>Grau${sel('grau',[['','Sugestão pelo nível: '+grauNivel(C.N)],...GRAUS])}</label>
+      <label style="flex:0 1 160px">Experiência (XP)${inp('xp','text','inputmode="numeric" autocomplete="off"')}<small class="note" style="display:block;margin-top:2px">${cv('xpInfo',xpInfo())}</small></label></div>
+    <div style="margin-top:12px">${cls}
+      ${S.classes.length<3&&!C.restr?'<button class="sm ghost" data-act="addClass">+ Multiclasse</button>':''}
+      <p class="note" style="margin-top:6px"><span class="tag red">Nível ${cv('N',C.N)}</span> <span class="tag">Treinamento ${cv('tb',sg(C.tb))}</span>
+      ${S.classes.map(c=>` <b>${esc(c.esp)}</b> (p. ${ESP[c.esp].pg}): TR ${ESP[c.esp].tr}; perícias ${ESP[c.esp].per}; ${ESP[c.esp].eq}.`).join('')}</p></div>
+    ${C.semTec?'':`<div class="row" style="margin-top:8px"><label style="flex:0 1 260px">Atributo da técnica (CD e ataque amaldiçoado)${sel('atrTec',tecOpts,'data-r')}</label></div>`}
+  </section>
+  <section class="p c4"><h2>Retrato</h2>
+    <div class="frame"><span class="tsuba a"></span><span class="tsuba b"></span><span class="tsuba c"></span><span class="tsuba d"></span>
+    <label class="portrait" for="fImg">${S.imagem?`<img src="${esc(S.imagem)}" alt="Retrato do personagem">`:'Toque para escolher uma imagem'}</label></div>
+    <div class="plate"><span class="hanko" aria-hidden="true">${C.restr?'縛':'呪'}</span><b>${esc(S.nome||'Sem nome')}</b><small>${esc([C.grau,S.origem,S.origem==='Herdado'?S.cla:''].filter(Boolean).join(' · '))}</small></div>
+    <input type="file" id="fImg" accept="image/*" class="hidden">${S.imagem?'<button class="sm ghost" data-act="rmImg" style="margin-top:6px">Remover imagem</button>':''}</section>
+
+  <section class="c12 vitals">
+    <div class="vit"><label>Pontos de Vida</label><div class="big">${cv('pvAtual',C.pvAtual)} <small>/ ${cv('pvMax',C.pvMax)}</small></div>
+      <div class="bar"><i data-w="pvW" style="width:${m.pvW}"></i></div>
+      <div class="mini"><label>Perdidos${inp('pv.perdidos','number')}</label><label>Curados${inp('pv.curados','number')}</label><label>Temp.${inp('pv.temp','number')}</label></div>
+      <p class="note" style="margin-top:6px">${cv('pvSrc',C.pvSrc)}</p>
+      <p class="note warn" data-show="ex3" style="margin-top:6px">Exaustão 3+ reduz a vida máxima.</p></div>
+    <div class="vit"><label>${esc(C.peNome)}</label><div class="big">${cv('peAtual',C.peAtual)} <small>/ ${cv('peMax',C.peMax)}</small></div>
+      <div class="bar pe"><i data-w="peW" style="width:${m.peW}"></i></div>
+      <div class="mini"><label>Gastos${inp('pe.perdidos','number')}</label><label>Recup.${inp('pe.curados','number')}</label><label>Temp.${inp('pe.temp','number')}</label></div>
+      <p class="note" style="margin-top:6px">${cv('peSrc',C.peSrc)}</p></div>
+    <div class="vit"><label>Integridade da alma <small class="note">(p. 311)</small></label><div class="big">${cv('alma',C.alma)} <small>/ ${cv('almaMax',C.almaMax)}</small></div>
+      <div class="bar alma"><i data-w="almaW" style="width:${m.almaW}"></i></div>
+      <div class="row" style="gap:8px"><label style="flex:0 1 110px">Dano na alma${inp('alma.dano','number','min="0"')}</label><div><span class="tag" >${cv('almaEst',C.almaEst)}</span><br><small class="note">${cv('almaTxt',m.almaTxt)}</small></div></div></div>
+    <div class="vit"><label>Exaustão (0 a 6)</label><div class="big">${inp('exaustao','number','min="0" max="6" style="font-size:28px;width:90px"')}</div>
+      <p class="note">−1 em tudo e −1,5 m por nível; 2: Desprevenido; 3: −vida máx.; 6: morte.</p>
+      <div class="row"><button class="sm ghost" data-act="descCurto" title="Recupera metade do PE máximo">Descanso curto</button><button class="sm ghost" data-act="descanso">Descanso longo</button></div></div>
+    <div class="vit"><label>Portas da Morte <small class="note">(p. 313)</small></label>
+      <div class="dots" style="margin:6px 0">Sucessos ${[1,2,3].map(n=>`<input type="checkbox" data-act="morte" data-k="s" data-n="${n}" ${S.morte.s>=n?'checked':''} aria-label="Sucesso ${n}">`).join('')}</div>
+      <div class="dots">Falhas ${[1,2,3].map(n=>`<input type="checkbox" data-act="morte" data-k="f" data-n="${n}" ${S.morte.f>=n?'checked':''} aria-label="Falha ${n}">`).join('')}</div>
+      <div class="row" style="margin-top:8px"><label style="flex:0 1 110px">Dados gastos${inp('dvGastos','number','min="0"')}</label><div><span class="note">Dados de vida</span><br><b>${cv('dv',C.dv)}</b></div></div></div>
+    <div class="vit"><label>${inp('alt.nome','text','style="padding:2px 6px;font-size:13px" aria-label="Nome do valor extra"')}</label><div class="big">${inp('alt.atual','number','style="width:80px;font-size:26px;display:inline-block" aria-label="Atual"')} <small>/ ${inp('alt.max','number','style="width:70px;display:inline-block" aria-label="Máximo"')}</small></div>
+      <div class="bar"><i data-w="altW" style="width:${m.altW}"></i></div><p class="note">Para cargas, empolgação, acúmulos…</p></div>
+  </section>
+
+  <section class="p c12"><h2>Condições ativas <small>as marcadas com * mudam os números sozinhas</small></h2>
+    <div class="cgrid">${CONDS_FICHA.map(c=>`<label class="tog chk ${C.cs.has(c)?'on':''}"><input type="checkbox" data-act="cond" data-n="${esc(c)}" ${C.cs.has(c)?'checked':''}> ${esc(c)}${['Abalado','Amedrontado','Envenenado','Desprevenido','Enredado','Caído','Lento','Imóvel','Paralisado'].includes(c)?' *':''}</label>`).join('')}</div>
+    <p class="note" style="margin-top:6px">Efeitos completos na aba Campanhas → Regras rápidas, ou no livro p. 317-320. Condições iguais não acumulam.</p></section>
+
+  <section class="p c12"><h2>Atributos <small>valor = base + bônus − penalidade</small></h2>
+    <div class="attrs">${ATR.map(a=>`<div class="attr"><b>${ATRN[a]}</b><div class="mod">${cv('m'+a,sg(C.m[a]))}</div><div class="val">valor ${cv('at'+a,C.at[a])}</div>
+      <div class="auto">${cv('au'+a,C.auto[a])}</div>
+      <div class="ins"><label>Base${inp('atributos.'+a+'.base','number')}</label><label>Bônus${inp('atributos.'+a+'.bonus','number')}</label><label>Penal.${inp('atributos.'+a+'.penal','number')}</label></div></div>`).join('')}</div>
+    <p class="note">Limite natural 20${S.origem==='Restringido'?' (30 nos físicos para o Restringido)':''}. Bônus da origem: veja a habilidade “Bônus em Atributo” na lista abaixo.</p></section>
+
+  ${C.restr?'':`<section class="p c12"><h2>Perfil amaldiçoado <small>níveis de aptidão de 0 a 5 · pontos ${cv('aptGasto',C.aptGasto)} / ${cv('aptPts',C.aptPts)}</small></h2>
+    <div class="apts">${APT.map(([k,n])=>`<div class="apt"><b>${k}</b><span>${n}</span>${inp('aptN.'+k,'number','min="0" max="5" data-r')}</div>`).join('')}</div>
+    <p class="warn" data-show="aptOver">Você distribuiu mais pontos de aptidão do que tem.</p>
+    <p class="note">Ganha 1 ponto a cada nível par e +1 extra no 10 e no 20 (p. 173). Os níveis liberam aptidões no catálogo (os selos “com AU 2” etc.).</p></section>`}
+
+  <section class="p c7"><h2>Perícias <small>T treinado · M mestre (1,5× o bônus) · * exige treino</small></h2>
+    <div class="scroll"><table><thead><tr><th>Perícia</th><th>Atr.</th><th>T</th><th>M</th><th class="n">Outros</th><th class="n">Total</th></tr></thead><tbody>
+    ${PER.map(([n,a,c])=>perRow(n,esc(n)+(c?' <span class="tag" title="Perícia complementar: use se a mesa adotar">compl.</span>':''),'perAtr.'+n,a)).join('')}
+    ${S.oficios.map((o,i)=>perRow('Ofício#'+i,`Ofício ${inp('oficios.'+i,'text','placeholder="tipo" style="width:120px;padding:3px 6px" aria-label="Tipo de ofício"')}`,'perAtr.Ofício#'+i,'INT')).join('')}
+    ${S.extras.map((o,i)=>perRow('Extra#'+i,inp('extras.'+i+'.nome','text','placeholder="Extra" style="width:130px;padding:3px 6px" aria-label="Perícia extra"'),'extras.'+i+'.atr','-',true)).join('')}
+    </tbody></table></div>${C.versa?`<p class="note">Versatilidade do Restringido: +${C.versa} em todas as perícias.</p>`:''}</section>
+
+  <section class="c5" style="display:flex;flex-direction:column;gap:14px">
+    <div class="p"><h2>Testes de resistência</h2><table><thead><tr><th>Teste</th><th>Atr.</th><th>T</th><th>M</th><th class="n">Outros</th><th class="n">Total</th></tr></thead><tbody>
+      ${TRS.map(([n,a])=>`<tr><td>${n}</td><td class="muted">${a}</td><td>${inp('tr.'+n+'.t','checkbox')}</td><td>${inp('tr.'+n+'.m','checkbox')}</td><td class="n">${inp('tr.'+n+'.o','number')}</td><td class="tot">${cv('tr'+n,sg(C.tr[n]))}</td></tr>`).join('')}
+    </tbody></table></div>
+    <div class="p"><h2>Jogadas de ataque</h2><table><thead><tr><th>Ataque</th><th>Atr.</th><th>T</th><th class="n">Outros</th><th class="n">Total</th></tr></thead><tbody>
+      <tr><td>Corpo a corpo</td><td>${sel('atk.cc.atr',['FOR','DES'])}</td><td>${inp('atk.cc.t','checkbox')}</td><td class="n">${inp('atk.cc.o','number')}</td><td class="tot">${cv('cc',sg(C.cc))}</td></tr>
+      <tr><td>Distância</td><td>${sel('atk.dist.atr',['FOR','DES'])}</td><td>${inp('atk.dist.t','checkbox')}</td><td class="n">${inp('atk.dist.o','number')}</td><td class="tot">${cv('dist',sg(C.dist))}</td></tr>
+      ${C.semTec?'':`<tr><td>Amaldiçoado</td><td class="muted">${esc(C.atrTec)}</td><td class="muted">sempre</td><td class="n">${inp('atk.am.o','number')}</td><td class="tot">${cv('am',sg(C.am))}</td></tr>`}
+    </tbody></table><p class="note">Ataque = treino + metade do nível + atributo (p. 279).</p></div>
+  </section>
+
+  <section class="p c12"><h2>Estatísticas <small>o campo sob cada número soma outros bônus</small></h2>
+    <div class="stats">
+      <div class="stat"><span>Defesa</span><b>${cv('def',C.def)}</b>${inp('outros.def','number','aria-label="Outros bônus de Defesa"')}<span class="note">${cv('defSrc',C.defSrc)}</span></div>
+      <div class="stat"><span>Uniforme</span>${sel('unif',Object.keys(UNIF),'data-r')}${C.restr?`<label style="margin-top:4px">Restrito pelos Céus${sel('restDef',[['','—'],...ATR],'data-r')}</label>`:''}</div>
+      <div class="stat"><span>Escudo</span>${sel('escudo',[['','Nenhum'],...DATA.escudos.map(e=>[e.n,`${e.n} (RD ${e.rd})`])],'data-r')}</div>
+      <div class="stat"><span>CD de especialização</span><b>${cv('cd',C.cd)}</b><div class="row" style="gap:4px;flex-wrap:nowrap">${sel('cdAtr',[['','Atrib. da 1ª esp.'],...ATR],'data-r style="padding:3px;font-size:13px" aria-label="Atributo da CD"')}${inp('outros.cd','number','style="width:60px" aria-label="Outros bônus de CD"')}</div></div>
+      ${C.semTec?'':`<div class="stat"><span>CD amaldiçoada</span><b>${cv('cdt',C.cdt)}</b>${inp('outros.cdt','number','aria-label="Outros bônus de CD amaldiçoada"')}</div>`}
+      <div class="stat"><span>Deslocamento</span><b>${cv('desl','')}</b>${inp('outros.desl','number','step="1.5" aria-label="Outros bônus de deslocamento"')}</div>
+      <div class="stat"><span>Atenção</span><b>${cv('aten',C.aten)}</b>${inp('outros.aten','number','aria-label="Outros bônus de Atenção"')}</div>
+      <div class="stat"><span>Iniciativa</span><b>${cv('ini',sg(C.ini))}</b>${inp('outros.ini','number','aria-label="Outros bônus de Iniciativa"')}</div>
+      <div class="stat"><span>Vida e PE extras</span><div class="row" style="gap:4px;flex-wrap:nowrap"><label>PV${inp('outros.pv','number')}</label><label>PE${inp('outros.pe','number')}</label></div><label style="margin-top:4px">PV por nível${inp('vidaNvl','number')}</label></div>
+    </div>
+    <p class="warn" data-show="sobre" style="margin-top:10px">Sobrecarregado: −5 Defesa e −4,5 m (veja o inventário).</p></section>
+
+  <section class="p c6"><h2>RD, vulnerabilidades, resistências e imunidades</h2>
+    ${C.rdAuto.length?`<p class="note">${C.rdAuto.map(r=>`<span class="tag ind">${esc(r[0])}: RD ${r[2]} (${esc(r[1])})</span>`).join(' ')}</p>`:''}
+    <table><tbody>${S.rd.map((r,i)=>`<tr><td>${sel('rd.'+i+'.tipo',DANOS,'style="width:auto" aria-label="Tipo"')}</td><td>${sel('rd.'+i+'.cond',['-','Vulnerável','Resistente','Imune'],'style="width:auto" aria-label="Condição"')}</td><td class="n">${inp('rd.'+i+'.v','number','aria-label="RD"')}</td><td><button class="del" data-act="rmRd" data-i="${i}" aria-label="Remover">×</button></td></tr>`).join('')}</tbody></table>
+    <button class="sm ghost" data-act="addRd" style="margin-top:6px">+ Linha</button></section>
+  <section class="p c6"><h2>Ataques <small>pegue armas prontas no inventário</small></h2>
+    <div class="scroll"><table><thead><tr><th>Arma</th><th>Bônus</th><th>Dano</th><th>Crítico</th><th>Propriedades</th><th></th></tr></thead><tbody>
+    ${S.armas.map((a,i)=>`<tr>${['nome','bonus','dano','crit','props'].map(k=>`<td>${inp('armas.'+i+'.'+k,'text',`style="min-width:${k==='nome'||k==='props'?130:64}px" aria-label="${k}"`)}</td>`).join('')}<td><button class="del" data-act="rmA" data-i="${i}" aria-label="Remover ataque">×</button></td></tr>`).join('')}
+    </tbody></table></div><button class="sm ghost" data-act="addA" style="margin-top:6px">+ Ataque</button></section>
+
+  <section class="p c12"><h2>Habilidades e talentos <small>escolha na aba Habilidades</small></h2>${habList(true)}
+    <label style="margin-top:12px">Anotações${ta('reg.notas')}</label></section>
+  </div>`;
+}
+function perRow(key,label,atrPath,def,extra){const p=S.per[key]||{};const at=getP(S,atrPath)||def;
+  return `<tr><td>${label}</td><td>${sel(atrPath,extra?['-',...ATR]:ATR,'aria-label="Atributo"').replace(`value="${esc(at)}"`,`value="${esc(at)}" selected`)}</td><td>${inp('per.'+key+'.t','checkbox','aria-label="Treinado"')}</td><td>${inp('per.'+key+'.m','checkbox','aria-label="Mestre"')}</td><td class="n">${inp('per.'+key+'.o','number','aria-label="Outros"')}</td><td class="tot">${cv('per'+key,sg(C.per[key]))}</td></tr>`}
+
+/* ---------- habilidades automáticas ---------- */
+function autoHabs(){
+  const out=[];
+  S.classes.forEach(c=>(DATA.base[c.esp]||[]).filter(b=>b.l<=(+c.nivel||0)).forEach(b=>out.push({n:b.n,c:'Base de '+c.esp,l:b.l,d:b.d})));
+  const o=DATA.orig[S.origem];if(o)o.f.forEach(f=>out.push({n:f.n,c:'Origem: '+S.origem,d:f.d}));
+  const k=S.origem==='Herdado'&&DATA.clas[S.cla];if(k)k.f.forEach(f=>out.push({n:f.n,c:'Clã: '+S.cla,d:f.d}));
+  return out;
+}
+function kindOf(c){c=c||'';
+  if(/^Base de|^Habilidade de|^Opção de (?!Origem)/.test(c))return 'esp';
+  if(/^Talento/.test(c))return 'tal';if(/^Aptidão/.test(c))return 'apt';
+  if(/^Clã/.test(c))return 'cla';if(/Origem/.test(c))return 'ori';return 'gen'}
+function preview(d,n){d=String(d||'').replace(/\s+/g,' ').trim();if(n){const k=n.replace(/\s*\(.*\)$/,'').trim();if(d.toLowerCase().startsWith(k.toLowerCase()))d=d.slice(k.length).replace(/^[\s.:—–-]+/,'')}const m=d.match(/^.{20,160}?[.!?](\s|$)/);return m?m[0].trim():d.slice(0,140)+(d.length>140?'…':'')}
+function peOf(d){const m=String(d||'').match(/(\d+)\s?(?:PE\b|pontos? de energia)/i);return m?m[1]:''}
+function seal(h){return h.l?`<span class="seal" aria-label="Nível ${h.l}"><span><small>nv</small>${h.l}</span></span>`:h.nv?`<span class="seal" aria-label="Nível ${h.nv}"><span><small>nv</small>${h.nv}</span></span>`:`<span class="seal" aria-hidden="true">${esc((h.n||'?').trim()[0]||'?')}</span>`}
+function aptChips(h){return (h.ap||[]).map(r=>{const [k,v]=r.split(' ');const ok=(+S.aptN[k]||0)>=+v;return `<span class="chip ${ok?'okc':'noc'}" title="${ok?'Você já tem':'Ainda não tem'} ${esc(r)}">com ${esc(r)}</span>`}).join('')}
+function habCard(h,o={}){
+  const k=kindOf(h.c),pe=o.custo||peOf(h.d);
+  const chips=[`<span class="chip">${esc(h.c)}</span>`];
+  if(h.g&&!/^Habilidade|^Talento/.test(h.c))chips.push(`<span class="chip plain">${esc(h.g.replace(/^Aptidões De /,''))}</span>`);
+  chips.push(aptChips(h));
+  if(h.nv&&!h.l)chips.push(`<span class="chip plain">nível ${h.nv}</span>`);
+  if(pe)chips.push(`<span class="chip pe">${esc(/PE/i.test(pe)?pe:pe+' PE')}</span>`);
+  if(o.usos)chips.push(`<span class="chip plain">usos ${esc(o.usos)}</span>`);
+  return `<details class="hab k-${k} ${o.ribbon?'has-ribbon':''} ${o.have?'have':''}"><summary>${o.ribbon?`<span class="ribbon">${esc(o.ribbon)}</span>`:''}${seal(h)}
+    <span class="ht"><b>${esc(h.n)}</b><span class="hsub">${esc(preview(h.d,h.n))}</span></span>
+    <span class="hend">${o.end?`<span data-stop>${o.end}</span>`:''}<span class="chev" aria-hidden="true"></span></span>
+    <span class="chips">${chips.join('')}</span></summary>
+    <div class="body">${o.ctl||''}${h.p?`<p class="note"><b>Pré-requisito:</b> ${esc(h.p)}</p>`:''}${o.custom||esc(h.d)}</div></details>`}
+function habList(withAuto){
+  const auto=withAuto?autoHabs():[];
+  const R=S.habs.map((h,i)=>{const usos=(h.um!==''&&h.um!=null&&+h.um)?`${h.ua??h.um}/${h.um}`:'';
+    return habCard(h,{have:true,custo:h.custo,usos,
+      end:`<button class="del" data-act="rmHab" data-i="${i}" aria-label="Remover ${esc(h.n)}">×</button>`,
+      ctl:`<div class="hctl" data-stop><label class="w">Tipo${sel('habs.'+i+'.o',['Esp.','Tal.','Apt.','Orig.','Extra'])}</label><label>Nível${inp('habs.'+i+'.nv','number')}</label><label>Usos atuais${inp('habs.'+i+'.ua','number')}</label><label>Usos máx.${inp('habs.'+i+'.um','number')}</label><label class="w">Custo${inp('habs.'+i+'.custo','text','placeholder="PE"')}</label></div>`,
+      custom:h.custom?`<label>Nome${inp('habs.'+i+'.n')}</label><label>Descrição${ta('habs.'+i+'.d')}</label>`:null})}).join('');
+  const groups=[];
+  S.classes.forEach(c=>{const L=auto.filter(h=>h.c==='Base de '+c.esp);if(L.length)groups.push({k:'esp',t:'Pela especialização: '+c.esp,sub:'nível '+(+c.nivel||0),L,rib:'Pela especialização'})});
+  const ori=auto.filter(h=>/^Origem/.test(h.c));if(ori.length)groups.push({k:'ori',t:'Pela origem: '+S.origem,sub:'',L:ori,rib:'Pela origem'});
+  const cla=auto.filter(h=>/^Clã/.test(h.c));if(cla.length)groups.push({k:'cla',t:'Pelo clã: '+S.cla,sub:'',L:cla,rib:'Pelo clã'});
+  const G=groups.map(g=>`<section class="hgroup k-${g.k}"><div class="hhead"><h3>${esc(g.t)}</h3><span class="chip">${g.L.length} ${g.L.length>1?'habilidades':'habilidade'}${g.sub?' · '+esc(g.sub):''}</span></div>
+    <div class="hlist">${g.L.map(h=>habCard(h,{auto:true,ribbon:g.rib})).join('')}</div></section>`).join('');
+  return `<div class="hlist">${G}${withAuto&&G?'<h3 style="font-size:15px;margin-top:6px">Escolhidas por você</h3>':''}${R||'<p class="note">Nenhuma habilidade escolhida ainda. Abra a aba Habilidades e toque em Adicionar.</p>'}</div>`;
+}
+
+/* ---------- aba Habilidades ---------- */
+let F={q:'',cat:'',lvl:'meu',only:false,apt:false},lim=60;
+function vHabs(){
+  const cats=[...new Set(ALL.map(h=>h.c))];
+  return `<div class="grid">${lembrete()}
+  <section class="p c12"><h2>Na ficha</h2>${habList(false)}<button class="sm ghost" data-act="custom" style="margin-top:10px">+ Habilidade personalizada</button></section>
+  <section class="p c12"><h2>Livro de Regras <small>${ALL.length} entradas: habilidades, talentos e aptidões</small></h2>
+    <div class="filters">
+      <label>Buscar<input id="fq" value="${esc(F.q)}" placeholder="nome ou texto, ex.: cobrir-se"></label>
+      <label>Categoria<select id="fcat"><option value="">Tudo que combina com a ficha</option><option value="*" ${F.cat==='*'?'selected':''}>Tudo</option>${cats.map(c=>`<option ${F.cat===c?'selected':''}>${esc(c)}</option>`).join('')}</select></label>
+      <label>Nível<select id="flvl"><option value="meu" ${F.lvl==='meu'?'selected':''}>Até o meu nível</option><option value="todos" ${F.lvl==='todos'?'selected':''}>Qualquer nível</option></select></label>
+      <div class="list" style="gap:4px"><label class="chk"><input type="checkbox" id="fonly" ${F.only?'checked':''}> esconder as que já tenho</label>
+      <label class="chk"><input type="checkbox" id="fapt" ${F.apt?'checked':''}> só aptidões que meu perfil libera</label></div>
+    </div>
+    <div id="cat" class="hlist"></div><p id="catMore" class="note"></p></section></div>`;
+}
+function catFilter(){
+  const q=F.q.trim().toLowerCase(),mine=new Set(S.habs.map(h=>h.id)),esps=S.classes.map(c=>c.esp);
+  const lv=e=>S.classes.filter(c=>c.esp===e).reduce((a,c)=>a+(+c.nivel||0),0);
+  return ALL.filter(h=>{
+    if(F.only&&mine.has(h.id))return false;
+    if(F.cat&&F.cat!=='*'&&h.c!==F.cat)return false;
+    if(!F.cat){
+      const m=h.c.match(/^(?:Habilidade|Opção) de (.+)$/);
+      if(m&&m[1]!=='Origem'&&!esps.includes(m[1]))return false;
+      if(h.c==='Aptidão Amaldiçoada'&&C.restr)return false;
+    }
+    if(F.apt&&(h.ap||[]).some(r=>{const [k,v]=r.split(' ');return (+S.aptN[k]||0)<+v}))return false;
+    if(F.lvl==='meu'){const m=h.c.match(/^Habilidade de (.+)$/);if(h.l&&m&&h.l>lv(m[1]))return false;if(h.nv&&h.nv>C.N)return false}
+    if(q&&!(h.n.toLowerCase().includes(q)||h.d.toLowerCase().includes(q)))return false;
+    return true});
+}
+function renderCatalog(){
+  const list=catFilter(),mine=new Set(S.habs.map(h=>h.id));
+  $('#cat').innerHTML=list.slice(0,lim).map(h=>habCard(h,{have:mine.has(h.id),
+    end:`<button class="sm ${mine.has(h.id)?'ghost':'pri'}" data-act="addHab" data-id="${esc(h.id)}">${mine.has(h.id)?'Adicionar de novo':'Adicionar'}</button>`})).join('')||'<p class="note">Nada encontrado com esses filtros.</p>';
+  $('#catMore').innerHTML=list.length>lim?`Mostrando ${lim} de ${list.length}. <button class="sm ghost" data-act="more">Mostrar mais</button>`:`${list.length} resultado(s).`;
+}
+
+/* ================= TÉCNICA AMALDIÇOADA ================= */
+const ACOES=['Comum','Completa','Bônus','Reação','Livre','Movimento'];
+const TIPOF=[['dtr','Dano · alvo único com TR'],['dat','Dano · alvo único com ataque'],['dar','Dano · área ou vários alvos'],['cur','Cura · alvo único'],['cua','Cura · área'],['aux','Auxiliar (bônus, Defesa, RD…)'],['esp','Especial / utilidade'],['shk','Criação de shikigami'],['trf','Transformação'],['gol','Golpeador']];
+// tabelas de referência (p. 205, 206 e 228): [dados, faces]
+const REFD={dtr:[[1,10],[3,8],[7,8],[12,8],[14,10],[18,12]],dat:[[1,10],[4,8],[8,8],[14,8],[16,10],[20,12]],dar:[[0,0],[2,8],[4,8],[5,12],[10,10],[12,12]],
+  cur:[[0,0],[3,6],[6,6],[7,8],[10,10],[16,10]],cua:[[0,0],[2,6],[4,6],[4,10],[7,10],[12,10]]};
+const ALC=['9 m','12 m','18 m','24 m','30 m','48 m'],AREA=['–','4,5 m','6 m','9 m','12 m','18 m'];
+const REQ=[['0','Sem requisito'],['1','Fácil (+1 dado)'],['2','Médio (+2 dados)'],['3','Difícil (+3 dados)'],['5','Impossível (+5 dados)']];
+const CONDC=[['0','Nenhuma'],['1','Fraca (−1 dado)'],['3','Média (−3 dados)'],['5','Forte (−5 dados)'],['8','Extrema (−8 dados)']];
+const media=(n,f)=>Math.floor(n*(f+1)/2);
+function balCalc(f){const n=Math.max(0,Math.min(5,+f.nivel||0)),r=REFD[f.tipo];if(!r||!r[n][0])return null;const b=f.bal||{};
+  const [d0,fc]=r[n];
+  const acao=f.conj==='Completa'?n:f.conj==='Bônus'?-(1+n):0;
+  const troca=-((+b.acerto||0)/2)-(+b.cd||0)-((+b.alc||0)/6)-((+b.area||0)/1.5);
+  const ajuste=acao+troca;
+  const total=Math.round(d0+ajuste+(+b.req||0)-(+b.cond||0));
+  const av=[];const lim=1+n;
+  if(Math.abs(ajuste)>lim)av.push(`as trocas mexem em ${Math.round(ajuste*10)/10} dados; o limite é ±${lim}`);
+  if(Math.abs(+b.acerto||0)>2*n)av.push(`acerto ${sg(+b.acerto)} passa do limite de ±${2*n}`);
+  if(Math.abs(+b.cd||0)>lim)av.push(`CD ${sg(+b.cd)} passa do limite de ±${lim}`);
+  if(+b.cond>0){const need={1:1,3:2,5:3,8:4}[+b.cond];if(n<need)av.push(`essa condição só a partir do nível ${need}`)}
+  if(f.conj==='Reação'&&/^d/.test(f.tipo))av.push('dano não pode virar Reação');
+  if(total<1)av.push('ficou com menos de 1 dado');
+  return {d0,fc,total:Math.max(1,total),ajuste,av,n}}
+function balHtml(f){const r=balCalc(f);if(!r)return '<p class="note">Este tipo não tem tabela de dados. Use o Guia (Auxiliares, RD, Defesa…) como régua.</p>';
+  const cur=/^cu/.test(f.tipo);
+  return `<div class="balres ${r.av.length?'bad':'good'}"><span>Referência nível ${r.n}: <b>${r.d0}d${r.fc}</b> (média ${media(r.d0,r.fc)})</span>
+    <span>Com seus ajustes: <b>${r.total}d${r.fc}</b> (média ${media(r.total,r.fc)}) ${cur?'de cura':'de dano'}</span>
+    ${r.av.length?`<span class="warn">${r.av.map(esc).join(' · ')}</span>`:'<span class="okt">Dentro dos limites da p. 207 ✓</span>'}</div>`}
+function feitCard(f,i){const P='tec.feiticos.'+i;const tm=C.restr;
+  const nivs=tm?[1,2,3,4]:[0,1,2,3,4,5];
+  const vars=(f.vars||[]).map((v,j)=>`<div class="vrow"><label style="flex:0 1 90px">Nível${sel(P+'.vars.'+j+'.nivel',nivs.filter(x=>x>=(+f.nivel||0)&&x<=C.fMax).map(String),'data-r')}</label>
+      <label style="flex:1 1 160px">Nome${inp(P+'.vars.'+j+'.n')}</label><span class="chip pe">${cv('fv'+i+'_'+j,custoF({...f,nivel:v.nivel}))} PE</span>
+      <button class="del" data-act="rmVar" data-i="${i}" data-j="${j}" aria-label="Remover variação">×</button>
+      <label style="flex:1 1 100%">O que muda${ta(P+'.vars.'+j+'.d')}</label></div>`).join('');
+  return `<details class="hab k-apt rpc" ${openF===f.id?'open':''} data-fid="${esc(f.id)}"><summary><span class="seal"><span><small>nv</small>${esc(f.nivel??0)}</span></span>
+    <span class="ht"><b>${esc(f.n||'Feitiço sem nome')}</b><span class="hsub">${esc(preview(f.ef||'',''))||'Toque para editar'}</span></span>
+    <span class="hend"><span data-stop><button class="del" data-act="rmFeit" data-i="${i}" aria-label="Excluir feitiço">×</button></span><span class="chev" aria-hidden="true"></span></span>
+    <span class="chips"><span class="chip pe">${cv('fc'+i,custoF(f))} ${tm?'estamina':'PE'}</span>${tm?(f.passiva?'<span class="chip plain">passiva</span>':''):`<span class="chip plain">${esc((TIPOF.find(t=>t[0]===f.tipo)||[])[1]||'')}</span>`}<span class="chip plain">${esc(f.conj||'')}</span>${(f.vars||[]).length?`<span class="chip plain">${f.vars.length} variação(ões)</span>`:''}</span></summary>
+    <div class="body rpf" style="white-space:normal">
+      <div class="row"><label style="flex:2 1 200px">Nome${inp(P+'.n','text','data-rn')}</label>
+        <label style="flex:0 1 90px">Nível${sel(P+'.nivel',nivs.map(String),'data-r')}</label>
+        ${tm?`<label class="chk" style="flex:0 1 auto;padding-bottom:8px">${inp(P+'.passiva','checkbox','data-r')} passiva (−${2*(+f.nivel||0)} de estamina máx.)</label>`:`<label style="flex:1 1 200px">Tipo${sel(P+'.tipo',TIPOF,'data-r')}</label>`}
+        <label style="flex:0 1 130px">Conjuração${sel(P+'.conj',ACOES,'data-r')}</label></div>
+      <div class="row" style="margin-top:6px"><label>Alcance${inp(P+'.alc','text','placeholder="'+(tm?'':ALC[+f.nivel||0])+'"')}</label><label>Alvo ou área${inp(P+'.alvo','text','placeholder="'+(tm?'':AREA[+f.nivel||0])+'"')}</label><label>Duração${inp(P+'.dur','text','placeholder="instantânea"')}</label>
+        <label style="flex:0 1 110px">Redução de custo${inp(P+'.red','number','min="0"')}</label>${S.origem==='Inato'&&!tm?`<label class="chk" style="flex:0 1 auto;padding-bottom:8px">${inp(P+'.marca','checkbox','data-r')} Marca Registrada (−1)</label>`:''}</div>
+      <label style="margin-top:6px">Efeito${ta(P+'.ef','O que o feitiço faz: dano, TR, condições…')}</label>
+      ${tm?'':`<details class="regra"><summary>Assistente de equilíbrio (p. 205-210)</summary>
+        <div class="row" style="margin-top:8px">
+          <label>Acerto extra${inp(P+'.bal.acerto','number','step="2" title="cada +2 custa 1 dado"')}</label>
+          <label>CD extra${inp(P+'.bal.cd','number','title="cada +1 custa 1 dado"')}</label>
+          <label>Alcance extra (m)${inp(P+'.bal.alc','number','step="6" title="cada 6 m custam 1 dado"')}</label>
+          <label>Área extra (m)${inp(P+'.bal.area','number','step="1.5" title="cada 1,5 m custa 1 dado"')}</label>
+          <label>Requisito${sel(P+'.bal.req',REQ)}</label><label>Condição${sel(P+'.bal.cond',CONDC)}</label></div>
+        <div data-bal="${i}">${balHtml(f)}</div>
+        <p class="note">1 dado = +2 de acerto = 6 m de alcance = +1 de CD. Ação Completa dá +nível dados; Ação Bônus tira 1 + nível. Valores negativos devolvem dados. <button class="sm ghost" data-act="irGuia" data-g="feit">Abrir o Guia de criação</button></p></details>
+      <h4 class="rph">Variações de liberação <small class="note">(p. 200: o mesmo feitiço em outro nível; cada uma ocupa um feitiço novo)</small></h4>
+      ${vars}<button class="sm ghost" data-act="addVar" data-i="${i}">+ Variação</button>`}
+    </div></details>`}
+let openF='';
+/* ---- domínio ---- */
+const DOMT=[
+ ['tdano','Técnica: aumento de dano',['+1 dado e +5 de dano fixo','+2 dados e +5','+3 dados e +10','+4 dados e +10','+5 dados e +15']],
+ ['tcd','Técnica: aumento de CD',['+2 CD','+4 CD','+6 CD','+8 CD','+10 CD']],
+ ['trd','Técnica ou corpo: negar RD',['−3 RD','−6 RD','−10 RD','perdem resistências; −12 RD','perdem resistências; −15 RD']],
+ ['cdano','Corporal: aumento de dano',['+2 níveis de dano e +5 fixo','+4 níveis e +5','+6 níveis e +10','+8 níveis e +10','+10 níveis e +15']],
+ ['catr','Corporal: atributos',['+2 em dois físicos','+4 em dois físicos','+6 em dois físicos','+8 em dois físicos','+10 em dois físicos (máx. 30)']],
+ ['crd','Corporal: RD',['+3 RD contra 3 tipos','+6 contra 3','+9 contra 4','+12 contra 4','+15 contra 5']],
+ ['cdef','Corporal: Defesa',['+3 DEF','+5 DEF','+7 DEF','+9 DEF','+12 DEF']],
+ ['adano','Ambiental: dano',['1d10 + 10','2d8 + 15','2d10 + 20','2d12 + 25','3d10 + 35']],
+ ['acond','Ambiental: condições (só uma vez)',['fracas, 2 dados','fracas ou médias, 4 dados','até fortes, 6 dados','até fortes, 8 dados','até fortes, 12 dados']],
+ ['alen','Ambiental: lentidão',['−3 m','−6 m','−9 m','−12 m','−18 m']],
+ ['esp','Efeito especial (com o Narrador)',['','','','','']]];
+function domHtml(){const d=S.tec.dom,DOM=+S.aptN.DOM||0;const slots=DOM>=5?3:DOM>=3?2:DOM>=1?1:0;
+  const efN=d.tipo==='Incompleta'?Math.min(3,DOM):DOM;const ef=d.efeitos||[];
+  const usados=ef.length,cnt={};ef.forEach(e=>cnt[e.k]=(cnt[e.k]||0)+1);
+  const av=[];if(usados>slots)av.push(`Você tem ${usados} efeitos e o DOM ${DOM} permite ${slots}.`);
+  if(cnt.acond>1)av.push('Condições ambientais só podem entrar uma vez.');
+  Object.entries(cnt).forEach(([k,v])=>{if(v>1&&k!=='esp'&&k!=='acond')av.push('Efeitos repetidos precisam ser diferentes entre si (p. 240).')});
+  const temAG=S.habs.some(h=>/Acerto Garantido/i.test(h.n));
+  return `<section class="p c12"><h2>Expansão de Domínio <small>p. 239-246 · DOM ${DOM}</small></h2>
+    ${DOM?'':'<p class="note">Seu nível de aptidão em Domínio é 0. Os efeitos aparecem conforme ele sobe (aba Ficha → Perfil amaldiçoado).</p>'}
+    <div class="row"><label style="flex:2 1 220px">Nome do domínio${inp('tec.dom.nome')}</label><label>Modelo${sel('tec.dom.tipo',[['','Escolha'],'Incompleta','Completa','Sem Barreiras'],'data-r')}</label></div>
+    <label style="margin-top:6px">Descrição${ta('tec.dom.desc','Como é o interior do domínio')}</label>
+    <h4 class="rph">Efeitos de expansão <small class="note">${usados} / ${slots}${d.tipo==='Incompleta'&&DOM>3?' · Incompleta usa no máximo o nível 3':''}</small></h4>
+    ${ef.map((e,j)=>{const t=DOMT.find(x=>x[0]===e.k)||DOMT[DOMT.length-1];const v=efN?t[2][efN-1]:'';
+      return `<div class="vrow"><label style="flex:1 1 220px">Efeito${sel('tec.dom.efeitos.'+j+'.k',DOMT.map(x=>[x[0],x[1]]),'data-r')}</label>
+        <label class="chk" style="flex:0 1 auto;padding-bottom:8px">${inp('tec.dom.efeitos.'+j+'.forte','checkbox','data-r')} fortalecido</label>
+        ${v?`<span class="chip">${esc(v)}${e.forte?' + metade':''}</span>`:''}<button class="del" data-act="rmDomEf" data-j="${j}" aria-label="Remover efeito">×</button>
+        <label style="flex:1 1 100%">Detalhes${inp('tec.dom.efeitos.'+j+'.d','text','placeholder="tipos de dano, atributos, como funciona…"')}</label></div>`}).join('')}
+    <button class="sm ghost" data-act="addDomEf">+ Efeito</button>
+    ${av.map(a=>`<p class="warn" style="margin-top:6px">${esc(a)}</p>`).join('')}
+    <p class="note" style="margin-top:6px">Fortalecer: em vez de um efeito novo, some metade do efeito ao que já existe (p. 240).</p>
+    <h4 class="rph">Acerto garantido</h4>
+    ${temAG?ta('tec.dom.acerto','Qual efeito é garantido (p. 245)'):'<p class="note">Precisa da aptidão Acerto Garantido. Ela não conta no limite de efeitos.</p>'}
+    <details class="regra"><summary>O que toda expansão já dá (p. 239)</summary><ul>
+      <li>+2 em todos os níveis de aptidão, menos Barreira e Domínio (precisa ter 1 na aptidão).</li><li>+2 em Confronto de Domínio.</li><li>Movimento dobrado dentro dela.</li>
+      <li>Feitiços custam ${DOM} PE a menos lá dentro (o seu DOM).</li><li>Benefício de ritual nos feitiços, escolhido para Dano, Especiais, Auxiliares e Cura.</li>
+      <li>Abrir é Ação Comum, com duas mãos livres e fala. Inimigos ao alcance podem dar Golpe de Oportunidade.</li></ul></details></section>`}
+/* ---- votos ---- */
+const PESOS=['Leve','Médio','Pesado','Extremo'];
+const TIPOV=['Próprio temporário','Próprio permanente','Emergencial','Contratual','Restrição congênita'];
+function votoAv(v){const a=[],b=PESOS.indexOf(v.pb),m=PESOS.indexOf(v.pm);
+  if(v.t==='Próprio temporário'&&(b>2||m>2))a.push('Votos temporários vão no máximo até Pesado (p. 355).');
+  if(v.t==='Próprio permanente'&&(m>=0&&m<1))a.push('Votos permanentes começam em Médio (p. 355).');
+  if(v.t==='Emergencial'&&b>=0&&m>=0&&m<=b)a.push('No voto emergencial o malefício precisa ser mais pesado que o benefício (p. 356).');
+  if(/^Próprio/.test(v.t)&&b>=0&&m>=0&&b!==m)a.push('Em votos próprios, benefício e malefício costumam ter o mesmo peso.');
+  if(/^Próprio|Emergencial/.test(v.t)&&(v.pb==='Leve'||v.pm==='Leve')&&/aptid/i.test((v.b||'')+(v.m||'')))a.push('Votos de Peso Leve não envolvem aptidões (p. 352).');
+  return a}
+function votosHtml(){const V=S.tec.votos;
+  return `<section class="p c12"><h2>Votos de restrição <small>p. 350-358 · ${V.length} / ${C.nVotos} (bônus de treinamento)</small></h2>
+    ${V.map((v,i)=>{const P='tec.votos.'+i,cont=/Contratual|congênita/.test(v.t);const av=votoAv(v);
+      return `<div class="rpf vcard"><div class="row"><label style="flex:2 1 200px">Nome${inp(P+'.n')}</label><label>Tipo${sel(P+'.t',TIPOV,'data-r')}</label>
+        ${cont?'':`<label>Peso do benefício${sel(P+'.pb',PESOS,'data-r')}</label><label>Peso do malefício${sel(P+'.pm',PESOS,'data-r')}</label>`}
+        <label class="chk" style="flex:0 1 auto;padding-bottom:8px">${inp(P+'.on','checkbox')} ativo</label><button class="del" data-act="rmVoto" data-i="${i}" aria-label="Excluir voto">×</button></div>
+        <div class="row"><label style="flex:1 1 260px">Benefício${ta(P+'.b')}</label><label style="flex:1 1 260px">Malefício${ta(P+'.m')}</label></div>
+        ${av.map(a=>`<p class="warn">${esc(a)}</p>`).join('')}</div>`}).join('')||'<p class="note">Nenhum voto ainda.</p>'}
+    ${V.length>C.nVotos?'<p class="warn">Mais votos que o seu bônus de treinamento.</p>':''}
+    <button class="sm ghost" data-act="addVoto" style="margin-top:8px">+ Voto</button>
+    <p class="note" style="margin-top:6px">Votos próprios só mexem em aptidões, feitiços e PE (p. 351). Restrição Congênita é feita na criação, com o Narrador (p. 357).</p></section>`}
+/* ---- invocações ---- */
+const GI=['4º Grau','3º Grau','2º Grau','1º Grau','Grau Especial'];
+const INV={custo:[2,4,6,8,12],pts:[10,15,20,30,40],max:[16,20,24,26,30],acoes:[2,2,3,3,4],pv:[[10,.5,1],[25,.5,1],[40,1,1],[60,1,1.5],[80,1,2]],def:[10,12,16,20,24],per:[1,1,2,2,3]};
+function invCalc(v){const g=Math.max(0,GI.indexOf(v.grau));const a=v.atr||{};const val=k=>+a[k]||8;
+  const gasto=ATR.reduce((s,k)=>s+(val(k)-8),0);const pv=INV.pv[g];const ctrl=C.lv('Controlador');
+  const it=v.itens||[];const extra=it.filter(x=>x.extra);
+  const custo=INV.custo[g]+extra.reduce((s,x)=>s+(x.t==='Complexa'?2:1),0);
+  const chave=v.chave||'FOR';
+  return {g,gasto,pts:INV.pts[g],max:INV.max[g],pvMax:Math.floor(pv[0]+pv[1]*val('CON')+pv[2]*C.N),def:INV.def[g]+mod(val('DES'))+C.tb,custo,
+    base:INV.acoes[g],extraMax:g+1,nBase:it.length-extra.length,nExtra:extra.length,bonus:mod(val(chave))+C.tb+Math.floor(ctrl/2),bonusNT:mod(val(chave))+Math.floor(ctrl/2),
+    over:ATR.filter(k=>val(k)>INV.max[g]),low:ATR.filter(k=>val(k)<6),pericias:1+Math.floor(Math.max(mod(val('INT')),mod(val('SAB')))/2)+INV.per[g]}}
+function invHtml(){const L=S.tec.invoc,ctrl=C.lv('Controlador');const gmax=ctrl>=17?4:ctrl>=13?3:ctrl>=9?2:ctrl>=5?1:0;
+  const nInv=ctrl?2+Math.floor(ctrl/3):0;
+  return `<section class="p c12"><h2>Invocações <small>p. 256-268${ctrl?` · Controlador ${ctrl}: ${L.length} / ${nInv}`:''}</small></h2>
+    ${ctrl?`<p class="note">Graus liberados: até ${GI[gmax]}.</p>`:'<p class="note">Sem nível de Controlador, invocações vêm de interlúdios (p. 338).</p>'}
+    ${L.map((v,i)=>{const P='tec.invoc.'+i,r=invCalc(v);const av=[];
+      if(r.gasto>r.pts)av.push(`Gastou ${r.gasto} pontos de atributo; o grau dá ${r.pts}.`);
+      if(r.over.length)av.push(`Acima do máximo de ${r.max}: ${r.over.join(', ')}.`);if(r.low.length)av.push(`Abaixo de 6: ${r.low.join(', ')}.`);
+      if(r.nBase>r.base)av.push(`O grau dá ${r.base} ações/características; marque as outras como “extra” (custam PE).`);
+      if(r.nExtra>r.extraMax)av.push(`No máximo ${r.extraMax} ações/características extras neste grau.`);
+      if(ctrl&&r.g>gmax)av.push(`Seu nível de Controlador ainda não libera ${GI[r.g]}.`);
+      return `<details class="hab k-cla rpc" ${openF===v.id?'open':''} data-fid="${esc(v.id)}"><summary><span class="seal" aria-hidden="true">式</span><span class="ht"><b>${esc(v.n||'Invocação sem nome')}</b><span class="hsub">${esc(v.tipo||'')} · ${esc(v.grau)}</span></span>
+        <span class="hend"><span data-stop><button class="del" data-act="rmInv" data-i="${i}" aria-label="Excluir invocação">×</button></span><span class="chev" aria-hidden="true"></span></span>
+        <span class="chips"><span class="chip pe">${r.custo} PE</span><span class="chip plain">PV ${r.pvMax}</span><span class="chip plain">Def ${r.def}</span><span class="chip plain">testes ${sg(r.bonus)}</span></span></summary>
+        <div class="body rpf" style="white-space:normal">
+        <div class="row"><label style="flex:2 1 180px">Nome${inp(P+'.n','text','data-rn')}</label><label>Tipo${sel(P+'.tipo',['Shikigami','Corpo Amaldiçoado','Maldição Domada'])}</label><label>Grau${sel(P+'.grau',GI,'data-r')}</label><label>Atributo-chave${sel(P+'.chave',ATR,'data-r')}</label></div>
+        <div class="attrs" style="margin-top:8px">${ATR.map(k=>`<div class="attr"><b>${k}</b><div class="mod">${sg(mod(+(v.atr||{})[k]||8))}</div>${inp(P+'.atr.'+k,'number','data-r aria-label="'+k+'" placeholder="8"')}</div>`).join('')}</div>
+        <p class="note">Pontos ${r.gasto} / ${r.pts} · máximo ${r.max} · reduzir até 6 devolve pontos. PV = ${esc(['10 + metade da CON','25 + metade da CON','40 + CON','60 + CON','80 + CON'][r.g])} + ${['nível','nível','nível','1,5 × nível','2 × nível'][r.g]} do usuário. Defesa = ${INV.def[r.g]} + mod. DES + seu treino. Perícias treinadas: ${r.pericias}. Sem treino na perícia: ${sg(r.bonusNT)}.</p>
+        <div class="row"><label>Ataque treinado${sel(P+'.atk',['Corpo a corpo','À distância'])}</label><label>TR treinado${sel(P+'.trt',['Fortitude','Reflexos','Vontade','Astúcia'])}</label><label style="flex:2 1 200px">Perícias${inp(P+'.per')}</label><label style="flex:0 1 110px">Desl.${inp(P+'.desl','text','placeholder="9 m"')}</label></div>
+        <h4 class="rph">Ações e características <small class="note">${r.nBase} / ${r.base} do grau · extras ${r.nExtra} / ${r.extraMax}</small></h4>
+        ${(v.itens||[]).map((x,j)=>`<div class="vrow"><label style="flex:1 1 160px">Nome${inp(P+'.itens.'+j+'.n')}</label><label style="flex:0 1 150px">Tipo${sel(P+'.itens.'+j+'.t',['Simples','Complexa','Característica'],'data-r')}</label>
+          <label class="chk" style="flex:0 1 auto;padding-bottom:8px">${inp(P+'.itens.'+j+'.extra','checkbox','data-r')} extra (+${x.t==='Complexa'?2:1} PE)</label><button class="del" data-act="rmInvIt" data-i="${i}" data-j="${j}" aria-label="Remover">×</button>
+          <label style="flex:1 1 100%">Efeito${ta(P+'.itens.'+j+'.d')}</label></div>`).join('')}
+        <button class="sm ghost" data-act="addInvIt" data-i="${i}">+ Ação ou característica</button>
+        <div class="row" style="margin-top:8px"><label style="flex:0 1 130px">Vida atual${inp(P+'.pv','number','placeholder="'+r.pvMax+'"')}</label><label style="flex:2 1 200px">Notas${inp(P+'.nota')}</label></div>
+        ${av.map(a=>`<p class="warn" style="margin-top:6px">${esc(a)}</p>`).join('')}</div></details>`}).join('')||'<p class="note">Nenhuma invocação ainda.</p>'}
+    <button class="sm ghost" data-act="addInv" style="margin-top:8px">+ Invocação</button></section>`}
+function vTec(){const tm=C.restr;
+  if(C.semTec&&!tm)return `<div class="grid">${lembrete()}<section class="p c12"><h2>Sem técnica</h2><p>A origem Sem Técnica não tem técnica inata nem feitiços. Você ainda usa energia, aptidões e pode ter votos e invocações.</p></section>${votosHtml()}${invHtml()}</div>`;
+  return `<div class="grid">${lembrete()}
+  <section class="p c12"><h2>${tm?'Estilo marcial':'Técnica amaldiçoada'} <small>${tm?'p. 122-124: o Restringido não tem técnica, e sim técnicas marciais':'p. 196-200'}</small></h2>
+    <div class="row"><label style="flex:2 1 240px">Nome${inp('tec.nome','text','placeholder="'+(tm?'ex.: Estilo da Lâmina Partida':'ex.: Manipulação de Sangue')+'"')}</label></div>
+    <label style="margin-top:6px">${tm?'Fundamento do estilo':'Descrição e conceito'}${ta('tec.desc')}</label>
+    ${tm?'':`<label style="margin-top:6px">Funcionamento básico${ta('tec.func','O que a técnica faz sem gastar feitiços')}</label>`}
+    <label style="margin-top:6px">${tm?'Observações':'Benefícios e limitações'}${ta('tec.benef')}</label>
+    <p class="note" style="margin-top:6px">${tm?'Custo em estamina: 2, 5, 8 ou 12 conforme o nível (1 a 4).':'Custo do feitiço: 0, 2, 5, 8, 12 ou 20 PE (níveis 0 a 5). Mínimo 1 PE a partir do nível 1.'} Integridade da alma abalada soma ${C.almaCusto} ao custo. <button class="sm ghost" data-act="irGuia" data-g="feit">Guia de criação</button></p></section>
+  <section class="p c12"><h2>${tm?'Técnicas marciais':'Feitiços'} <small>${nFeitUsados()} / ${C.nFeit} · nível máximo ${C.fMax}</small></h2>
+    <div class="hlist">${S.tec.feiticos.map(feitCard).join('')||'<p class="note">Nenhum ainda.</p>'}</div>
+    <button class="sm pri" data-act="addFeit" style="margin-top:10px">+ ${tm?'Técnica marcial':'Feitiço'}</button></section>
+  ${tm?'':domHtml()}${votosHtml()}${invHtml()}</div>`}
+
+/* ================= REGISTRO E INVENTÁRIO ================= */
+const GF_=['4º Grau','3º Grau','2º Grau','1º Grau','Grau Especial'];
+const FERR={Arma:{b:['+1','+2','+3','+4','+5'],enc:[0,1,2,4,4],lbl:'Bônus de arma'},Escudo:{b:['RD 1','RD 2','RD 3','RD 4','RD 5'],enc:[0,1,2,3,3],lbl:'RD física'},Uniforme:{b:['','','','',''],enc:[1,2,3,4,4],lbl:''}};
+let invQ='',itQ='';
+function ferrCard(x,i){const P='ferr.'+i,t=FERR[x.tipo]||FERR.Arma,g=Math.max(0,GF_.indexOf(x.grau));const encs=DATA.enc[x.tipo]||[];const lim=t.enc[g];
+  const sel_=(x.enc||[]);
+  return `<details class="hab k-tal rpc" ${openF===x.id?'open':''} data-fid="${esc(x.id)}"><summary><span class="seal" aria-hidden="true">${esc((x.tipo||'A')[0])}</span><span class="ht"><b>${esc(x.n||'Ferramenta sem nome')}</b><span class="hsub">${esc(x.tipo)} · ${esc(x.grau)}${x.base?' · '+esc(x.base):''}</span></span>
+    <span class="hend"><span data-stop><button class="del" data-act="rmFerr" data-i="${i}" aria-label="Excluir ferramenta">×</button></span><span class="chev" aria-hidden="true"></span></span>
+    <span class="chips">${t.b[g]?`<span class="chip">${esc(t.lbl)} ${esc(t.b[g])}</span>`:''}<span class="chip plain">encantamentos ${sel_.length} / ${lim}</span>${g===4?'<span class="chip plain">habilidade única</span>':''}<span class="chip plain">cargas ${C.tb}</span></span></summary>
+    <div class="body rpf" style="white-space:normal">
+      <div class="row"><label style="flex:2 1 180px">Nome${inp(P+'.n','text','data-rn')}</label><label>Tipo${sel(P+'.tipo',Object.keys(FERR),'data-r')}</label><label>Grau${sel(P+'.grau',GF_,'data-r')}</label>
+        <label style="flex:1 1 180px">Equipamento base${inp(P+'.base','text','placeholder="ex.: Katana"')}</label></div>
+      <h4 class="rph">Encantamentos <small class="note">${sel_.length} / ${lim} (p. 156-160)</small></h4>
+      ${sel_.map((e,j)=>{const d=encs.find(z=>z.n===e);return `<div class="vrow"><b style="flex:1 1 200px">${esc(e)}</b><button class="del" data-act="rmEnc" data-i="${i}" data-j="${j}" aria-label="Remover encantamento">×</button>${d?`<p class="note" style="flex:1 1 100%;margin:0">${esc(d.d)}</p>`:''}</div>`}).join('')}
+      ${sel_.length<lim?`<div class="row"><label style="flex:1 1 260px">Adicionar encantamento<select data-act-sel="addEnc" data-i="${i}"><option value="">Escolha…</option>${encs.filter(z=>!sel_.includes(z.n)).map(z=>`<option>${esc(z.n)}</option>`).join('')}</select></label></div>`:''}
+      ${sel_.length>lim?'<p class="warn">Mais encantamentos do que o grau permite.</p>':''}
+      ${g===4?`<label style="margin-top:6px">Habilidade única${ta(P+'.unica','Criada com o Narrador (p. 160)')}</label>`:''}
+      <div class="row" style="margin-top:6px"><label style="flex:0 1 130px">Cargas usadas${inp(P+'.cargas','number','min="0"')}</label><p class="note">Cargas = seu bônus de treinamento (${C.tb}), divididas entre os encantamentos que usam cargas. Voltam no descanso longo.</p></div>
+    </div></details>`}
+function vReg(){
+  const f=(k,l,ph='')=>`<label style="margin-top:6px">${l}${ta('reg.'+k,ph)}</label>`;
+  const q=invQ.trim().toLowerCase(),iq=itQ.trim().toLowerCase();
+  const armas=DATA.armas.filter(a=>!q||(a.n+' '+a.grupo+' '+a.props+' '+a.cat).toLowerCase().includes(q));
+  const itens=DATA.itens.filter(a=>!iq||(a.n+' '+a.t+' '+a.d).toLowerCase().includes(iq));
+  return `<div class="grid">
+  <section class="p c4"><h2>Registro</h2>
+    <label>Idade${inp('reg.idade')}</label><label style="margin-top:6px">Gênero${inp('reg.genero')}</label><label style="margin-top:6px">Altura e peso${inp('reg.altura')}</label>
+    <label style="margin-top:6px">Tendência${inp('reg.tendencia')}</label>${f('aparencia','Aparência')}</section>
+  <section class="p c8"><h2>Aspectos pessoais</h2>
+    ${f('tracos','Traços de personalidade')}${f('ideais','Ideais')}${f('ligacoes','Ligações')}${f('complicacoes','Complicações')}</section>
+  <section class="p c12"><h2>Inventário <small>espaços ${cv('espOc','')} / ${cv('carga',C.carga)}</small></h2>
+    <div class="scroll"><table><thead><tr><th>Item</th><th class="n">Quant.</th><th class="n">Espaços</th><th>Custo</th><th></th></tr></thead><tbody>
+    ${S.inv.map((it,i)=>`<tr><td>${inp('inv.'+i+'.nome','text','style="min-width:180px" aria-label="Item"')}</td><td class="n">${inp('inv.'+i+'.qtd','number','aria-label="Quantidade"')}</td><td class="n">${inp('inv.'+i+'.peso','number','step="0.5" aria-label="Espaços"')}</td><td>${inp('inv.'+i+'.preco','text','style="min-width:80px" aria-label="Custo"')}</td><td><button class="del" data-act="rmI" data-i="${i}" aria-label="Remover item">×</button></td></tr>`).join('')}
+    </tbody></table></div><button class="sm ghost" data-act="addI" style="margin-top:6px">+ Item</button>
+    <p class="warn" data-show="sobre">Sobrecarregado: −5 Defesa e −4,5 m.</p>
+    <p class="note">Limite = 8 + 2 × mod. de Força; o dobro é o máximo possível (p. 129).</p></section>
+  <section class="p c12"><h2>Ferramentas amaldiçoadas <small>p. 153-160</small></h2>
+    <div class="hlist">${S.ferr.map(ferrCard).join('')||'<p class="note">Nenhuma ferramenta amaldiçoada.</p>'}</div>
+    <button class="sm ghost" data-act="addFerr" style="margin-top:8px">+ Ferramenta amaldiçoada</button></section>
+  <section class="p c6"><h2>Armas do livro <small>p. 132-134 · ${DATA.armas.length}</small></h2>
+    <input id="aq" value="${esc(invQ)}" placeholder="buscar: katana, arremessável, perfurante…" aria-label="Buscar arma">
+    <div class="scroll" style="max-height:420px;margin-top:8px"><table class="gt"><thead><tr><th>Arma</th><th>Dano</th><th>Crít.</th><th>Esp.</th><th></th></tr></thead><tbody>
+    ${armas.map(a=>{const k=DATA.armas.indexOf(a);return `<tr><td class="g0" title="${esc(a.props)}">${esc(a.n)}<br><small class="note">${esc(a.cat)} · ${esc(a.props)}</small></td><td>${esc(a.dano)}</td><td>${esc(a.crit)}</td><td>${esc(a.esp)}</td><td><button class="sm ghost" data-act="pegaArma" data-k="${k}">Pegar</button></td></tr>`}).join('')}
+    </tbody></table></div><p class="note">Pegar põe a arma no inventário e na tabela de ataques da Ficha.</p></section>
+  <section class="p c6"><h2>Itens especiais <small>p. 146-149 · ${DATA.itens.length}</small></h2>
+    <input id="iq" value="${esc(itQ)}" placeholder="buscar: antídoto, talismã…" aria-label="Buscar item">
+    <div class="list" style="max-height:420px;overflow:auto;margin-top:8px">${itens.map(a=>{const k=DATA.itens.indexOf(a);return `<details class="card"><summary><b>${esc(a.n)}</b><span class="tag">${esc(a.t)}</span><span class="tag">custo ${a.custo}</span><button class="sm ghost" data-act="pegaItem" data-k="${k}">Pegar</button></summary><div class="body">${esc(a.d)}</div></details>`}).join('')}</div></section>
+  <section class="p c12"><h2>História</h2>${ta('reg.historia')}</section></div>`;
+}
+const MKEY='fm-escudo-v1';
+const ESC=(()=>{try{return Object.assign({rodada:1,lista:[],camp:'',nd:5,neg:0,negP:0,cdom:{a:0,b:0}},JSON.parse(localStorage.getItem(MKEY)||'{}'))}catch(e){return{rodada:1,lista:[],camp:''}}})();
+const escSave=()=>{try{localStorage.setItem(MKEY,JSON.stringify(ESC))}catch(e){}};
+let CAMPS=null,CAMP_FICHAS=[],campT=null,campMsg='';const CINFO={};
+const isUuid=v=>/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(v||'').trim());
+const linkDe=id=>location.origin+location.pathname+'?campanha='+id;
+function calcOf(f){const keep=S;try{S=migrate(f);return {s:S,c:calc(S)}}catch(e){return null}finally{S=keep}}
+async function campInfo(id){if(CINFO[id])return CINFO[id];const {data,error}=await SB.rpc('campanha_info',{cid:id});if(error||!data||!data[0])return null;return CINFO[id]=data[0]}
+async function loadCamps(){if(!SB||!RB)return;const {data,error}=await SB.from('campanhas').select('id,nome').order('criada_em');
+  if(error){campMsg='Não consegui ler suas campanhas. Rode o supabase.sql novo no Supabase.';CAMPS=[];return}
+  CAMPS=data||[];if(!CAMPS.find(c=>c.id===ESC.camp)){ESC.camp=CAMPS[0]?CAMPS[0].id:'';escSave()}
+  for(const f of fichas())if(f.campId&&!CINFO[f.campId])await campInfo(f.campId)}
+async function loadCampFichas(){if(!SB||!RB||!ESC.camp)return;
+  const {data,error}=await SB.from('fichas').select('id,dados,updated').eq('campanha_id',ESC.camp).eq('apagada',false);
+  if(error){campMsg='Erro ao ler as fichas da campanha.';return}
+  CAMP_FICHAS=(data||[]).map(r=>({...r.dados,id:r.id,updated:+r.updated}));campMsg='Atualizado às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  const g=$('#campGrid');if(g){g.innerHTML=campGrid();const m=$('#campMsg');if(m)m.textContent=campMsg}}
+function bar(a,b,cls){const p=b?Math.max(0,Math.min(100,a/b*100)):0;return `<div class="bar ${cls||''}"><i style="width:${p}%"></i></div>`}
+function campGrid(){
+  if(!CAMP_FICHAS.length)return '<p class="note">Nenhum jogador entrou ainda. Mande o link de convite acima.</p>';
+  return CAMP_FICHAS.map(f=>{const r=calcOf(f);if(!r)return '';const {s,c}=r;
+    return `<article class="pj"><div class="pjh"><b>${esc(s.nome||'Sem nome')}</b><span class="note">${esc(s.jogador||'')}</span></div>
+    <p class="note">${esc(s.classes.map(x=>x.esp+' '+x.nivel).join(' / '))} · ${esc(s.origem)} · ${esc(c.grau)}</p>
+    <div class="pjv"><span>PV</span><b>${c.pvAtual} / ${c.pvMax}</b></div>${bar(c.pvAtual,c.pvMax)}
+    <div class="pjv"><span>${c.restr?'Estamina':'PE'}</span><b>${c.peAtual} / ${c.peMax}</b></div>${bar(c.peAtual,c.peMax,'pe')}
+    <div class="pjs"><span>Def <b>${c.def}</b></span><span>Atenção <b>${c.aten}</b></span><span>Inic. <b>${sg(c.ini)}</b></span><span>Desl. <b>${esc(String(c.desl))} m</b></span></div>
+    <div class="pjs"><span>Fort <b>${sg(c.tr.Fortitude)}</b></span><span>Refl <b>${sg(c.tr.Reflexos)}</b></span><span>Vont <b>${sg(c.tr.Vontade)}</b></span><span>Ast <b>${sg(c.tr['Astúcia'])}</b></span><span>Integr. <b>${sg(c.tr.Integridade)}</b></span></div>
+    ${c.almaPen?`<p class="warn">Alma ${esc(c.almaEst)}: ${c.alma}/${c.almaMax}</p>`:''}${(s.conds||[]).length?`<p class="note">${esc(s.conds.join(', '))}</p>`:''}
+    ${(+s.exaustao||0)?`<p class="warn">Exaustão ${s.exaustao}</p>`:''}${(s.morte&&(s.morte.f||s.morte.s))?`<p class="warn">Portas da Morte: ${s.morte.s||0} sucesso(s), ${s.morte.f||0} falha(s)</p>`:''}
+    <button class="sm ghost" data-act="escAddPj" data-n="${esc(s.nome||'Jogador')}" data-v="${c.ini}">+ Iniciativa</button></article>`}).join('');
+}
+
+const ndBonus=nd=>nd<=4?2:nd<=8?3:nd<=12?4:nd<=16?5:6;
+function calcs(){const d=Math.max(0,+ESC.neg||0),p=Math.max(0,+ESC.negP||0),nd=+ESC.nd||1;
+  return `<div class="calc"><h3 class="cg">Inimigo por ND <small class="note">Grimório p. 7</small></h3><div class="row"><label style="flex:0 1 120px">ND<input type="number" data-esc="nd" data-rc value="${esc(ESC.nd??5)}"></label><p>Bônus de treinamento <b>+${ndBonus(nd)}</b></p></div></div>
+  <div class="calc"><h3 class="cg">Desafiando a Morte <small class="note">Grimório p. 19</small></h3><div class="row"><label style="flex:0 1 160px">Vida negativa<input type="number" data-esc="neg" data-rc value="${esc(ESC.neg??0)}"></label><p>TR de Fortitude <b>CD ${25+Math.floor(d/50)}</b></p></div></div>
+  <div class="calc"><h3 class="cg">Estabilizar nas Portas da Morte <small class="note">LR p. 313</small></h3><div class="row"><label style="flex:0 1 160px">Vida negativa<input type="number" data-esc="negP" data-rc value="${esc(ESC.negP??0)}"></label><p>Medicina <b>CD ${15+Math.floor(p/5)}</b></p></div></div>
+  <div class="calc"><h3 class="cg">Confronto de Domínios <small class="note">LR p. 185</small></h3>
+    <div class="row"><label style="flex:0 1 120px">DOM de A<input type="number" data-esc="cdom.a" data-rc value="${esc((ESC.cdom||{}).a??0)}"></label><label style="flex:0 1 120px">DOM de B<input type="number" data-esc="cdom.b" data-rc value="${esc((ESC.cdom||{}).b??0)}"></label></div>
+    <p class="note">${(()=>{const a=+(ESC.cdom||{}).a||0,b=+(ESC.cdom||{}).b||0;if(a===b)return 'DOM igual: os dois rolam 1d10 + metade do nível + DOM + bônus. Vence quem passar o outro por 5 ou mais; senão, Confronto Estendido (sem acerto garantido nem efeitos).';return `${a>b?'A':'B'} vence na hora, a menos que a diferença seja 1 e o outro tenha +5 ou mais no teste: aí rolam normalmente.`})()}</p></div>`}
+function vCamp(){
+  if(!supaOn())return `<div class="grid"><section class="p c12"><h2>Campanhas</h2><p class="note">As campanhas e o escudo do mestre funcionam no site com login Google. Esta versão salva só a sua ficha.</p></section></div>`;
+  if(!RB)return `<div class="grid"><section class="p c12"><h2>Campanhas</h2><p>Entre com o Google para criar uma campanha ou entrar numa.</p><button class="pri" id="bIn">Entrar com Google</button></section></div>`;
+  const ms=CAMPS||[];const cur=ms.find(m=>m.id===ESC.camp);
+  const joga=fichas().filter(f=>f.campId);
+  const top=`<section class="p c12"><h2>Campanhas <small>quem cria é o mestre</small></h2>
+    <div class="row" style="align-items:end">
+      ${ms.length?`<label style="flex:1 1 220px">Campanha que eu mestro<select id="campSel">${ms.map(m=>`<option value="${esc(m.id)}" ${m.id===ESC.camp?'selected':''}>${esc(m.nome)}</option>`).join('')}</select></label>`:''}
+      <label style="flex:1 1 200px">Nova campanha<input id="campNome" placeholder="ex.: Colégio de Tóquio"></label><button class="sm" data-act="campNova">Criar campanha</button></div>
+    ${cur?`<div class="code"><span>Link de convite</span><code id="campLink">${esc(linkDe(cur.id))}</code><button class="sm ghost" data-act="campCopy">Copiar link</button></div>
+      <p class="note">Quem abrir o link entra com o Google e escolhe qual ficha vai para a campanha. Só você, o mestre, vê o escudo abaixo.</p>`:''}
+    ${joga.length?`<h3 style="font-size:15px;margin-top:14px">Campanhas em que eu jogo</h3><ul class="joga">${joga.map(f=>`<li><b>${esc(f.nome||'Sem nome')}</b> está em <b>${esc((CINFO[f.campId]||{}).nome||'campanha')}</b> <button class="sm ghost" data-act="campSair" data-id="${esc(f.id)}">Tirar da campanha</button></li>`).join('')}</ul>`:''}
+    ${campMsg&&!cur?`<p class="note">${esc(campMsg)}</p>`:''}</section>`;
+  if(!cur)return `<div class="grid">${top}</div>`;
+  const L=ESC.lista.slice().sort((a,b)=>(+b.v||0)-(+a.v||0));
+  return `<div class="grid escudo">${top}
+  <section class="p c12 shield"><h2>Escudo do mestre: ${esc(cur.nome)} <small>vida, PE e defesa ao vivo</small></h2>
+    <p class="note"><span id="campMsg">${esc(campMsg)}</span> · atualiza sozinho a cada 10 segundos <button class="sm ghost" data-act="campRef">Atualizar agora</button></p>
+    <div id="campGrid" class="pjgrid">${campGrid()}</div></section>
+  <section class="p c7"><h2>Combate</h2>
+    <div class="row" style="align-items:end"><label style="flex:0 1 110px">Rodada<input type="number" data-esc="rodada" value="${ESC.rodada}"></label>
+      <button class="sm" data-act="escProx">Próxima rodada</button><button class="sm ghost" data-act="escReset">Novo combate</button></div>
+    <div class="scroll"><table class="ini"><tr><th>Inic.</th><th>Nome</th><th>PV</th><th>Notas</th><th></th></tr>
+    ${L.map(x=>{const i=ESC.lista.indexOf(x);return `<tr><td><input type="number" data-esc="lista.${i}.v" value="${esc(x.v)}" aria-label="Iniciativa"></td><td><input data-esc="lista.${i}.n" value="${esc(x.n)}" aria-label="Nome"></td><td><input data-esc="lista.${i}.pv" value="${esc(x.pv||'')}" placeholder="${x.pj?'na ficha':'—'}" aria-label="Vida" style="width:80px"></td><td><input data-esc="lista.${i}.o" value="${esc(x.o||'')}" placeholder="condições, Defesa…" aria-label="Notas"></td><td><button class="del" data-act="escDel" data-i="${i}" aria-label="Remover">×</button></td></tr>`}).join('')}</table></div>
+    <button class="sm ghost" data-act="escAdd" style="margin-top:8px">+ Inimigo</button>
+    <p class="note" style="margin-top:6px">Inimigos aqui são rascunhos do combate, sem ficha completa. Para montar fichas de inimigo, use o Grimório.</p></section>
+  <section class="p c5"><h2>Calculadoras</h2>${calcs()}</section>
+  <section class="p c12"><h2>Regras rápidas</h2><input id="rgQ" placeholder="buscar: sangramento, caído, alma, descanso…" style="margin-bottom:10px" aria-label="Buscar regra">
+    <div id="rgList" class="hlist">${regrasHtml('')}</div></section></div>`;
+}
+
+function regrasHtml(q){q=q.trim().toLowerCase();const hit=t=>!q||t.toLowerCase().includes(q);
+  const conds=CONDS.map(([g,L])=>{const ls=L.filter(c=>hit(c.join(' '))||hit(g));if(!ls.length)return '';
+    return `<h3 class="cg">${esc(g)}</h3><dl class="conds">${ls.map(c=>`<dt>${esc(c[0])} <span class="chip plain">${esc(c[1])}</span></dt><dd>${esc(c[2])}</dd>`).join('')}</dl>`}).join('');
+  const regs=REGRAS.filter(r=>hit(r.t+' '+r.h.replace(/<[^>]+>/g,' ')));
+  return `${conds?`<details class="hab k-ori" ${q?'open':''}><summary><span class="seal" aria-hidden="true">C</span><span class="ht"><b>Condições</b><span class="hsub">Efeitos das condições. Iguais não acumulam: vale a mais severa.</span></span><span class="hend"><span class="chev" aria-hidden="true"></span></span><span class="chips"><span class="chip">F&M p. 317</span></span></summary><div class="body" style="white-space:normal">${conds}</div></details>`:''}
+  ${regs.map(r=>`<details class="hab k-gen" ${q?'open':''}><summary><span class="seal" aria-hidden="true">${esc(r.t[0])}</span><span class="ht"><b>${esc(r.t)}</b></span><span class="hend"><span class="chev" aria-hidden="true"></span></span><span class="chips"><span class="chip">${esc(r.f)}</span></span></summary><div class="body" style="white-space:normal">${r.h}</div></details>`).join('')}`||'<p class="note">Nada encontrado.</p>'}
+function campTimer(on){clearInterval(campT);campT=null;if(on&&SB&&RB){campT=setInterval(()=>{if(route()==='campanhas'&&!document.hidden&&ESC.camp)loadCampFichas()},10000)}}
+let campBusy=false;
+async function enterCamp(){if(!(SB&&RB)||campBusy)return;campBusy=true;try{if(CAMPS===null){await loadCamps();if(route()==='campanhas')render()}await loadCampFichas()}finally{campBusy=false}campTimer(true)}
+/* convite por link */
+async function handleInvite(){
+  const id=localStorage.getItem('fm-convite');if(!id||!SB||!RB)return;
+  const info=await campInfo(id);
+  if(!info){localStorage.removeItem('fm-convite');status('convite inválido ou campanha apagada');return}
+  if(info.sou_mestre){localStorage.removeItem('fm-convite');ESC.camp=id;escSave();location.hash='#campanhas';return}
+  const fs=fichas();
+  $('#dlgConv').innerHTML=`<h2>Convite para a campanha</h2><p>Você foi chamado para <b>${esc(info.nome)}</b>. Qual ficha entra nela?</p>
+    <label>Ficha<select id="convFicha">${fs.map(f=>`<option value="${esc(f.id)}" ${f.id===S.id?'selected':''}>${esc(f.nome||'Sem nome')}</option>`).join('')}<option value="__nova">Criar uma ficha nova</option></select></label>
+    <p class="note">O mestre vai ver a vida, os PE e os números de combate dessa ficha. Ele não consegue editar nada.</p>
+    <div class="row" style="margin-top:12px"><button class="pri" id="bConvOk">Entrar na campanha</button><button class="ghost" id="bConvNo">Agora não</button></div>`;
+  $('#dlgConv').showModal();
+  $('#bConvNo').onclick=()=>{localStorage.removeItem('fm-convite');$('#dlgConv').close()};
+  $('#bConvOk').onclick=async()=>{const v=$('#convFicha').value;
+    if(v==='__nova'){await saveNow();S=blank()}else if(v!==S.id){await saveNow();const f=loadLocal().fichas[v];if(f)S=migrate(f)}
+    S.campId=id;if(!S.campanha)S.campanha=info.nome;S.updated=Date.now();await saveNow();
+    localStorage.removeItem('fm-convite');$('#dlgConv').close();render();refreshChars();status('ficha entrou em '+info.nome+' ✓')};
+}
+(()=>{const p=new URLSearchParams(location.search);const c=p.get('campanha');if(c&&isUuid(c)){localStorage.setItem('fm-convite',c);p.delete('campanha');const q=p.toString();history.replaceState(null,'',location.pathname+(q?'?'+q:'')+location.hash)}})();
+
+
+const REGRAS=[
+{t:'Integridade da Alma',f:'LR p. 311-312',h:`<p>A Integridade vale o máximo de PV. Dano na alma ignora defesas e PV temporário, reduz a vida máxima e a atual, e pede TR de Integridade (sucesso: metade; crítico: anula). Descanso longo devolve metade da vida máxima perdida.</p>
+<table><tr><th>Estado</th><th>Abaixo de</th><th>Efeito</th></tr><tr><td>Danificado</td><td>75%</td><td>−3 em testes e rolagens; habilidades +2 PE</td></tr><tr><td>Instável</td><td>50%</td><td>−6; +3 PE; Exposto</td></tr><tr><td>Crítico</td><td>25%</td><td>−8 e desvantagem; +5 PE; Exposto e Fragilizado</td></tr><tr><td>0</td><td>—</td><td>Morto</td></tr></table>`},
+{t:'Descansos',f:'LR p. 335',h:`<ul><li><b>Curto</b> (2 a 4 h): gasta dados de vida para curar (cada dado + mod. de CON), recupera metade do PE máximo e as habilidades de descanso curto.</li>
+<li><b>Longo</b> (8 h): recupera toda a vida, todos os dados de vida e todo o PE, e as habilidades de descanso longo. Tira 1 de exaustão.</li></ul>`},
+{t:'Confronto de Domínios',f:'LR p. 185',h:`<ul><li>Reação quando alguém expande: você expande também e perde a Ação Comum do próximo turno.</li>
+<li>DOM igual: 1d10 + metade do nível + DOM + bônus. Quem passar o outro por 5 ou mais vence; senão vira Confronto Estendido (sem acerto garantido nem efeitos).</li>
+<li>DOM maior vence na hora, salvo diferença de 1 com bônus 5 ou mais maior do outro lado.</li>
+<li>No Estendido, dano no usuário também vai para o domínio dele; deixar o usuário inconsciente derruba o domínio.</li></ul>`},
+{t:'Desafiando a Morte (inimigos)',f:'Grimório p. 19',h:`<p>É o último recurso de uma criatura inimiga para continuar viva.</p>
+<ul><li>Ao entrar, a criatura <b>perde metade das ações</b>, arredondando para cima.</li>
+<li>Todo turno faz TR de Fortitude contra <b>CD 25 + 1 para cada 50 de vida negativa</b>. Se falhar, fica suscetível a finalização: alguém gasta uma <b>ação completa</b> para finalizá-la.</li>
+<li>Toda cura que ela recebe cai pela metade.</li></ul>`},
+{t:'Patamar e ND dos inimigos',f:'Grimório p. 7',h:`<table><tr><th>ND</th><th>Bônus de treinamento</th></tr><tr><td>1 a 4</td><td>+2</td></tr><tr><td>5 a 8</td><td>+3</td></tr><tr><td>9 a 12</td><td>+4</td></tr><tr><td>13 a 16</td><td>+5</td></tr><tr><td>17+</td><td>+6</td></tr></table>
+<table><tr><th>Patamar</th><th>Dificuldade</th><th>Jogadores</th></tr><tr><td>Lacaio</td><td>Muito fácil</td><td>1</td></tr><tr><td>Capanga</td><td>Fácil</td><td>1</td></tr><tr><td>Comum</td><td>Média</td><td>2</td></tr><tr><td>Desafio</td><td>Difícil</td><td>4</td></tr><tr><td>Calamidade</td><td>Experiente</td><td>6</td></tr></table>
+<p>Menos jogadores que o recomendado: a dificuldade sobe um passo. Mais jogadores: desce um passo.</p>`},
+{t:'Combate entre jogadores (condição Ferido)',f:'Guia do Narrador p. 14',h:`<p>Regra opcional para duelos entre personagens:</p><ul><li>Dano, cura, vida temporária e RD dos personagens caem pela metade.</li><li>Por turno, cada um gasta no máximo PE igual ao próprio nível em habilidades de especialização.</li><li>Ao chegar a 0 de vida, em vez das Portas da Morte, recebe <b>Ferido</b>. Na 3ª vez na mesma cena, fica Inconsciente e pode ser finalizado.</li><li><b>Ferido:</b> para sair, precisa de cura até sair da vida negativa e ganha 1 nível de exaustão. Se, ferido, tomar dano que passe do máximo de vida em negativo, morre.</li></ul>`},
+{t:'Ferimentos Complexos (tabela d10)',f:'F&M p. 313',h:`<p>Recebe um Ferimento Complexo quem toma, num único ataque, <b>metade da vida máxima ou mais (mínimo 50)</b>. Role ou escolha:</p>
+<table><tr><th>d10</th><th>Ferimento</th><th>Efeito</th></tr>
+<tr><td>1-2</td><td>Perde um olho</td><td>Desvantagem em Percepção e ataques à distância.</td></tr>
+<tr><td>3</td><td>Perde ambos os olhos</td><td>Cego permanentemente até regenerar.</td></tr>
+<tr><td>4-5</td><td>Perde uma perna</td><td>Metade do movimento, desvantagem em Acrobacia.</td></tr>
+<tr><td>6</td><td>Perde ambas as pernas</td><td>Só rasteja.</td></tr>
+<tr><td>7</td><td>Ferida interna</td><td>Antes de cada ação em combate, TR de Fortitude CD 20 + nível; falha perde a ação e as reações até o próximo turno. Mestre em Medicina trata (ação comum) e a CD cai para 10.</td></tr>
+<tr><td>8-9</td><td>Perde um braço</td><td>Não segura nada com duas mãos, um objeto por vez, desvantagem em Atletismo.</td></tr>
+<tr><td>10</td><td>Perde ambos os braços</td><td>Não segura objetos, DES −4.</td></tr></table>
+<p>Sem tratamento, após 1 dia (ou ao cicatrizar) o ferimento fica permanente.</p>`},
+{t:'Portas da Morte',f:'F&M p. 313',h:`<ul><li>Com 0 de vida, no começo de cada turno role d20: <b>1</b> = duas falhas; <b>2-9</b> = falha; <b>10-19</b> = sucesso; <b>20</b> = dois sucessos.</li>
+<li>3 sucessos: estabiliza com 1 de vida. 3 falhas: morre. Falhas duram até um descanso longo.</li>
+<li>Tomar dano nas Portas da Morte = 1 falha.</li>
+<li>Estabilizar: Medicina (ação comum, até 1,5 m), CD 15 +1 a cada 5 de vida negativa; ou curar até voltar a 0.</li>
+<li>Dano que deixa a vida negativa além do máximo de vida mata na hora.</li>
+<li>Exaustão 4+: entra nas Portas da Morte já com duas falhas.</li></ul>`},
+{t:'Exaustão',f:'F&M p. 324',h:`<p>Cada nível: −1,5 m de deslocamento. Efeitos cumulativos:</p>
+<table><tr><th>Nível</th><th>Efeito</th></tr>
+<tr><td>1</td><td>−1 em todas as rolagens, Defesa e CD (mais −1 por nível).</td></tr>
+<tr><td>2</td><td>Desprevenido.</td></tr>
+<tr><td>3</td><td>−20 de vida máxima ou −1/4, o que for maior; Exposto. Se zerar a vida, desmaia.</td></tr>
+<tr><td>4</td><td>Condenado e Desorientado; Portas da Morte com duas falhas.</td></tr>
+<tr><td>5</td><td>Como o 3, mas −50 ou metade da vida máxima; Enjoado.</td></tr>
+<tr><td>6</td><td>Morre.</td></tr></table>
+<p>Ganha 1 nível ao: ficar 8 h sem descanso longo, passar um dia sem comer, ou fazer mais combates no dia que o bônus de treinamento. Recupera 1 por descanso longo.</p>`},
+{t:'Sangramento',f:'F&M p. 210 e 317',h:`<p>Perde vida no início do turno e faz TR de Fortitude no fim; sucesso encerra. Extremo só sai com sucesso crítico.</p>
+<table><tr><th>Nível</th><th>Perda de vida</th></tr><tr><td>Fraco</td><td>2d6</td></tr><tr><td>Médio</td><td>3d8</td></tr><tr><td>Forte</td><td>4d10</td></tr><tr><td>Extremo</td><td>6d10</td></tr></table>`},
+{t:'Concentração',f:'F&M p. 320',h:`<p>TR de Fortitude para manter a concentração:</p><ul><li>Tomou dano: CD 10 ou metade do dano (o maior).</li><li>Movido contra a vontade: CD 5 + distância.</li><li>Empurrado ou agarrado: CD 10 + Atletismo de quem fez.</li><li>Provocado: CD 10 + perícia usada.</li></ul>`}
+];
+const CONDS=[
+['Físicas',[['Condenado','Média','Custo em PE de todas as habilidades +1.'],['Engasgando','Média','Fica mudo e precisa segurar o ar.'],['Enjoado','Média','Não pode converter ações na Hierarquia de Ações.'],['Envenenado','Média','−2 em ataques, TRs e perícias enquanto durar.'],['Sangramento','Variável','Perde vida no início do turno; TR de Fortitude no fim para encerrar.'],['Sofrendo','Leve','−5 em concentração e Prestidigitação para rituais; −3 m de movimento.']]],
+['Incapacitação',[['Atordoado','Extrema','Desprevenido; sem ações nem reações.'],['Inconsciente','Extrema','Sem ações/reações, caído, larga tudo, não fala. Falha em Reflexos; todo ataque acerta e é crítico. Acorda com dano ou com uma ação comum de alguém (fora das Portas da Morte).'],['Paralisado','Extrema','Só ações mentais. −10 de Defesa, falha em Reflexos; ataques corpo a corpo que acertam são críticos.'],['Indefeso','Especial','Imóvel e Atordoado. Com uma ação completa ao alcance de toque, dá para matar ou causar Ferimento Complexo.']]],
+['Mentais',[['Abalado','Fraca','−1 em ataques e perícias.'],['Amedrontado','Média','−3 em ataques e perícias (substitui Abalado).'],['Aterrorizado','Forte','Não pode se aproximar voluntariamente da fonte.'],['Confuso','Média','Age aleatoriamente: −4 em Fortitude e Atletismo para ficar de pé; a cada 1,5 m rola 1d4 para a direção e anda 3 m.'],['Enfeitiçado','Média','−2 em todos os testes contra quem enfeitiçou.']]],
+['Movimento',[['Agarrado','Média','Desprevenido e Imóvel. Ataque à distância contra os envolvidos tem 50% de acertar o alvo errado.'],['Caído','Fraca','−3 em ataques corpo a corpo; rasteja 4,5 m ou usa movimento para levantar. −3 de Defesa contra corpo a corpo, +3 contra distância.'],['Enredado','Média','Deslocamento pela metade; −2 em Defesa e ataques.'],['Imóvel','Forte','Não anda, esgueira, levanta nem pula; não recebe deslocamento de nenhuma fonte.'],['Lento','Média','Todo movimento pela metade.']]],
+['Sensoriais',[['Cego','Forte','Surpreso e Lento; falha em testes de visão, −5 em Percepção; alvos têm camuflagem total (50%).'],['Desorientado','Fraca','Sem reações contra a próxima ação ofensiva ou ataques de oportunidade; encerra depois disso.'],['Desprevenido','Fraca','−3 na Defesa e em TR de Reflexos.'],['Invisível','Especial','Não pode ser visto; +10 em Furtividade; pode Esconder como ação livre; vantagem na Iniciativa.'],['Surdo','Média','Falha em testes de audição; −5 na Iniciativa (inclusive a atual).'],['Surpreso','Especial','Desprevenido e sem reações contra quem o surpreendeu.']]],
+['Vulnerabilidade',[['Exposto','Forte','Ataques contra ele +4 e, ao acertar, + dano igual ao nível do atacante em cada rolagem de dano.'],['Fragilizado','Forte','RD vira 0 e resistências são anuladas (imunidades não).']]],
+];
+/* ================= INÍCIO ================= */
+function vHome(){
+  const fs=fichas();if(!fs.find(f=>f.id===S.id)&&S.updated)fs.push(S);
+  fs.sort((a,b)=>(b.updated||0)-(a.updated||0));
+  const cards=fs.map(f=>{const r=calcOf(f);if(!r)return '';const {s,c}=r;
+    return `<article class="fc ${s.id===S.id?'on':''}"><div class="fcimg">${s.imagem?`<img src="${esc(s.imagem)}" alt="">`:`<span>${c.restr?'縛':'呪'}</span>`}</div>
+      <div class="fcb"><b>${esc(s.nome||'Sem nome')}</b><small>${esc(s.classes.map(x=>x.esp+' '+x.nivel).join(' / '))} · ${esc(s.origem)}</small>
+      <small>PV ${c.pvAtual}/${c.pvMax} · ${c.restr?'Estamina':'PE'} ${c.peAtual}/${c.peMax}${s.campId&&CINFO[s.campId]?' · '+esc(CINFO[s.campId].nome):''}</small>
+      <div class="row" style="gap:6px;margin-top:8px"><button class="sm pri" data-act="hAbrir" data-id="${esc(s.id)}">Abrir</button><button class="sm ghost" data-act="hDup" data-id="${esc(s.id)}">Duplicar</button><button class="sm ghost" data-act="hDel" data-id="${esc(s.id)}">Excluir</button></div></div></article>`}).join('');
+  const login=supaOn()&&!RB;
+  return `<div class="home">
+  <section class="hero"><span class="hkanji" aria-hidden="true">呪術</span>
+    <h2>Feiticeiros <span class="amp">&</span> Maldições</h2><p>Monte sua ficha automatizada ou reúna sua mesa numa campanha.</p>
+    <div class="choices">
+      <button class="choice" data-act="hNova"><span class="ck" aria-hidden="true">術</span><b>Criar ficha</b><small>Atributos, vida, PE, aptidões e feitiços calculados sozinhos.</small></button>
+      <button class="choice ind" data-act="hCamp"><span class="ck" aria-hidden="true">帳</span><b>Criar campanha</b><small>Você vira o mestre, convida por link e tem o escudo.</small></button>
+    </div>
+    ${login?`<p class="note" style="margin-top:14px">Entre com o Google para salvar na sua conta e usar campanhas. <button class="sm pri" id="bIn">Entrar com Google</button></p>`:''}</section>
+  <section class="p"><h2>Minhas fichas <small>${fs.length}</small></h2>
+    ${cards?`<div class="fcgrid">${cards}</div>`:'<p class="note">Nenhuma ficha ainda. Toque em Criar ficha.</p>'}</section>
+  </div>`;
+}
+
+/* ================= GUIA ================= */
+const GF={q:'',cat:''};
+const GCAT=[['tec','Técnica e feitiços','apt'],['dano','Dano','esp'],['cond','Condições','ori'],['cura','Cura','tal'],['def','Suporte','cla'],['dom','Domínio','apt'],['voto','Votos','gen'],['inv','Invocações e ferramentas','tal']];
+const gt=(head,rows)=>`<div class="scroll"><table class="gt"><thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>`<td${i?'':' class="g0"'}>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const NIVG=['Nível 0','Nível 1','Nível 2','Nível 3','Nível 4','Nível 5','Técnica Máxima'];
+const aux=(vals)=>gt(['Nível','Imediata','Duradoura','Sustentada'],vals.map((v,i)=>[NIVG[i],...v]).filter(r=>r.slice(1).some(x=>x!=='–')));
+const IRTEC='<p><button class="sm pri" data-act="irTec">Abrir a aba Técnica</button></p>';
+function guiaItens(){return [
+{c:'tec',t:'Montando a técnica',f:'LR p. 196-199',h:`<ul><li>A técnica tem um <b>conceito</b> e um <b>funcionamento básico</b>: o que ela faz sem gastar um feitiço.</li>
+<li>Os <b>feitiços</b> são os usos com custo. Você começa com 2 e ganha mais com o nível (a ficha conta para você).</li>
+<li>Cada feitiço tem nível de 0 a 5; o nível máximo que você pode criar sobe com o seu nível de personagem.</li>
+<li>Escreva tudo em termos da sua técnica: um feitiço de fogo dá dano queimante, não “dano genérico”.</li></ul>${IRTEC}`},
+{c:'tec',t:'Variações de liberação',f:'LR p. 200',h:`<ul><li>Em vez de um feitiço novo, você pode criar uma <b>variação</b> de um que já tem, em outro nível.</li>
+<li>O nível da variação não pode ser menor que o do feitiço original e precisa estar liberado para você.</li>
+<li>Marca Registrada e efeitos parecidos valem para as variações; o que olha o nível usa o feitiço base.</li></ul>`},
+{c:'tec',t:'Técnica Máxima',f:'LR p. 194',h:`<ul><li>Exige a aptidão Técnica Máxima.</li><li>Custa <b>25 PE</b>.</li><li>Depois de usar, espere <b>6 − metade do bônus de treinamento</b> rodadas.</li><li>Usa a linha “Técnica Máxima” das tabelas.</li></ul>`},
+{c:'dano',t:'Custo em PE por nível de feitiço',f:'F&M p. 199',h:`${gt(['Nível do feitiço','Custo em PE'],[['0','0'],['1','2'],['2','5'],['3','8'],['4','12'],['5','20']])}
+${gt(['Nível do personagem','Níveis de feitiço liberados'],[['1 a 4','0 e 1'],['5 a 8','até 2'],['9 a 12','até 3'],['13 a 16','até 4'],['17 a 20','até 5']])}<p class="note">Todo feitiço custa pelo menos 1 PE, exceto os de nível 0.</p>`},
+{c:'dano',t:'Dano em alvo único',f:'F&M p. 205',h:`${gt(['Nível','Com teste de resistência','Com teste de ataque','Alcance'],[['0','1d10 (média 5)','1d10 (média 5)','9 m'],['1','3d8 (14)','4d8 (18)','12 m'],['2','7d8 (31)','8d8 (36)','18 m'],['3','12d8 (54)','14d8 (63)','24 m'],['4','14d10 (77)','16d10 (88)','30 m'],['5','18d12 (116)','20d12 (129)','48 m'],['Máxima','26d12 (169)','28d12 (182)','60 m']])}
+<ul><li>Com TR: no nível 0, passar anula o dano; do nível 1 em diante, passar corta pela metade.</li><li>Com ataque: acertou, dano total; errou, nada.</li><li>Por padrão usa Ação Comum.</li></ul>`},
+{c:'dano',t:'Dano em área ou em vários alvos',f:'F&M p. 206',h:`${gt(['Nível','Dano (TR para metade)','Área'],[['1','2d8 (média 9)','4,5 m'],['2','4d8 (18)','6 m'],['3','5d12 (32)','9 m'],['4','10d10 (55)','12 m'],['5','12d12 (78)','18 m'],['Máxima','22d10 (120)','24 m']])}
+<ul><li><b>Linha:</b> a área vezes 1,5, com 1,5 m de largura. Ganha +1 dado no nível 1, +2 nos níveis 2 e 3, +4 nos níveis 4 e 5 (fora do limite normal).</li><li>Para alargar a linha: cada 1,5 m de largura custa 4,5 m de comprimento.</li></ul>`},
+{c:'dano',t:'Customizando o dano (trocas e limites)',f:'F&M p. 207',h:`<p><b>1 dado de dano = +2 de acerto = 6 m de alcance = +1 de CD</b></p>
+<ul><li>Ação Completa: +dados iguais ao nível. Ação Bônus: −(1 + nível) dados. Dano não pode virar Reação.</li>
+<li>Em área: cada 1,5 m de área e 6 m de alcance a menos dão +1 dado (linha: 4,5 m). 12 m de alcance viram 1,5 m de área.</li>
+<li>Limites: no máximo ±(1 + nível) dados, ±(2 × nível) de acerto, ±(1 + nível) de CD. O custo em PE não muda na criação. Mínimo de 1 dado.</li></ul>`},
+{c:'dano',t:'Requisitos para ganhar mais dano',f:'F&M p. 201',h:`${gt(['Dificuldade do requisito','Bônus'],[['Fácil','+1 dado (ou +2 PE de efeitos)'],['Médio','+2 dados (+4 PE)'],['Difícil','+3 dados (+6 PE)'],['Impossível','+5 dados (+10 PE)']])}
+<ul><li><b>Fácil:</b> algo simples, que até um aliado faz por você.</li><li><b>Médio:</b> pede preparo, como o alvo estar abaixo da metade da vida.</li><li><b>Difícil:</b> preparo elaborado ou algo marcante, como perder um membro.</li><li><b>Impossível:</b> situação extrema ou rara, como um eclipse.</li></ul>`},
+{c:'dano',t:'Dano adicional em ataques',f:'F&M p. 221-222',h:`<p>Feitiços que somam dano a um ataque. Os três tipos não se somam.</p>
+<h4>Durante o ataque (multiplica no crítico)</h4>${gt(['Nível','Imediata','Sustentada'],[['0','1d8','1d6'],['1','2d6','1d10'],['2','3d8','2d8'],['3','3d10','3d8'],['4','4d10','3d10'],['5','5d12','4d12'],['Máxima','6d12','5d12']])}
+<h4>Depois do ataque (instância separada)</h4>${gt(['Nível','Imediata','Sustentada'],[['0','1d12','1d8'],['1','2d12','2d6'],['2','3d12','2d12'],['3','4d12','3d12'],['4','5d12','4d12'],['5','7d12','5d12'],['Máxima','9d12','6d12']])}
+<h4>Dano fixo</h4>${gt(['Nível','Imediata','Sustentada'],[['0','+6','+4'],['1','+12','+8'],['2','+21','+15'],['3','+28','+21'],['4','+35','+28'],['5','+50','+35'],['Máxima','+62','+42']])}
+<ul><li>Padrão: Ação Bônus, e o imediato dura uma rodada. Se valer para um ataque só, dobra.</li><li>Como Ação Comum: +nível/2 dados (dano fixo: +2 × nível).</li></ul>`},
+{c:'cond',t:'Colocando condições num ataque',f:'F&M p. 208-210',h:`${gt(['Condição','Custo em dados','A partir do nível'],[['Fraca','−1 dado','1'],['Média','−3 dados','2'],['Forte','−5 dados','3'],['Extrema','−8 dados','4']])}
+<ul><li>No máximo uma quantidade de condições igual ao nível. Com TR, a condição entra se o alvo falhar; com ataque, o alvo faz um TR ao ser acertado.</li><li>O alvo repete o TR no fim de cada turno dele para sair.</li></ul>
+${gt(['Nível','Fraca','Média','Forte','Extrema'],[['1','1 rodada','–','–','–'],['2','2','1','–','–'],['3','3','2','1','–'],['4','4','3','2','1'],['5','5','4','3','1'],['Máxima','cena','5','4','1']])}
+<dl class="conds"><dt>Fracas</dt><dd>Abalado, Caído, Desorientado, Desprevenido, Sangramento, Sofrendo</dd><dt>Médias</dt><dd>Agarrado, Amedrontado, Condenado, Confuso, Enfeitiçado, Engasgando, Enjoado, Enredado, Envenenado, Lento, Surdo</dd><dt>Fortes</dt><dd>Aterrorizado, Cego, Exposto, Fragilizado, Imóvel</dd><dt>Extremas</dt><dd>Atordoado, Inconsciente, Paralisado, Desmembramento</dd></dl>
+<p class="note">Uma técnica só de condição (sem dano) conta como um nível acima para escolher uma condição e dura +1 rodada (exceto Extrema).</p>`},
+{c:'cond',t:'Sangramento e empurrão',f:'F&M p. 211',h:`${gt(['Sangramento','Perda de vida'],[['Fraco','2d6'],['Médio','3d8'],['Forte','4d10'],['Extremo','6d10']])}
+<ul><li>O sangramento acaba quando o alvo passa no TR. O extremo só sai com sucesso crítico.</li><li>Dá para criar um efeito contínuo próprio no mesmo molde, trocando a perda de vida por um tipo de dano (queimando, por exemplo).</li><li><b>Empurrar:</b> cada dado a menos empurra 6 m. O alvo faz TR e, se passar, vai só metade.</li></ul>`},
+{c:'cura',t:'Tabela de cura',f:'F&M p. 228',h:`${gt(['Nível','Alvo único','Vários alvos ou área'],[['1','3d6 (média 10)','2d6 (7)'],['2','6d6 (21)','4d6 (14)'],['3','7d8 (31)','4d10 (22)'],['4','10d10 (55)','7d10 (38)'],['5','16d10 (87)','12d10 (66)'],['Máxima','24d10 (132)','20d10 (99)']])}
+<ul><li>Padrão: Ação Comum. Nível 0 não cura. Usa as mesmas trocas do dano (menos alcance, mais dados).</li><li>Cura de verdade exige Energia Reversa; sem ela, vira <b>vida temporária</b>.</li><li>Curar uma condição: tira dados como se fosse aplicá-la. Curar todas exige nível 5 e −13 dados (e só um Ferimento Complexo).</li></ul>`},
+{c:'def',t:'Duração dos efeitos de suporte',f:'F&M p. 216',h:`<ul><li><b>Imediata:</b> um ataque ou uma rodada, com o maior valor.</li><li><b>Duradoura:</b> até 1 + nível rodadas. Ajuste: bônus ÷ (rodadas − metade do nível, para cima).</li><li><b>Sustentada:</b> a cena toda, pagando 1 PE por rodada (níveis 0 a 2) ou 2 PE (3 a 5). Só uma por vez.</li><li>As tabelas valem para um alvo. Para mais alvos, divida o bônus.</li></ul>`},
+{c:'def',t:'Aumento de Defesa',f:'F&M p. 218',h:`${aux([['+1','–','–'],['+2','+1','–'],['+4','+2','+1'],['+6','+4','+2'],['+9','+6','+4'],['Esquiva garantida','+9','+7'],['2 esquivas garantidas','+12','+10']])}
+<ul><li>Padrão: Ação Comum. Imediata como Reação: ×1,5, mas contra um golpe só.</li><li>Como Ação Bônus: −metade do nível.</li></ul>`},
+{c:'def',t:'Redução de Dano (RD)',f:'F&M p. 219',h:`${aux([['3','2','2'],['5','4','4'],['10','8','7'],['14','11','10'],['18','14','12'],['25','20','18'],['35','27','23']])}
+<ul><li>Vale contra <b>um</b> tipo de dano. Cada tipo extra tira 2 de RD.</li><li>Padrão: Ação Comum. Como Ação Bônus: −nível. Como Reação: dobra, contra um golpe só.</li><li>Troca: cada −2 de Defesa dá +1 de RD (e vice-versa), até 2 × nível.</li></ul>`},
+{c:'def',t:'Bônus em TR, perícias, deslocamento e atributos',f:'F&M p. 219-221',h:`<h4>TR e perícias (Ação Bônus)</h4>${aux([['+1','–','–'],['+2','+1','–'],['+4','+2','+1'],['+6','+4','+2'],['+9','+6','+4'],['+12','+9','+7'],['Sucesso garantido','+12','+10']])}
+<h4>Deslocamento (Ação Bônus)</h4>${aux([['4,5 m','3 m','3 m'],['6 m','4,5 m','4,5 m'],['9 m','7,5 m','6 m'],['15 m','13,5 m','12 m'],['18 m','16,5 m','15 m'],['21 m','19,5 m','18 m'],['27 m','24 m','21 m']])}
+<h4>Aumento de atributo (Ação Bônus)</h4>${aux([['–','–','–'],['–','–','–'],['–','6 pontos','4 pontos'],['–','8','6'],['–','10','8'],['–','14','12'],['–','18','16']])}
+<p class="note">Atributo: no máximo +nível no mesmo atributo, pode passar do limite natural, nunca de 30.</p>`},
+{c:'dom',t:'Efeitos de expansão por DOM',f:'LR p. 239-243',h:`<p>DOM 1-2: 1 efeito · DOM 3-4: 2 · DOM 5: 3. Incompleta fica no máximo no nível 3. Fortalecer = somar metade do efeito.</p>${gt(['Efeito','DOM 1','DOM 2','DOM 3','DOM 4','DOM 5'],DOMT.filter(x=>x[0]!=='esp').map(x=>[x[1],...x[2]]))}<p><button class="sm pri" data-act="irTec">Montar meu domínio</button></p>`},
+{c:'dom',t:'Acerto garantido e anti-domínios',f:'LR p. 245-246',h:`<ul><li>Um efeito escolhido antes, que acerta sempre (ataques acertam, TRs falham), uma vez por rodada contra cada alvo.</li>
+<li>Condições garantidas duram 1 rodada. Depois de 2 rodadas incapacitado, o alvo recupera uma ação e meio movimento por rodada.</li>
+<li>Se o efeito não for letal, ganha a <b>Abertura de 0.2 segundos</b>: Feitiçaria contra a Atenção de todos; quem falhar não reage à expansão.</li>
+<li>Domínio Simples anula efeitos e acerto garantido no alcance dele; Cesta Oca de Vime anula só o acerto garantido; Revestimento de Domínio anula tudo, só no usuário, e fica +2 PE mais caro a cada rodada.</li></ul>`},
+{c:'voto',t:'Pesos dos votos',f:'LR p. 351-355',h:`${gt(['Peso','Exemplos de benefício','Exemplos de malefício'],[['Leve','mexer num feitiço nas trocas da p. 207','“durante este ataque/turno”'],['Médio','+2 PE máx. numa aptidão, aptidão antecipada, fortalecer um feitiço','condição forte por até 2 rodadas, enfraquecer um feitiço'],['Pesado','recuperar PE, +4 PE máx. numa aptidão, dado da aptidão +1 nível','Ferimento Complexo, condição extrema por 1 rodada'],['Extremo','recuperar metade do PE, anular um ataque','ferimento permanente, Defesa 0 para sempre']])}
+<ul><li>Limite de votos = bônus de treinamento.</li><li>Temporários: no máximo Pesado. Permanentes: no mínimo Médio. O tipo segue o malefício.</li><li>Emergencial (reação): o malefício é um peso acima do benefício.</li><li>Votos próprios só mexem em aptidões, feitiços e PE.</li></ul>`},
+{c:'inv',t:'Invocações por grau',f:'LR p. 259-263',h:`${gt(['Grau','Custo','Pontos de atributo','Máx.','PV','Defesa','Ações/caract.'],[['4º','2 PE','10','16','10 + ½ CON + nível','10 + DES + treino','2'],['3º','4 PE','15','20','25 + ½ CON + nível','12 + DES + treino','2'],['2º','6 PE','20','24','40 + CON + nível','16 + DES + treino','3'],['1º','8 PE','30','26','60 + CON + 1,5 × nível','20 + DES + treino','3'],['Especial','12 PE','40','30','80 + CON + 2 × nível','24 + DES + treino','4']])}
+<ul><li>Atributos começam em 8; reduzir até 6 devolve pontos.</li><li>Testes = mod. do atributo-chave + seu treino + metade do nível de Controlador.</li><li>Extras: até 1 por grau; Simples ou Característica +1 PE, Complexa +2 PE.</li><li>Controlador libera graus: 1-4 só 4º; 5-8 até 3º; 9-12 até 2º; 13-16 até 1º; 17+ Especial.</li></ul>`},
+{c:'inv',t:'Ferramentas amaldiçoadas',f:'LR p. 153-155',h:`${gt(['Grau','Arma','Escudo','Uniforme','Criar: treino / CD'],[['4º','+1','RD 1','1 encant.','+2 / 20'],['3º','+2, 1 encant.','RD 2, 1 encant.','+1 encant.','+3 / 25'],['2º','+3, +1 encant.','RD 3, +1 encant.','+1 encant.','+4 / 30'],['1º','+4, +2 encant.','RD 4, +1 encant.','+1 encant.','+5 / 35'],['Especial','+5, habilidade única','RD 5, habilidade única','habilidade única','+6 / 45']])}
+<p>Cargas de encantamento = bônus de treinamento, divididas entre os encantamentos da peça. Voltam no descanso longo.</p>`},
+]}
+function vGuia(){const q=GF.q.trim().toLowerCase();const it=guiaItens();
+  const L=it.filter(x=>(!GF.cat||x.c===GF.cat)&&(!q||(x.t+' '+x.h.replace(/<[^>]+>/g,' ')).toLowerCase().includes(q)));
+  const kind=c=>(GCAT.find(g=>g[0]===c)||[])[2]||'gen',nome=c=>(GCAT.find(g=>g[0]===c)||[])[1]||'';
+  return `<div class="grid">
+  <section class="p c12"><h2>Guia de criação <small>Livro de Regras v2.5.2, com páginas</small></h2>
+    <p class="note">Tabelas para criar feitiços, domínios, votos, invocações e ferramentas. A criação de inimigos fica no Grimório, fora deste guia.</p>
+    <div class="filters"><label style="flex:2 1 240px">Buscar<input id="gq" value="${esc(GF.q)}" placeholder="ex.: dano em área, RD, voto"></label></div>
+    <div class="gcats" role="group" aria-label="Categorias"><button class="sm ${GF.cat?'ghost':'pri'}" data-act="gCat" data-g="">Tudo</button>${GCAT.map(([c,n])=>`<button class="sm ${GF.cat===c?'pri':'ghost'}" data-act="gCat" data-g="${c}">${n}</button>`).join('')}</div></section>
+  <section class="p c12"><div class="list" id="gList">${L.map(x=>`<details class="hab k-${kind(x.c)}" ${q?'open':''}><summary><span class="seal" aria-hidden="true">${esc(nome(x.c)[0])}</span><span class="ht"><b>${esc(x.t)}</b><span class="hsub">${esc(nome(x.c))}</span></span><span class="hend"><span class="chev" aria-hidden="true"></span></span><span class="chips"><span class="chip">${esc(x.f)}</span></span></summary><div class="body guia">${x.h}</div></details>`).join('')||'<p class="note">Nada encontrado.</p>'}</div></section></div>`}
+
+/* ================= TEMAS ================= */
+const TEMAS=[
+ {id:'washi',nome:'Papel Washi',k:'紙',d:'Papel claro e tinta sumi com vermelho. É o padrão, e pode seguir o claro ou escuro do aparelho.',pad:'Ondas seigaiha'},
+ {id:'jujutsu',nome:'Energia Amaldiçoada',k:'呪',d:'Índigo escuro com violeta e azul brilhando devagar, como energia vazando.',pad:'Treliça kagome'},
+ {id:'ofuda',nome:'Talismã Ofuda',k:'符',d:'Papel de talismã, tinta preta e selos vermelhos. Sóbrio e fácil de ler.',pad:'Penas de flecha (yabane)'},
+ {id:'noite',nome:'Noite Sem Lua',k:'夜',d:'Preto profundo, carmesim e um céu estrelado. Feito para sessões de madrugada.',pad:'Estrelas e lua de sangue'},
+ {id:'agua',nome:'Água Corrente',k:'水',d:'Azuis calmos, cantos arredondados e ondas no cabeçalho.',pad:'Ondas seigaiha'},
+ {id:'chamas',nome:'Chamas',k:'炎',d:'Carvão quente, laranja e dourado, com letreiro pesado.',pad:'Vapor subindo (tachiwaki)'},
+ {id:'trovao',nome:'Trovão',k:'雷',d:'Preto e amarelo, cantos retos e sombras duras.',pad:'Escamas uroko'},
+ {id:'glicinia',nome:'Flor de Glicínia',k:'藤',d:'Lilás suave e formas arredondadas.',pad:'Sete tesouros (shippō)'},
+ {id:'pergaminho',nome:'Pergaminho Antigo',k:'巻',d:'Papel envelhecido, molduras duplas e serifa clássica.',pad:'Casco de tartaruga (kikkō)'},
+ {id:'fofo',nome:'Sakura Fofinho',k:'桜',d:'Rosa, florzinhas de sakura e estrelinhas, cantos bem redondos e letras gordinhas.',pad:'Sakuras e estrelinhas'},
+ {id:'yozakura',nome:'Noite Rosa',k:'兎',d:'Preto com rosa neon brilhando, letra de terminal, coraçõezinhos em pixel e margaridas.',pad:'Corações em pixel e margaridas'},
+ {id:'caverna',nome:'Cachoeira Luminosa',k:'滝',d:'Caverna escura com água azul que brilha, vaga-lumes, cristais e ondas que se mexem.',pad:'Ondas seigaiha, cristais e vaga-lumes'},
+ {id:'violeta',nome:'Céu Violeta',k:'星',d:'Preto com roxo e lilás que brilha: estrelas cadentes, brilhos, lótus e vitórias-régias.',pad:'Estrelas cadentes, lótus e vitórias-régias'},
+ {id:'contraste',nome:'Alto contraste',k:'視',d:'Preto, branco e amarelo, bordas grossas e sem padrões. Para leitura fácil.',pad:'Sem padrão'},
+];
+const temaAtual=()=>document.documentElement.getAttribute('data-tema')||'washi';
+function aplicaTema(id,modo){const el=document.documentElement;el.setAttribute('data-tema',id);carregaFonte(id);
+  if(modo!==undefined){try{modo?localStorage.setItem('fm-modo',modo):localStorage.removeItem('fm-modo')}catch(e){}}
+  const m=(()=>{try{return localStorage.getItem('fm-modo')||''}catch(e){return ''}})();
+  if(id==='washi'&&m)el.setAttribute('data-theme',m);else el.removeAttribute('data-theme');
+  try{localStorage.setItem('fm-tema',id)}catch(e){}
+  const mc=document.querySelector('meta[name=theme-color]');if(mc)mc.content=getComputedStyle(el).getPropertyValue('--hd').trim()||'#141414';}
+function vTemas(){
+  TEMAS.forEach(t=>carregaFonte(t.id));
+  const cur=temaAtual(),modo=(()=>{try{return localStorage.getItem('fm-modo')||''}catch(e){return ''}})();
+  return `<div class="grid"><section class="p c12"><h2>Temas <small>muda só a aparência; suas fichas não mudam</small></h2>
+    <p class="note" style="margin:-4px 0 14px">Cada tema tem cores, letreiro, padrão japonês tradicional e formato de cantos próprios. A escolha fica salva neste aparelho.</p>
+    <div class="themes">${TEMAS.map(t=>`<button class="tcard ${t.id===cur?'on':''}" data-tema="${t.id}" data-act="temaUsar" data-id="${t.id}" aria-pressed="${t.id===cur}">
+      <div class="tprev"><i aria-hidden="true">${t.k}</i><b>Feiticeiro</b><small style="position:relative;font-size:12px;opacity:.8">${esc(t.pad)}</small></div>
+      <div class="tbody"><div class="tmini"><span class="big">33</span><div class="bar"><i style="width:72%"></i></div></div>
+        <div class="tmini"><span class="big">16</span><div class="bar pe"><i style="width:45%"></i></div></div>
+        <span class="tname">${esc(t.nome)}</span><span class="tdesc">${esc(t.d)}</span>
+        <span class="tbtn">${t.id===cur?'Em uso ✓':'Usar este tema'}</span></div></button>`).join('')}</div></section>
+    ${cur==='washi'?`<section class="p c12"><h2>Claro ou escuro</h2><div class="row" style="align-items:center">
+      ${[['','Automático (segue o aparelho)'],['light','Sempre claro'],['dark','Sempre escuro']].map(([v,l])=>`<button class="sm ${modo===v?'pri':'ghost'}" data-act="temaModo" data-v="${v}">${l}</button>`).join('')}</div></section>`:''}
+  </div>`;
+}
+
+/* ================= EVENTOS ================= */
+const main=$('#main');
+const setEsc=(p,v)=>{const k=p.split('.');let o=ESC;while(k.length>1){if(o[k[0]]==null)o[k[0]]={};o=o[k.shift()]}o[k[0]]=v;escSave()};
+const keepFocus=(id,fn)=>{const t=$('#'+id),pos=t?t.selectionStart:0;fn();const x=$('#'+id);if(x){x.focus();try{x.setSelectionRange(pos,pos)}catch(_){}}};
+main.addEventListener('input',e=>{const t=e.target;
+  if(t.id==='rgQ'){$('#rgList').innerHTML=regrasHtml(t.value);return}
+  const p=t.dataset.esc;if(!p)return;setEsc(p,t.type==='number'?(t.value===''?'':+t.value):t.value)});
+main.addEventListener('change',e=>{const t=e.target;
+  if(t.dataset.esc==='rodada')render();
+  if(t.id==='campSel'){ESC.camp=t.value;escSave();CAMP_FICHAS=[];campMsg='';render()}});
+main.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+  if(!/^(esc|camp|h[A-Z]|tema)/.test(a))return;e.preventDefault();
+  if(a==='temaUsar'){aplicaTema(b.dataset.id);render();return}
+  if(a==='temaModo'){aplicaTema('washi',b.dataset.v);render();return}
+  if(a==='hNova'){await saveNow();S=blank();queueSave();refreshChars();location.hash='#ficha';return}
+  if(a==='hCamp'){location.hash='#campanhas';return}
+  if(a==='hAbrir'){const id=b.dataset.id;if(id!==S.id){await saveNow();const f=loadLocal().fichas[id];if(f){S=migrate(f);const all=loadLocal();all.atual=S.id;saveLocal(all)}}refreshChars();location.hash='#ficha';return}
+  if(a==='hDup'){await saveNow();const f=(loadLocal().fichas||{})[b.dataset.id]||S;const c=JSON.parse(JSON.stringify(f));c.id=uid();c.nome=(f.nome||'Ficha')+' (cópia)';c.campId='';c.updated=Date.now();S=migrate(c);await saveNow();render();return}
+  if(a==='hDel'){armDel(b,'Confirmar',()=>delFicha(b.dataset.id));return}
+  if(a==='escProx'){ESC.rodada=(+ESC.rodada||0)+1;escSave();render()}
+  else if(a==='escReset'){ESC.rodada=1;ESC.lista=ESC.lista.filter(x=>x.pj).map(x=>({...x,o:''}));escSave();render()}
+  else if(a==='escAdd'){ESC.lista.push({n:'Inimigo',v:0,o:'',pv:''});escSave();render()}
+  else if(a==='escDel'){ESC.lista.splice(+b.dataset.i,1);escSave();render()}
+  else if(a==='escAddPj'){const n=b.dataset.n;if(!ESC.lista.find(x=>x.n===n))ESC.lista.push({n,v:+b.dataset.v||0,o:'',pj:true});escSave();render()}
+  else if(a==='campNova'){const nome=($('#campNome').value||'').trim()||'Minha campanha';
+    const {data,error}=await SB.from('campanhas').insert({nome}).select('id,nome').single();
+    if(error){campMsg='Não consegui criar: '+error.message;render();return}
+    (CAMPS=CAMPS||[]).push(data);ESC.camp=data.id;escSave();CAMP_FICHAS=[];campMsg='Campanha criada. Copie o link e mande para os jogadores.';render()}
+  else if(a==='campCopy'){const l=$('#campLink').textContent;try{await navigator.clipboard.writeText(l);b.textContent='Copiado ✓'}catch(err){const r=document.createRange();r.selectNodeContents($('#campLink'));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='Selecionado: copie'}}
+  else if(a==='campRef'){loadCampFichas()}
+  else if(a==='campSair'){const id=b.dataset.id;const all=loadLocal();const f=all.fichas&&all.fichas[id];if(!f)return;f.campId='';f.updated=Date.now();
+    if(S.id===id)S=migrate(f);saveLocal(all);if(RB)await RB.save(f).catch(()=>{});render()}
+});
+main.addEventListener('input',e=>{
+  const t=e.target;if(t.id==='fq'){F.q=t.value;lim=60;renderCatalog();return}
+  if(t.id==='gq'){GF.q=t.value;keepFocus('gq',render);return}
+  if(t.id==='aq'){invQ=t.value;keepFocus('aq',()=>{const sc=scrollY;render();scrollTo(0,sc)});return}
+  if(t.id==='iq'){itQ=t.value;keepFocus('iq',()=>{const sc=scrollY;render();scrollTo(0,sc)});return}
+  const p=t.dataset.p;if(!p)return;
+  let v=t.type==='checkbox'?t.checked:t.type==='number'?(t.value===''?'':+t.value):t.value;
+  if(p==='xp'){const d=t.value.replace(/\D/g,'');v=d===''?'':+d}
+  setP(S,p,v);
+  if(p==='xp'&&xpNivel()){queueSave();const sc=scrollY,pos=t.selectionStart;render();scrollTo(0,sc);const x=document.querySelector('[data-p="xp"]');if(x){x.focus({preventScroll:true});try{x.setSelectionRange(pos,pos)}catch(_){}}status('nível '+C.N+' pelo XP');return}
+  if(/^(per|tr)\..+\.m$/.test(p)&&v)setP(S,p.replace(/\.m$/,'.t'),true);
+  if(/^classes\.\d+\.esp$/.test(p)){S.classes.forEach(c=>{if(!ESP[c.esp].chave.includes(c.chave))c.chave=ESP[c.esp].chave[0]})}
+  if(p==='origem'&&v!=='Herdado')S.cla='';
+  queueSave();
+  if(t.dataset.rn!==undefined){const d=t.closest('details');const b=d&&d.querySelector('.ht b');if(b)b.textContent=v||'Sem nome'}
+  if(t.dataset.r!==undefined&&t.dataset.r!=='names'&&t.tagName!=='SELECT'&&t.type!=='checkbox'){upd();return}
+  if(t.dataset.r!==undefined&&t.dataset.r!=='names'){const sc=scrollY;render();scrollTo(0,sc)}else upd();
+  if(t.dataset.r==='names'){refreshChars();const pb=document.querySelector('.plate b');if(pb)pb.textContent=S.nome||'Sem nome'}
+});
+main.addEventListener('change',e=>{const t=e.target;
+  if(t.dataset.r!==undefined&&t.dataset.r!=='names'&&t.tagName==='INPUT'&&t.type!=='checkbox'){const sc=scrollY;render();scrollTo(0,sc);return}
+  if(t.dataset.rc!==undefined){const sc=scrollY;render();scrollTo(0,sc);return}
+  if(t.dataset.actSel==='addEnc'&&t.value){const x=S.ferr[+t.dataset.i];(x.enc=x.enc||[]).push(t.value);openF=x.id;queueSave();const sc=scrollY;render();scrollTo(0,sc);return}
+  if(t.id==='fcat'){F.cat=t.value;lim=60;renderCatalog()}else if(t.id==='flvl'){F.lvl=t.value;renderCatalog()}else if(t.id==='fonly'){F.only=t.checked;renderCatalog()}else if(t.id==='fapt'){F.apt=t.checked;renderCatalog()}
+  else if(t.id==='fImg'&&t.files[0])loadImg(t.files[0])});
+main.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.fid){if(d.open)openF=d.dataset.fid;else if(openF===d.dataset.fid)openF=''}},true);
+main.addEventListener('click',e=>{
+  if(e.target.closest('[data-stop]')&&!e.target.closest('[data-act]')){if(e.target.closest('summary'))e.preventDefault();return}
+  const b=e.target.closest('[data-act]');if(!b)return;
+  const a=b.dataset.act,i=+b.dataset.i,j=+b.dataset.j;if(b.tagName==='BUTTON')e.preventDefault();
+  const T=S.tec;
+  if(a==='rmFeit'){armDel(b,'Confirmar',()=>{T.feiticos.splice(i,1);queueSave();const sc=scrollY;render();scrollTo(0,sc)});return}
+  if(a==='rmInv'){armDel(b,'Confirmar',()=>{T.invoc.splice(i,1);queueSave();const sc=scrollY;render();scrollTo(0,sc)});return}
+  if(a==='rmFerr'){armDel(b,'Confirmar',()=>{S.ferr.splice(i,1);queueSave();const sc=scrollY;render();scrollTo(0,sc)});return}
+  const A={
+    addClass(){S.classes.push({esp:'Especialista em Técnica',nivel:1,chave:'INT'})},delClass(){S.classes.splice(i,1)},rmImg(){S.imagem=''},
+    descanso(){const c=calc(S);S.pv.perdidos=0;S.pv.curados=0;S.pv.temp=0;S.pe.perdidos=0;S.pe.curados=0;S.pe.temp=0;S.dvGastos=0;S.morte={s:0,f:0};
+      if(S.exaustao>0)S.exaustao--;S.alma.dano=Math.ceil((+S.alma.dano||0)/2);S.habs.forEach(h=>{if(h.um!==''&&h.um!=null)h.ua=h.um});S.ferr.forEach(x=>x.cargas=0);status('descanso longo feito')},
+    descCurto(){const c=calc(S);let r=Math.floor(c.peMax/2);const pd=+S.pe.perdidos||0,t=Math.min(pd,r);S.pe.perdidos=pd-t;r-=t;S.pe.curados=Math.max(0,(+S.pe.curados||0)-r);status('descanso curto: +'+Math.floor(c.peMax/2)+' PE (gaste dados de vida à mão)')},
+    morte(){const k=b.dataset.k,n=+b.dataset.n;S.morte[k]=S.morte[k]>=n?n-1:n},
+    cond(){const n=b.dataset.n;S.conds=S.conds||[];const k=S.conds.indexOf(n);if(k>=0)S.conds.splice(k,1);else S.conds.push(n)},
+    addHab(){const h=ALL.find(x=>x.id===b.dataset.id);if(!h)return;const pe=peOf(h.d);
+      S.habs.push({id:h.id,n:h.n,c:h.c,l:h.l||'',p:h.p,d:h.d,g:h.g||'',ap:h.ap||[],o:/Talento/.test(h.c)?'Tal.':/Aptidão/.test(h.c)?'Apt.':/Origem/.test(h.c)?'Orig.':/^Habilidade/.test(h.c)?'Esp.':'Extra',nv:C.N,ua:'',um:'',custo:pe?pe+' PE':''});status('adicionada: '+h.n)},
+    rmHab(){S.habs.splice(i,1)},custom(){S.habs.push({id:'custom-'+uid(),custom:true,n:'Nova habilidade',c:'Personalizada',p:'',d:'',o:'Extra',nv:C.N,ua:'',um:'',custo:''})},
+    more(){lim+=60},
+    addRd(){S.rd.push({tipo:'Geral',cond:'-',v:0})},rmRd(){S.rd.splice(i,1)},
+    addA(){S.armas.push({nome:'',bonus:'',dano:'',crit:'',props:''})},rmA(){S.armas.splice(i,1)},
+    addI(){S.inv.push({nome:'',qtd:1,peso:1,preco:''})},rmI(){S.inv.splice(i,1)},
+    gCat(){GF.cat=b.dataset.g},irGuia(){GF.cat='tec';GF.q='';location.hash='#guia'},irTec(){location.hash='#tecnica'},
+    addFeit(){const f={id:uid(),n:'',tipo:'dtr',nivel:C.restr?'1':'1',conj:'Comum',alc:'',alvo:'',dur:'',red:0,ef:'',vars:[],bal:{}};T.feiticos.push(f);openF=f.id},
+    addVar(){const f=T.feiticos[i];(f.vars=f.vars||[]).push({nivel:String(Math.min(C.fMax,(+f.nivel||0)+1)),n:'',d:''});openF=f.id},
+    rmVar(){const f=T.feiticos[i];f.vars.splice(j,1);openF=f.id},
+    addDomEf(){(T.dom.efeitos=T.dom.efeitos||[]).push({k:'tdano',forte:false,d:''})},rmDomEf(){T.dom.efeitos.splice(j,1)},
+    addVoto(){T.votos.push({n:'',t:'Próprio temporário',pb:'Leve',pm:'Leve',b:'',m:'',on:false})},rmVoto(){T.votos.splice(i,1)},
+    addInv(){const v={id:uid(),n:'',tipo:'Shikigami',grau:'4º Grau',chave:'FOR',atr:{},itens:[],atk:'Corpo a corpo',trt:'Fortitude',per:'',desl:'',pv:'',nota:''};T.invoc.push(v);openF=v.id},
+    addInvIt(){const v=T.invoc[i];(v.itens=v.itens||[]).push({n:'',t:'Simples',extra:false,d:''});openF=v.id},rmInvIt(){const v=T.invoc[i];v.itens.splice(j,1);openF=v.id},
+    addFerr(){const x={id:uid(),n:'',tipo:'Arma',grau:'4º Grau',base:'',enc:[],unica:'',cargas:0};S.ferr.push(x);openF=x.id},
+    rmEnc(){const x=S.ferr[i];x.enc.splice(j,1);openF=x.id},
+    pegaArma(){const w=DATA.armas[+b.dataset.k];if(!w)return;S.inv.push({nome:w.n,qtd:1,peso:w.esp,preco:'custo '+w.custo});S.armas.push({nome:w.n,bonus:/distância/i.test(w.cat)?sg(C.dist):sg(C.cc),dano:w.dano,crit:w.crit,props:w.props});status(w.n+' foi para o inventário e os ataques')},
+    pegaItem(){const w=DATA.itens[+b.dataset.k];if(!w)return;S.inv.push({nome:w.n,qtd:1,peso:1,preco:'custo '+w.custo});status(w.n+' foi para o inventário')}};
+  if(!A[a])return;A[a]();queueSave();
+  if(a==='more'){renderCatalog();return}
+  const sc=scrollY;render();scrollTo(0,sc);
+});
+function loadImg(file){const img=new Image(),url=URL.createObjectURL(file);
+  img.onload=()=>{const r=Math.min(1,360/Math.max(img.width,img.height)),cv=document.createElement('canvas');cv.width=Math.round(img.width*r);cv.height=Math.round(img.height*r);
+    cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);S.imagem=cv.toDataURL('image/jpeg',.82);URL.revokeObjectURL(url);queueSave();render()};
+  img.onerror=()=>status('imagem inválida');img.src=url}
+addEventListener('hashchange',render);
+$('#charSel').addEventListener('change',e=>{const f=loadLocal().fichas?.[e.target.value];if(f){saveNow();S=migrate(f);const all=loadLocal();all.atual=S.id;saveLocal(all);render();refreshChars()}});
+$('#bNew').addEventListener('click',()=>{saveNow();S=blank();queueSave();if(route()!=='ficha')location.hash='#ficha';else render();refreshChars()});
+$('#bDup').addEventListener('click',()=>{saveNow();const c=JSON.parse(JSON.stringify(S));c.id=uid();c.nome=(S.nome||'Ficha')+' (cópia)';c.campId='';c.updated=Date.now();S=c;queueSave();render();refreshChars()});
+const dlg=$('#dlgIO');
+$('#bIO').addEventListener('click',()=>{$('#ioMsg').textContent='';$('#tImp').value='';dlg.showModal()});
+$('#bClose').addEventListener('click',()=>dlg.close());
+$('#bCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(JSON.stringify(S));$('#ioMsg').textContent='Ficha copiada.'}catch(e){$('#tImp').value=JSON.stringify(S);$('#tImp').select();$('#ioMsg').textContent='Não deu para copiar direto: o texto está na caixa, selecionado.'}});
+function importText(t){try{const f=JSON.parse(t);if(!f||!f.atributos||!f.classes)throw 0;if(f.resp||f.patente)throw 1;f.id=uid();f.updated=Date.now();f.campId='';S=migrate(f);saveNow();render();dlg.close()}catch(e){$('#ioMsg').textContent=e===1?'Essa é uma ficha de Caçadores & Demônios: ela não serve neste site.':'Esse texto não parece uma ficha deste site.'}}
+$('#bImp').addEventListener('click',()=>importText($('#tImp').value));
+$('#fImp').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>importText(r.result);r.readAsText(f)});
+$('#bDown').addEventListener('click',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download=(S.nome||'ficha').replace(/[^\wÀ-ÿ -]/g,'')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);$('#ioMsg').textContent='Arquivo baixado.'});
+function delFicha(id){const all=loadLocal();all.fichas=all.fichas||{};const f=all.fichas[id]||(S.id===id?S:null);if(!f)return;
+  delete all.fichas[id];if(RB)RB.del(f).catch(()=>{});
+  if(S.id===id){const rest=Object.values(all.fichas);S=rest[0]?migrate(rest[0]):blank();all.atual=S.id}
+  saveLocal(all);render();refreshChars();status('ficha “'+(f.nome||'sem nome')+'” excluída')}
+function armDel(b,label,go){if(b.dataset.armed){delete b.dataset.armed;go();return}b.dataset.armed='1';const old=b.textContent;b.textContent=label;b.classList.add('danger');setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent=old;b.classList.remove('danger')}},4000)}
+$('#bDel').addEventListener('click',e=>armDel(e.currentTarget,'Toque de novo para excluir “'+(S.nome||'ficha')+'”',()=>{dlg.close();delFicha(S.id)}));
+$('#bDelTop').addEventListener('click',e=>armDel(e.currentTarget,'Confirmar exclusão',()=>delFicha(S.id)));
+document.addEventListener('click',e=>{const id=e.target.id;
+  if(id==='bIn'||id==='bIn2')loginGoogle();
+  else if(id==='bOut')logout();
+  else if(id==='bSem'){localStorage.setItem('fm-semconta','1');$('#dlgLogin').close()}});
+
+/* ================= PARTIDA ================= */
+async function start(){
+  const all=loadLocal(),fs=Object.values(all.fichas||{});
+  if(window.FM_DATA)DATA=window.FM_DATA;
+  else{try{const r=await fetch('data.json');if(!r.ok)throw 0;DATA=await r.json()}catch(e){$('#main').innerHTML='<p class="warn">Não consegui carregar o livro (arquivos data.js e data.json). Confira se eles estão na mesma pasta que o index.html.</p>';status('erro ao carregar');return}}
+  S=all.fichas&&all.fichas[all.atual]?migrate(all.fichas[all.atual]):fs[0]?migrate(fs[0]):blank();
+  ALL=DATA.hab;render();refreshChars();status(fs.length?'salvo neste navegador':'ficha nova');
+  if(supaOn())initSupabase();
+  else if(window.claude&&claude.use)initDb();
+}
+start();
+}
+</script>
+</body>
+</html>
