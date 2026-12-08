@@ -1,0 +1,71 @@
+# Ficha Feiticeiros & Maldições
+
+Site estático (HTML + JS, sem build) com a ficha automatizada de **Feiticeiros & Maldições** (Livro de Regras v2.5.2).
+É um site **separado** da ficha de Caçadores & Demônios: outro repositório, outro projeto Supabase e outras chaves no navegador (`fm-…`), então as fichas dos dois nunca se misturam.
+
+## Arquivos
+- `index.html`: o site inteiro.
+- `data.js` e `data.json`: habilidades, talentos, aptidões, armas, itens especiais e encantamentos tirados do Livro de Regras.
+- `config.js`: URL e chave **publicável** do Supabase deste site (projeto `xeatvmntaotcagehwljz`).
+- `supabase.js`: supabase-js v2 (licença MIT em `supabase-LICENSE.txt`), incluída para não depender de CDN.
+- `supabase.sql`: cria as tabelas `fichas` e `campanhas` com segurança por linha (RLS).
+
+## Passo a passo (uns 15 minutos)
+
+### 1. Netlify (o endereço do site)
+1. Abra https://app.netlify.com/start e escolha **GitHub**.
+2. Escolha o repositório **ycrokkaa/ficha_f-M**, branch **main**.
+3. *Build command*: deixe **vazio**. *Publish directory*: deixe **vazio** (ou `.`).
+4. Clique em **Deploy**. Anote o endereço (ex.: `https://ficha-feiticeiros.netlify.app`). Dá para trocar o nome em *Site configuration → Change site name*.
+
+Todo push na `main` atualiza o site sozinho.
+
+### 2. Supabase: banco
+1. Abra https://supabase.com/dashboard/project/xeatvmntaotcagehwljz/sql/new
+2. Cole todo o conteúdo de `supabase.sql` e clique em **Run**. Pode rodar de novo sem medo.
+
+### 3. Google (login)
+Você pode **reaproveitar o mesmo OAuth client** que já usa no site de Demon Slayer: um client aceita vários endereços.
+1. Abra https://console.cloud.google.com/apis/credentials e clique no seu OAuth client (tipo *Web application*).
+2. Em **Authorized JavaScript origins**, adicione o endereço do Netlify do passo 1.
+3. Em **Authorized redirect URIs**, adicione exatamente: `https://xeatvmntaotcagehwljz.supabase.co/auth/v1/callback`
+4. Salve e copie o **Client ID** e o **Client secret**.
+
+### 4. Supabase: ligar o Google
+1. Abra https://supabase.com/dashboard/project/xeatvmntaotcagehwljz/auth/providers
+2. Em **Google**, ative, cole o Client ID e o Client secret e salve.
+3. Abra https://supabase.com/dashboard/project/xeatvmntaotcagehwljz/auth/url-configuration
+4. Em **Site URL**, coloque o endereço do Netlify. Em **Redirect URLs**, adicione o mesmo endereço.
+
+Pronto. Sem os passos 2 a 4, o site funciona sem login e salva só no navegador.
+
+**Nunca** coloque a *secret key* nem a *service_role* no `config.js` ou no GitHub. A chave publicável é pública por natureza; quem protege os dados é o RLS do passo 2.
+
+## Campanhas e escudo do mestre
+- Na aba **Campanhas**, quem cria a campanha vira o mestre e recebe um **link de convite** (`?campanha=…`).
+- Quem abre o link entra com o Google e escolhe qual ficha entra.
+- Só o mestre vê o **escudo**: vida, PE, Defesa, TRs, alma, exaustão e condições das fichas ao vivo (a cada 10 s), iniciativa com inimigos rápidos, calculadoras (bônus por ND, Desafiando a Morte, estabilizar nas Portas da Morte, Confronto de Domínios) e as regras rápidas.
+- O mestre só **lê** as fichas. O banco garante isso (RLS), não só a tela.
+
+## Como o salvamento funciona
+- Salva sozinho 0,7 s depois de cada mudança, no navegador e no banco.
+- Ao entrar pela primeira vez, as fichas que estavam no navegador vão para a conta.
+- Em dois aparelhos, vale a versão editada por último. Excluir também sincroniza.
+- Ao sair da conta, as fichas saem do navegador (continuam no banco).
+
+## Limites
+- O plano Free do Supabase pausa o projeto depois de uma semana sem uso. Os dados não somem: entre no painel e clique em *Resume project*.
+- Duas abas editando a mesma ficha ao mesmo tempo: a última a salvar vence.
+
+## Regras que o livro não fecha (e o que a ficha faz)
+Combine com o Narrador; tudo isso pode ser ajustado nos campos “outros”.
+1. **PE com multiclasse:** o modificador entra uma vez, só se a **primeira** especialização for Especialista em Técnica, Controlador ou Suporte, usando o atributo-chave dela (p. 44).
+2. **Atributo da técnica** (CD amaldiçoada e ataque amaldiçoado): o livro não amarra a um atributo. A ficha usa o atributo-chave da primeira especialização de técnica, ou o maior entre INT, SAB e PRE; dá para trocar.
+3. **Habilidades com multiclasse:** efeitos que escalam com o nível usam o nível na especialização + metade dos outros (p. 47).
+4. **Penalidade da alma:** aplicada em testes, ataques e perícias, não na Defesa.
+5. **Assistente de equilíbrio:** o limite de ±(1 + nível) dados conta as trocas e a ação (Completa/Bônus); requisitos e condições ficam fora dessa conta.
+6. **Grau do personagem:** a ficha sugere pelo nível (p. 45), mas quem decide é o Narrador.
+7. **Corpo Amaldiçoado Mutante:** os núcleos não são automatizados. Sugestão: duplicar a ficha por núcleo.
+8. **Restringido:** a aba Técnica vira Estilo Marcial; técnicas passivas tiram 2 × nível da estamina máxima.
+9. **Técnicas prontas da Enciclopédia Amaldiçoada** não estão no site (o livro não está no projeto). A técnica é montada por você.
+10. **Descanso curto:** a ficha devolve metade do PE; os dados de vida você rola e anota.
