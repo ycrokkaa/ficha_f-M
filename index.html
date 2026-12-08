@@ -9,9 +9,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Kaisei+Tokumin:wght@700;800&family=Yuji+Syuku&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <script>
-window.TEMA_FONTES={"jujutsu": "RocknRoll+One", "ofuda": "Shippori+Antique+B1", "noite": "Shippori+Mincho+B1:wght@800", "agua": "Zen+Antique", "chamas": "Dela+Gothic+One", "trovao": "Reggae+One", "glicinia": "Kaisei+Decol:wght@700", "pergaminho": "Zen+Old+Mincho:wght@900", "fofo": "Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@400;500;700", "yozakura": "Space+Mono:wght@400;700", "caverna": "M+PLUS+Rounded+1c:wght@500;800", "violeta": "Zen+Maru+Gothic:wght@500;700"};
+window.TEMA_FONTES={"manga": "Potta+One&family=Yuji+Boku", "jujutsu": "RocknRoll+One", "ofuda": "Shippori+Antique+B1", "noite": "Shippori+Mincho+B1:wght@800", "agua": "Zen+Antique", "chamas": "Dela+Gothic+One", "trovao": "Reggae+One", "glicinia": "Kaisei+Decol:wght@700", "pergaminho": "Zen+Old+Mincho:wght@900", "fofo": "Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@400;500;700", "yozakura": "Space+Mono:wght@400;700", "caverna": "M+PLUS+Rounded+1c:wght@500;800", "violeta": "Zen+Maru+Gothic:wght@500;700"};
 window.carregaFonte=function(t){var q=TEMA_FONTES[t];if(!q||document.getElementById('fonte-'+t))return;var l=document.createElement('link');l.id='fonte-'+t;l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+q+'&display=swap';document.head.appendChild(l)};
-try{var t=localStorage.getItem('fm-tema')||'washi',m=localStorage.getItem('fm-modo')||'';document.documentElement.setAttribute('data-tema',t);carregaFonte(t);if(t==='washi'&&m)document.documentElement.setAttribute('data-theme',m)}catch(e){}
+try{var t=localStorage.getItem('fm-tema')||'manga',m=localStorage.getItem('fm-modo')||'';document.documentElement.setAttribute('data-tema',t);carregaFonte(t);if(t==='washi'&&m)document.documentElement.setAttribute('data-theme',m)}catch(e){}
 </script>
 <style>
 /* VOICE: ficha de mesa, direta; consulta rápida no meio do combate
@@ -439,6 +439,79 @@ dialog::backdrop{background:#0008}
 [data-tema=ofuda] .p>h2::before{width:14px;height:14px;border-radius:2px;background:var(--red);transform:rotate(45deg)}
 [data-tema=ofuda] .seal{border-radius:3px}
 [data-tema=ofuda] .plate .hanko{border-radius:2px}
+
+/* ===== Mangá Amaldiçoado (padrão): tinta preta, retícula, painéis e vermelho de sangue ===== */
+[data-tema=manga]{color-scheme:light;--bg:#101010;--paper:#f6f3ec;--ink:#111;--mute:#4d4a45;--line:#1a1a1a;--red:#c8102e;--redbg:#f7d9dd;--ind:#111;--field:#fff;--onred:#fff;
+ --acc2:#f6f3ec;--onacc2:#111;--hd:#0a0a0a;--hdink:#fff;--hdacc:#c8102e;--hdshadow:#000;--gold:#c8102e;--frA:#111;--frB:#f6f3ec;
+ --display:"Potta One",sans-serif;--kfont:"Yuji Boku",serif;--r1:0;--r2:0;--shadow:6px 6px 0 #000;--vitline:#111;
+ --bgimg:radial-gradient(#ffffff1c 1.1px,transparent 1.5px) 0 0/7px 7px;
+ --herobg:repeating-conic-gradient(from 0deg at 72% 45%,#ffffff10 0 2deg,transparent 2deg 9deg),radial-gradient(#ffffff26 1.2px,transparent 1.6px) 0 0/6px 6px;
+ --pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Ccircle cx='2' cy='2' r='1.2' fill='white'/%3E%3Ccircle cx='6' cy='6' r='1.2' fill='white'/%3E%3C/svg%3E");--patsize:8px 8px;--patop:.13;--hdline:#c8102e}
+[data-tema=manga] body{font-family:"Zen Kaku Gothic New",system-ui,sans-serif}
+[data-tema=manga] header{border-bottom:4px solid #fff}
+[data-tema=manga] header::after{height:6px;background:linear-gradient(90deg,#c8102e 0 30%,#fff 30% 31%,#111 31%)}
+[data-tema=manga] .brand h1{font-weight:400;letter-spacing:.04em;color:#fff;-webkit-text-stroke:1px #000;text-shadow:3px 3px 0 #000,-1px -1px 0 #000}
+[data-tema=manga] .brand h1 .amp{color:#c8102e}
+[data-tema=manga] .kanji{font-size:26px;color:#fff;text-shadow:2px 2px 0 #c8102e}
+[data-tema=manga] h1,[data-tema=manga] h2,[data-tema=manga] h3{font-weight:400}
+[data-tema=manga] nav a{font-weight:700;opacity:.85}
+[data-tema=manga] nav a.on{background:#f6f3ec;color:#111;box-shadow:inset 0 4px 0 #c8102e;border:2px solid #000;border-bottom:0}
+[data-tema=manga] .p{border:3px solid #000;box-shadow:6px 6px 0 #000,6px 6px 0 2px #fff3}
+[data-tema=manga] .p>h2{font-size:22px;text-transform:uppercase;letter-spacing:.02em}
+[data-tema=manga] .p>h2::before{width:18px;height:.85em;background:#c8102e;clip-path:polygon(30% 0,100% 0,70% 100%,0 100%)}
+[data-tema=manga] input,[data-tema=manga] select,[data-tema=manga] textarea{border:2px solid #111;border-radius:0}
+[data-tema=manga] button{border-radius:0;border-width:2px;font-weight:700}
+[data-tema=manga] button.pri{box-shadow:3px 3px 0 #000}
+[data-tema=manga] .chars button,[data-tema=manga] .chars select{background:#000b;color:#fff;border-color:#fff8}
+[data-tema=manga] .vit,[data-tema=manga] .attr,[data-tema=manga] .stat,[data-tema=manga] .apt,[data-tema=manga] .lchip{border:2px solid #111;border-radius:0;background:#fff}
+[data-tema=manga] .vit{box-shadow:4px 4px 0 #111}
+[data-tema=manga] .vit .big,[data-tema=manga] .attr .mod,[data-tema=manga] .stat b,[data-tema=manga] .lchip b{font-weight:400}
+[data-tema=manga] .lchip{border-left:6px solid #111}
+[data-tema=manga] .lchip.falta{border-left-color:#c8102e;background:repeating-linear-gradient(135deg,#fff 0 8px,#f7d9dd 8px 10px)}
+[data-tema=manga] .lchip.over{border-left-color:#c8102e;background:#c8102e;color:#fff}[data-tema=manga] .lchip.over small,[data-tema=manga] .lchip.over span{color:#fff}
+[data-tema=manga] .bar{height:12px;border:2px solid #111;border-radius:0;background:#fff radial-gradient(#0003 1px,transparent 1.3px) 0 0/4px 4px}
+[data-tema=manga] .bar i{background:#c8102e}
+[data-tema=manga] .bar.pe i{background:#111}
+[data-tema=manga] .bar.alma i{background:repeating-linear-gradient(90deg,#111 0 3px,#555 3px 5px)}
+[data-tema=manga] .hab{border:2px solid #111;border-left:8px solid var(--k);border-radius:0}
+[data-tema=manga] .seal{border-radius:0;transform:rotate(-4deg);box-shadow:2px 2px 0 #111}
+[data-tema=manga] .chip{border-radius:0}
+[data-tema=manga] .k-esp{--k:#111;--kb:#e9e6de}
+[data-tema=manga] .k-apt{--k:#c8102e;--kb:#f7d9dd}
+[data-tema=manga] .k-tal{--k:#5a5650;--kb:#ece9e2}
+[data-tema=manga] .tog.on{background:#111;color:#fff;border-color:#111}
+[data-tema=manga] .warn{border-left-width:6px;border-radius:0}
+[data-tema=manga] .frame{border-radius:0;background:#111;box-shadow:0 0 0 3px #fff,0 0 0 6px #000,8px 8px 0 6px #c8102e}
+[data-tema=manga] .frame::before{border:2px solid #fff;border-radius:0}
+[data-tema=manga] .frame .tsuba{display:none}
+[data-tema=manga] .plate{border-radius:0;border:3px solid #000;background:#fff;color:#111;transform:rotate(-1.5deg);box-shadow:4px 4px 0 #000}
+[data-tema=manga] .plate b{text-shadow:none;font-weight:400}
+[data-tema=manga] .plate small{color:#c8102e;font-weight:700}
+[data-tema=manga] .plate .hanko{border-radius:50%;font-family:"Yuji Boku",serif}
+[data-tema=manga] .hero{border:4px solid #fff;outline:4px solid #000;padding-top:36px;padding-right:clamp(16px,16vw,200px)}
+[data-tema=manga] .hero .note{color:#ddd}
+[data-tema=manga] .hero h2{font-weight:400;color:#fff;-webkit-text-stroke:2px #000;text-shadow:4px 4px 0 #000,0 0 1px #000;position:relative;z-index:1}
+[data-tema=manga] .hero h2 .amp{color:#c8102e;-webkit-text-stroke:0}
+[data-tema=manga] .hkanji{font-family:"Yuji Boku",serif;opacity:1;color:#fff;-webkit-text-stroke:3px #000;text-shadow:5px 5px 0 #000;top:14px;right:clamp(8px,2vw,28px);writing-mode:vertical-rl;line-height:1;font-size:clamp(64px,10vw,128px)}
+@media(max-width:700px){[data-tema=manga] .hkanji{opacity:.25;-webkit-text-stroke:1px #000}}
+[data-tema=manga] .hkanji::after{content:"";position:absolute;left:0;top:96%;width:100%;height:30%;pointer-events:none;
+ background:radial-gradient(ellipse 4px 22px at 12% 30%,#c8102e 95%,transparent) ,radial-gradient(ellipse 3px 34px at 38% 40%,#c8102e 95%,transparent),radial-gradient(ellipse 5px 16px at 64% 20%,#c8102e 95%,transparent),radial-gradient(ellipse 3px 28px at 86% 35%,#c8102e 95%,transparent);
+ animation:fmPinga 5s ease-in infinite}
+@keyframes fmPinga{0%{transform:translateY(-12px);opacity:0}15%{opacity:1}70%{transform:translateY(6px);opacity:1}100%{transform:translateY(14px);opacity:0}}
+[data-tema=manga] .choice{border-radius:0;border:3px solid #000;box-shadow:5px 5px 0 #000;transform:skewX(-4deg)}
+[data-tema=manga] .choice>*{transform:skewX(4deg)}
+[data-tema=manga] .choice:hover{transform:skewX(-4deg) translate(-2px,-2px);box-shadow:7px 7px 0 #000}
+[data-tema=manga] .choice.ind{background:#f6f3ec;color:#111}
+[data-tema=manga] .choice b{font-weight:400}
+[data-tema=manga] .choice .ck{border-radius:0;font-family:"Yuji Boku",serif}
+[data-tema=manga] .fc{border:2px solid #111;border-radius:0;box-shadow:4px 4px 0 #111}
+[data-tema=manga] .fc.on{box-shadow:4px 4px 0 #c8102e}
+[data-tema=manga] .fcimg{border-radius:0;border:2px solid #111;background:#111 radial-gradient(#fff3 1px,transparent 1.4px) 0 0/5px 5px}
+[data-tema=manga] .fcimg span{font-family:"Yuji Boku",serif}
+[data-tema=manga] .tcard{border-radius:0}
+[data-tema=manga] .tprev b{font-weight:400;-webkit-text-stroke:1px #000}
+[data-tema=manga] dialog{border:3px solid #000;border-radius:0;box-shadow:8px 8px 0 #c8102e}
+@media (prefers-reduced-motion:reduce){[data-tema=manga] *,[data-tema=manga] *::before,[data-tema=manga] *::after{animation:none!important}[data-tema=manga] .choice:hover{transform:skewX(-4deg)}}
 /* ===== F&M: peças novas ===== */
 .k-apt{--k:light-dark(#2f6b4f,#7fd1a6);--kb:light-dark(#dcefe5,#14301f)}
 .k-cla{--k:light-dark(#6a2f6b,#d79be0);--kb:light-dark(#f1e1f2,#2e1630)}
@@ -1518,7 +1591,8 @@ function vGuia(){const q=GF.q.trim().toLowerCase();const it=guiaItens();
 
 /* ================= TEMAS ================= */
 const TEMAS=[
- {id:'washi',nome:'Papel Washi',k:'紙',d:'Papel claro e tinta sumi com vermelho. É o padrão, e pode seguir o claro ou escuro do aparelho.',pad:'Ondas seigaiha'},
+ {id:'manga',nome:'Mangá Amaldiçoado',k:'呪',d:'O padrão deste site: tinta preta, retícula de mangá, painéis com contorno grosso e vermelho de sangue. Letreiro em pincel.',pad:'Retícula e linhas de ação'},
+ {id:'washi',nome:'Papel Washi',k:'紙',d:'Papel claro e tinta sumi com vermelho. Pode seguir o claro ou escuro do aparelho.',pad:'Ondas seigaiha'},
  {id:'jujutsu',nome:'Energia Amaldiçoada',k:'呪',d:'Índigo escuro com violeta e azul brilhando devagar, como energia vazando.',pad:'Treliça kagome'},
  {id:'ofuda',nome:'Talismã Ofuda',k:'符',d:'Papel de talismã, tinta preta e selos vermelhos. Sóbrio e fácil de ler.',pad:'Penas de flecha (yabane)'},
  {id:'noite',nome:'Noite Sem Lua',k:'夜',d:'Preto profundo, carmesim e um céu estrelado. Feito para sessões de madrugada.',pad:'Estrelas e lua de sangue'},
@@ -1533,7 +1607,7 @@ const TEMAS=[
  {id:'violeta',nome:'Céu Violeta',k:'星',d:'Preto com roxo e lilás que brilha: estrelas cadentes, brilhos, lótus e vitórias-régias.',pad:'Estrelas cadentes, lótus e vitórias-régias'},
  {id:'contraste',nome:'Alto contraste',k:'視',d:'Preto, branco e amarelo, bordas grossas e sem padrões. Para leitura fácil.',pad:'Sem padrão'},
 ];
-const temaAtual=()=>document.documentElement.getAttribute('data-tema')||'washi';
+const temaAtual=()=>document.documentElement.getAttribute('data-tema')||'manga';
 function aplicaTema(id,modo){const el=document.documentElement;el.setAttribute('data-tema',id);carregaFonte(id);
   if(modo!==undefined){try{modo?localStorage.setItem('fm-modo',modo):localStorage.removeItem('fm-modo')}catch(e){}}
   const m=(()=>{try{return localStorage.getItem('fm-modo')||''}catch(e){return ''}})();
