@@ -400,6 +400,7 @@ ul.joga{margin:6px 0 0;padding-left:18px}ul.joga li{margin:4px 0}
 .chev{width:22px;height:22px;display:grid;place-items:center;color:var(--mute);transition:transform .2s}
 .chev::before{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translate(-2px,-2px)}
 .hab[open] .chev{transform:rotate(180deg)}
+.opcs{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px;white-space:normal}.opcs li{padding:2px 0 2px 12px;border-left:2px solid var(--line)}.opv,.opr{margin:10px 0 0;white-space:normal}
 .hab .body{padding:4px 16px 16px 64px;white-space:pre-line;font-size:15px;line-height:1.6;border-top:1px dashed var(--line);margin-top:2px;padding-top:12px}
 .ribbon{position:absolute;top:-1px;right:14px;background:var(--k);color:light-dark(#fff,#111);font:700 11px/1 "Zen Kaku Gothic New",system-ui;letter-spacing:.05em;text-transform:uppercase;padding:5px 9px 7px;border-radius:0 0 6px 6px}
 .hab.has-ribbon>summary{padding-top:22px}
@@ -1259,6 +1260,72 @@ async function logout(){
 function migrate(f){const b=blank();const o=Object.assign(b,f);for(const k of ['atributos','pv','pe','alma','alt','morte','atk','outros','reg','perAtr','aptN','tec'])o[k]=Object.assign(b[k]||{},f[k]||{});o.tec.dom=Object.assign(blank().tec.dom,o.tec.dom||{});['feiticos','votos','invoc'].forEach(k=>{if(!Array.isArray(o.tec[k]))o.tec[k]=[]});return o}
 function refreshChars(){const fs=fichas();if(!fs.find(f=>f.id===S.id))fs.push(S);fs.sort((a,b)=>(a.nome||'').localeCompare(b.nome||''));
   $('#charSel').innerHTML=fs.map(f=>`<option value="${esc(f.id)}" ${f.id===S.id?'selected':''}>${esc(f.nome||'Sem nome')}</option>`).join('')}
+/* ---------- opções dentro do texto da habilidade ----------
+   O livro manda procurar as opções "no final da especialização". Aqui elas entram no próprio cartão.
+   g = grupo das opções em DATA.hab · so = só estas · fora = menos estas · itens = texto próprio · r = regra geral · v = nota curta */
+const FERIDA={
+ 'Olho':'desvantagem em testes de Percepção e em ataques a distância.',
+ 'Ambos os olhos':'condição Cego.',
+ 'Perna':'perde metade do movimento total e recebe desvantagem em rolagens de Acrobacia.',
+ 'Ambas as pernas':'não pode se mover normalmente, só rastejar.',
+ 'Braço':'não segura nada com duas mãos, só segura um objeto por vez e recebe desvantagem em rolagens de Atletismo.',
+ 'Ambos os braços':'não segura objetos e o valor de Destreza diminui em 4.',
+ 'Ferida Interna':'sempre que tentar realizar uma ação em combate, faz um TR de Fortitude com CD 20 + nível do personagem. Em uma falha, perde a ação e não pode usar reações até o próximo turno. Uma criatura mestre em Medicina pode tratar com uma ação comum (mesma CD), reduzindo a CD de 20 para 10.'};
+const feridas=L=>L.map(k=>[k,FERIDA[k]]);
+const OPCS={
+ 'Manobras Finalizadoras':{g:'Manobras Finalizadoras',r:'Para realizar uma manobra finalizadora, é necessário estar com nível de empolgação 5. Após utilizar uma, a energia e empolgação acumulada são liberadas, com você retornando ao nível de empolgação 1.'},
+ 'Assumir Postura':{g:'Posturas',v:'Você aprende uma das oito posturas:',r:'Entrar em uma postura é uma ação bônus, e ela dura 1 minuto ou até você ser derrubado, ficar incapacitado ou trocar de postura. Você pode ativar suas posturas uma quantidade de vezes igual ao seu bônus de treinamento. Nos níveis 8 e 16 você aprende outra postura a sua escolha.'},
+ 'Aprender Postura':{g:'Posturas'},
+ 'Técnicas de Avanço':{g:'Artes do Combate',so:['Avanço Bumerangue','Sombra Descendente']},
+ 'Técnicas da Força':{g:'Artes do Combate',so:['Nuvens Espirais','Onda do Dragão']},
+ 'Técnicas de Saque':{g:'Artes do Combate',so:['Saque Devastador','Saque Trovão']},
+ 'Acervo Amplo':{g:'Estilos de Combate (Repertório)'},
+ 'Adepto de Combate':{g:'Estilos de Combate (Repertório)'},
+ 'Expansão dos Fundamentos':{g:'Mudanças de Fundamento'},
+ 'Versatilidade em Fundamentos':{g:'Mudanças de Fundamento'},
+ 'Adepto de Feitiçaria':{g:'Mudanças de Fundamento',fora:['Feitiço Rápido'],r:'O livro chama a mudança proibida de “Técnica Rápida”; na lista ela aparece como Feitiço Rápido.'},
+ 'Mira Aperfeiçoada':{g:'Mudanças de Fundamento',so:['Feitiço Preciso'],v:'O livro chama de “Técnica Precisa” a mudança que aparece na lista como Feitiço Preciso:'},
+ 'Melhoria de Controlador':{g:'Melhoria de Controlador',r:'A melhoria escolhida é aplicada em uma quantidade de Invocações à sua escolha igual ao seu Bônus de Treinamento. Uma vez feita a escolha, você só pode alterá-la caso uma Invocação que tenha uma melhoria seja morta, escolhendo uma nova Invocação para receber a melhoria durante o próximo descanso longo.'},
+ 'Concentrar Poder':{g:'Concentrar Poder',v:'Com apenas uma invocação marcada ativa em campo, ela recebe, pelo seu nível de Controlador:',r:'Esta habilidade afeta apenas invocações marcadas: durante um descanso, você pode escolher uma quantidade de invocações igual a metade do seu bônus de treinamento para serem invocações marcadas. Esta escolha só pode ser mudada após outro descanso.'},
+ 'Invocação Ás':{v:'O companheiro amaldiçoado recebe estas capacidades especiais, das quais você pode usar uma como ação livre:',itens:[
+  ['Curar','cura você em 2d10 + seu modificador de Sabedoria ou Presença. Nos níveis 5, 9, 13 e 17, a cura aumenta em +1d10.'],
+  ['Ferir','inflige 2d8 + seu modificador de Sabedoria ou Presença de dano em um inimigo dentro de 6 metros. No nível 5, esse dano aumenta para 4d8; no nível 9, para 5d10; no nível 13, para 8d8 e, no nível 17, para 8d10. O dano é de um tipo a sua escolha.'],
+  ['Cegar','força todos os inimigos dentro de 9 metros a realizarem um teste de resistência de Fortitude ou serem cegados por 2 turnos. Nos níveis 5, 9, 13 e 17, a área afetada aumenta em +3 metros.']],
+  r:'Você pode utilizar cada um dos efeitos uma vez por descanso curto ou longo.'},
+ 'Apoio Avançado':{g:'Apoios Avançados',r:'Você recebe acesso a um novo apoio avançado nos níveis 6 e 12.'},
+ 'Apoios Versáteis':{g:'Apoios Avançados'},
+ 'Respeito Celeste':{g:'Dádivas do Céu'},
+ 'Mira Destrutiva':{itens:feridas(['Olho','Braço','Perna','Ferida Interna'])},
+ 'Imprudência Motivadora':{itens:feridas(Object.keys(FERIDA).filter(k=>k!=='Ferida Interna'))},
+ 'Adepto de Medicina':{v:'O segundo efeito de Suporte em Combate:',itens:[['Cura','como uma ação bônus, cure uma criatura em alcance de toque em 2d6 + seu modificador de Presença ou Sabedoria, uma quantidade de vezes igual ao seu modificador de Presença ou Sabedoria (pela metade neste talento), por descanso curto ou longo. No nível 4, a cura se torna 2d12; no nível 8, 3d12; no nível 12, 6d8; no nível 16, 6d10.']]},
+ 'Físico Amaldiçoado':{g:'Características de Anatomia (Feto Amaldiçoado)'},
+ 'Mutação Abrupta':{v:'Núcleos Múltiplos:',itens:[
+  ["Limite", "Nenhum núcleo pode ter pontos de vida e de energia amaldiçoada máximos superiores aos do núcleo primário, sendo estabelecido como um limite geral para todos."],
+  ["Técnica", "Sua técnica amaldiçoada é definida pelo núcleo primário, seguindo o mesmo Funcionamento Básico para todos."],
+  ["Treinamentos", "Todos os núcleos possuem os mesmos treinamentos em perícias e equipamentos do Núcleo Primário."],
+  ["Tamanho", "No 1° nível, você inicia como uma criatura Pequena, estando ainda em um estado de desenvolvimento. No 6° nível, você se torna uma criatura Média e, no 15° nível, você pode escolher se tornar uma criatura Grande."],
+  ["Atributos dos outros núcleos", "Todos os núcleos possuem os mesmos valores para os atributos, mudando apenas a distribuição. Não é necessário refazer a criação dos atributos, mas apenas os realocar."],
+  ["Feitiços", "Cada núcleo tem seus próprios Feitiços, mas devem seguir o Funcionamento Básico do primário."],
+  ["Troca: PV e PE", "Quando trocar de núcleo, os Pontos de Vida e de Energia Amaldiçoada atuais são ajustados, utilizando da diferença. Por exemplo, caso esteja com 80 pontos de vida, com um máximo de 100, e troque para um núcleo que tem 80 pontos de vida máximos, você teria 60 pontos atuais, com base na diferença."],
+  ["Troca: Iniciativa", "O bônus de Iniciativa muda conforme o modificador de Destreza que cada núcleo possui."],
+  ["Troca: Deslocamento", "O Deslocamento apenas é alterado caso alguma habilidade o influencie, sendo o mesmo para todos os núcleos em outros casos."],
+  ["Troca: Atenção", "O valor de Atenção segue o mesmo, visto que os bônus em perícias são iguais. Isto só é alterado caso um dos núcleos possua habilidades que afetem seu bônus em Percepção ou a Atenção diretamente."],
+  ["Dano na alma", "Caso receba dano na alma, a redução de pontos de vida máximos é aplicada em todos os núcleos. Se a redução fizer com que um núcleo chegue a 0 pontos de vida máximos, ele é destruído."],
+  ["Integridade", "O seu valor de Integridade da Alma é calculado de maneira diferente: some o que seria a Integridade de cada um dos núcleos e divida o total pela metade. Entretanto, essa Integridade é compartilhada entre todos os núcleos e, caso chegue a zero, os três são destruídos simultaneamente."],
+  ["Núcleo a 0 PV", "Enquanto em combate, quando um dos núcleos atingir 0 pontos de vida, você pode utilizar sua Reação para trocar de núcleo ao invés de ir para as portas da morte. Caso não o faça, você cai em morrendo, não ficando inconsciente, mas sendo incapaz de agir; se chegar ao equivalente do seu máximo de pontos de vida em vida negativa, o núcleo é destruído. Não é possível trocar de núcleo enquanto morrendo e os testes de morte são individuais para cada núcleo."]]},
+ 'Herança de Clã':{itens:()=>Object.entries(DATA.clas).filter(([k])=>!DATA.clas[S.cla]||k===S.cla).map(([k,c])=>{const f=c.f[c.f.length-1];return [k+' · '+f.n,f.d]})},
+ 'Restrito pelos Céus':{v:'Arsenal Amaldiçoado, pelo bônus de treinamento:',itens:[
+  ['+2','uma ferramenta de terceiro grau e duas de quarto grau.'],['+3','uma ferramenta de segundo grau e três de terceiro grau.'],['+4','duas ferramentas de primeiro grau e duas de segundo grau.'],['+5','uma ferramenta de grau especial e três de primeiro grau.'],['+6','duas ferramentas de grau especial e duas de primeiro grau.']],
+  r:'A ferramenta da habilidade base conta para o arsenal. As ferramentas são atualizadas, não acumuladas, e podem ser armas, escudos ou uniformes de custo 1 ou 2 (custo superior a partir do nível 5). Você pode alternar livremente entre as armas do arsenal durante o seu turno, inclusive durante a ação de ataque.',
+  mais:{v:'Dádivas do Céu:',g:'Dádivas do Céu'}}
+};
+/* texto sem "no final da especialização"; vale também para fichas já salvas */
+function txHab(h){const d=String(h.d||'');if(h.custom||!OPCS[h.n])return d;
+  return d.replace(/,?\s*n[ao] final d(?:a|es\s?ta)\s+especialização/g,m=>(m[0]===','?',':'')+' abaixo').replace('entre as listadas na próxima página','entre as listadas abaixo').replace('explicados na próxima página, em Núcleos Múltiplos','explicados abaixo').replace('listados logo após a origem do Herdado','listados abaixo')}
+function opcLista(o){const so=o.so,fora=o.fora||[];
+  const L=o.g?ALL.filter(x=>x.g===o.g&&/^Opção/.test(x.c)&&(!so||so.includes(x.n))&&!fora.includes(x.n)).map(x=>[x.n,x.d]):typeof o.itens==='function'?o.itens():o.itens;
+  return `${o.v?`<p class="opv">${esc(o.v)}</p>`:''}<ul class="opcs">${L.map(([n,d])=>`<li><b>${esc(n)}.</b> ${esc(d[0].toUpperCase()+d.slice(1))}</li>`).join('')}</ul>${o.r?`<p class="opr">${esc(o.r)}</p>`:''}${o.mais?opcLista(o.mais):''}`}
+function opcsHtml(h){return !h.custom&&Object.hasOwn(OPCS,h.n)?opcLista(OPCS[h.n]):''}
 
 /* ================= RENDER ================= */
 let C={};
@@ -1448,10 +1515,10 @@ function habCard(h,o={}){
   if(pe)chips.push(`<span class="chip pe">${esc(/PE/i.test(pe)?pe:pe+' PE')}</span>`);
   if(o.usos)chips.push(`<span class="chip plain">usos ${esc(o.usos)}</span>`);
   return `<details class="hab k-${k} ${o.ribbon?'has-ribbon':''} ${o.have?'have':''}"><summary>${o.ribbon?`<span class="ribbon">${esc(o.ribbon)}</span>`:''}${seal(h)}
-    <span class="ht"><b>${esc(h.n)}</b><span class="hsub">${esc(preview(h.d,h.n))}</span></span>
+    <span class="ht"><b>${esc(h.n)}</b><span class="hsub">${esc(preview(txHab(h),h.n))}</span></span>
     <span class="hend">${o.end?`<span data-stop>${o.end}</span>`:''}<span class="chev" aria-hidden="true"></span></span>
     <span class="chips">${chips.join('')}</span></summary>
-    <div class="body">${o.ctl||''}${h.p?`<p class="note"><b>Pré-requisito:</b> ${esc(h.p)}</p>`:''}${o.custom||esc(h.d)}</div></details>`}
+    <div class="body">${o.ctl||''}${h.p?`<p class="note"><b>Pré-requisito:</b> ${esc(h.p)}</p>`:''}${o.custom||esc(txHab(h))+opcsHtml(h)}</div></details>`}
 function usarBtn(n,l,extra=''){n=parseInt(n,10);if(!n)return '';return `<button class="sm usar" data-act="usarPE" data-n="${n}" data-l="${esc(l||'')}" ${extra} title="Gastar ${n} ${C.restr?'estamina':'PE'}">Usar · ${n}</button>`}
 function passivoCtl(h,i){const r=PASSIVOS[h.n];if(!r)return '';const f=(C.PS&&C.PS.fontes||[]).find(x=>x.n===h.n);
   return `<div class="pasv" data-stop><b>Soma na ficha:</b> ${h.off?'<i>desligado</i>':esc(f?passivoResumo(f.o)||'escolha a opção abaixo':'—')}${r.cond?` <span class="note">(só ${esc(r.cond)})</span>`:''}
@@ -1557,6 +1624,7 @@ function contagens(){
   if(ct){op('melh','Melhorias de Controlador','Opção de Controlador','Melhoria de Controlador',Math.min(4,nh('Melhoria de Controlador')),'1 para cada vez que pegou a habilidade');
     if(semLimInv())add('inv','Invocações',T.invoc.length,Infinity,'#invocacoes',{tx:'a técnica tira o limite do Controlador'});
     else add('inv','Invocações de Controlador',T.invoc.filter(v=>!ehSombra(v)&&v.serie!=='rika').length,nInvCtl(ct),'#invocacoes',{tx:'sombras e Rika não entram'})}
+  const su=lv('Suporte');if(su&&nh('Apoio Avançado'))op('apoio','Apoios avançados','Opção de Suporte','Apoios Avançados',Math.min(5,1+nDe(6,12)(su)+(nh('Apoios Versáteis')?1+nDe(10)(su):0)),'1 com a habilidade, outros no 6 e no 12');
   if(S.origem==='Feto Amaldiçoado Híbrido')op('anat','Características de Anatomia','Opção de Origem','Características de Anatomia (Feto Amaldiçoado)',1+Math.floor(N/5),'1, e outra a cada 5 níveis');
   if(C.restr){const rN=lv('Restringido'),pf=(S.treino||{})['Potencial Físico']>=4?1:0;if(Math.floor(N/4)+pf)add('dad','Dádivas do Céu',S.habs.filter(h=>h.c==='Opção de Restringido').length,Math.floor(N/4)+pf,'#marcial',{tx:'1 a cada 4 níveis'});
     const ars=rN>=2?ARSENAL[Math.min(6,Math.max(2,C.tb))]:[['4º Grau',1]];add('ars','Ferramentas do arsenal',ars.reduce((a,[g,n])=>a+Math.min(n,S.ferr.filter(x=>x.grau===g).length),0),ars.reduce((a,x)=>a+x[1],0),'#registro',{min:1,tx:ars.map(([g,n])=>n+'× '+g).join(', ')})}
@@ -2826,7 +2894,7 @@ function eqLista(){const q=eqQ.trim().toLowerCase(),V=eqVagas(),max=V.reduce((m,
 /* ---------- telas ---------- */
 const wzHead=(t,d,p)=>`<div class="wzhead"><h2 tabindex="-1" id="wzT">${t}</h2><p>${d}${p?` <span class="pg">Livro, p. ${p}</span>`:''}</p></div>`;
 const wzCard=(act,k,on,img,tx)=>`<button class="wzcard ${on?'on':''}" data-act="${act}" data-k="${esc(k)}" aria-pressed="${!!on}"><span class="wzimg"><img src="img/${img}.webp" alt=""></span><b>${esc(k)}</b><small>${esc(tx)}</small><span class="wztag">Escolhida</span></button>`;
-const wzTraits=L=>L.map(f=>`<p><b>${esc(f.n)}.</b> ${esc(f.d)}</p>`).join('');
+const wzTraits=L=>L.map(f=>`<p><b>${esc(f.n)}.</b> ${esc(txHab(f))}</p>${opcsHtml(f)}`).join('');
 let wzCat='',wzQ='',wzLim=24;
 const WZ={
 conceito(){const w=wzSt(),o=DATA.orig[S.origem],k=DATA.clas[S.cla];
@@ -2850,7 +2918,7 @@ especializacao(){const w=wzSt(),c=S.classes[0],e=ESP[c.esp],L=C.restr||w.or&&S.o
   <div class="wzcards">${L.map(n=>wzCard('wzEsp',n,w.es&&c.esp===n,'esp-'+ESP_TX[n][0],`${ESP_TX[n][1]} ${ESP[n].pv1} PV no 1º nível; ${ESP[n].est?ESP[n].est+' de estamina':ESP[n].pe+' PE'} por nível.`)).join('')}</div>
   ${w.es?`<div class="wzdet"><h3>${esc(c.esp)}</h3><div class="row"><label>Atributo-chave${sel('classes.0.chave',e.chave.map(a=>[a,ATRN[a]+' ('+sg(C.m[a])+')']),'data-r')}</label><label>Nível inicial${inp('classes.0.nivel','number','min="1" max="20" data-r')}</label></div>
     <p><b>Testes de resistência:</b> ${e.tr}. <b>Perícias:</b> ${e.per}. <b>Equipamento:</b> ${e.eq}.</p>
-    <h4>O que você já recebe</h4>${(DATA.base[c.esp]||[]).filter(b=>b.l<=(+c.nivel||1)).map(b=>`<details class="regra"><summary>${esc(b.n)} <small>nível ${b.l}</small></summary><p style="white-space:pre-line">${esc(b.d)}</p></details>`).join('')}</div>`:''}`},
+    <h4>O que você já recebe</h4>${(DATA.base[c.esp]||[]).filter(b=>b.l<=(+c.nivel||1)).map(b=>`<details class="regra"><summary>${esc(b.n)} <small>nível ${b.l}</small></summary><p style="white-space:pre-line">${esc(txHab(b))}</p>${opcsHtml(b)}</details>`).join('')}</div>`:''}`},
 pericias(){const e=S.classes[0].esp,L=contagens(),n=k=>L.find(x=>x.k===k)||{tem:0,deve:0};
   const p=(g,k,l,s,v)=>{const x=(S[g]||{})[k]||{},q=x.m?'mestre':x.t?'treinada':'sem treino';return `<button class="wzp ${x.m?'m':x.t?'t':''}" data-act="wzPer" data-g="${g}" data-k="${esc(k)}" aria-label="${esc(l)}, ${q}, ${sg(v)}"><b>${esc(l)}</b><small>${esc(s)}</small><span class="v">${sg(v)}</span><i aria-hidden="true">${x.m?'M':x.t?'T':'+'}</i></button>`};
   return `${wzHead('Perícias e resistências','Toque para treinar, toque de novo para virar mestre e mais uma vez para tirar.',278)}
