@@ -550,8 +550,12 @@ dialog::backdrop{background:#0008}
 .k-apt{--k:light-dark(#2f6b4f,#7fd1a6);--kb:light-dark(#dcefe5,#14301f)}
 .k-cla{--k:light-dark(#6a2f6b,#d79be0);--kb:light-dark(#f1e1f2,#2e1630)}
 .bar.alma i{background:var(--gold)}
-.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:6px}
 .cgrid .tog{padding:6px 10px}
+.ctog{display:flex;gap:4px;align-items:stretch}.ctog .tog{flex:1;min-width:0}.ctog button{min-width:36px;padding:0 10px}
+@media(max-width:600px){.cgrid{grid-template-columns:1fr 1fr}.cgrid .tog{padding:6px;gap:5px;font-size:13px}.cgrid .tog input{width:18px;height:18px;min-width:18px}.ctog{gap:3px}.ctog button{min-width:30px;padding:0 6px}}
+.dcond h4,.guia h4{margin:12px 0 4px}.dcond ul{margin:0;padding-left:20px}.dcond li{margin:4px 0}.dcond p{margin:6px 0}
+@media(max-width:600px){table.mano thead{display:none}table.mano tr{display:block;padding:8px 0;border-bottom:1px solid var(--line)}table.mano td{display:inline;padding:0 4px 0 0;border:0;background:none!important}table.mano td:nth-child(1){display:block;font-size:15px}table.mano td:nth-child(3)::before{content:'· rola '}table.mano td:nth-child(4)::before{content:'contra '}table.mano td:nth-child(5){display:block}table.mano td:nth-child(5)::before{content:'O alvo fica '}}
 .apts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
 .apt{border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:2px;text-align:center}
 .apt b{font:800 22px/1 var(--display),system-ui;color:var(--red)}.apt span{font-size:12px;color:var(--mute)}.apt input{text-align:center;margin-top:4px}
@@ -925,12 +929,14 @@ function calc(s){
   C.almaPen={Estável:0,Danificado:3,Instável:6,'Crítico':8,Morto:8}[C.almaEst];C.almaCusto={Estável:0,Danificado:2,Instável:3,'Crítico':5,Morto:5}[C.almaEst];
   const pen=ex+C.almaPen;C.pen=pen;
   // condições marcadas na ficha (p. 317-320): só as que mexem em números
-  const cs=new Set(s.conds||[]);C.cs=cs;
-  C.cAtk=(cs.has('Amedrontado')?3:cs.has('Abalado')?1:0)+(cs.has('Envenenado')?2:0)+(cs.has('Enredado')?2:0)+(cs.has('Caído')?3:0);
-  C.cPer=(cs.has('Amedrontado')?3:cs.has('Abalado')?1:0)+(cs.has('Envenenado')?2:0);
-  C.cTr=cs.has('Envenenado')?2:0;
-  C.cDes=cs.has('Desprevenido')&&ex<2?3:0;
-  C.cDef=C.cDes+(cs.has('Enredado')?2:0)+(cs.has('Paralisado')?10:0);
+  // condições que trazem outras entram juntas; efeitos iguais não acumulam, vale o mais severo (p. 317)
+  const cs=new Set(s.conds||[]);[...cs].forEach(c=>(COND_TRAZ[c]||[]).forEach(x=>cs.add(x)));C.cs=cs;
+  const pior=(...L)=>Math.max(0,...L.map(([n,v])=>cs.has(n)?v:0));
+  C.cAtk=pior(['Amedrontado',3],['Abalado',1],['Envenenado',2],['Enredado',2]);C.cCc=Math.max(C.cAtk,pior(['Caído',3]));
+  C.cPer=pior(['Amedrontado',3],['Abalado',1],['Envenenado',2]);
+  C.cTr=pior(['Envenenado',2]);const exDes=ex>=2?3:0; // exaustão 2 já desconta o Desprevenido
+  C.cDes=Math.max(0,pior(['Desprevenido',3])-exDes);
+  C.cDef=Math.max(0,pior(['Desprevenido',3],['Enredado',2],['Paralisado',10])-exDes);
   let mx=C.pvBase-C.almaDano;
   if(ex>=5)mx-=Math.max(50,Math.floor(C.pvBase*.5));else if(ex>=3)mx-=Math.max(20,Math.floor(C.pvBase*.25));
   C.pvMax=Math.max(0,mx);C.pvAtual=C.pvMax-(+s.pv.perdidos||0)+(+s.pv.curados||0)+(+s.pv.temp||0);
@@ -995,7 +1001,7 @@ function calc(s){
   C.cdt=10+C.half+C.tb+C.m[C.atrTec]+PS.cdt+(+s.outros.cdt||0)+implM+C.honrado-ex;
   // ---- ataques (p. 279) ----
   const a=s.atk,lib=rN>=20?5:0;
-  C.cc=PS.cc+(a.cc.t?C.tb:0)+C.half+(+a.cc.o||0)+C.m[a.cc.atr]+lib-pen-C.cAtk;
+  C.cc=PS.cc+(a.cc.t?C.tb:0)+C.half+(+a.cc.o||0)+C.m[a.cc.atr]+lib-pen-C.cCc;
   C.dist=(a.dist.t?C.tb:0)+C.half+(+a.dist.o||0)+C.m[a.dist.atr]+lib-pen-C.cAtk;
   C.am=PS.am+C.tb+C.half+(+a.am.o||0)+C.m[C.atrTec]+C.honrado-pen-C.cAtk;
   // ---- progressão (p. 46, 173, 199) ----
@@ -1305,7 +1311,7 @@ function fxTopo(m,aba){const P=pend().filter(x=>x.href==='#ficha'),n=(l,c,o='')=
     ${v('PV','pvAtual','pvMax','pvW','')}${v(C.restr?'Estamina':'PE','peAtual','peMax','peW','pe')}${n('Defesa','<b>'+cv('def',C.def)+'</b>')}${n('Iniciativa','<b>'+cv('ini',m.ini)+'</b>','ex')}${n('CD','<b>'+cv('cd',C.cd)+'</b>','ex')}${n('Desloc.','<b>'+cv('desl',m.desl)+'</b>','ex')}</div>
   <nav class="fxabas" aria-label="Partes da ficha">${FXA.map(([k,l])=>{const q=P.filter(x=>fxDe(x.k)===k).length;return `<a href="#ficha?p=${k}" class="${k===aba?'on':''}" data-fx="${k}" ${k===aba?'aria-current="page"':''} ${q?`data-falta="${q}"`:''}>${l}</a>`}).join('')}</nav></div>`}
 /* ---------- Ficha ---------- */
-const CONDS_FICHA=['Abalado','Amedrontado','Envenenado','Desprevenido','Enredado','Caído','Lento','Imóvel','Paralisado','Agarrado','Cego','Surdo','Atordoado','Condenado','Enjoado','Exposto','Fragilizado','Sangramento'];
+const CONDS_FICHA=()=>CONDS.flatMap(([,L])=>L.map(c=>c[0]));
 function vFicha(){
   const cls=S.classes.map((c,i)=>`<div class="row" style="margin-bottom:6px">
     <label style="flex:2 1 190px">${i===0?'Especialização':'Multiclasse'}${sel('classes.'+i+'.esp',S.origem==='Restringido'?['Restringido']:Object.keys(ESP).filter(e=>e!=='Restringido'||c.esp==='Restringido'),'data-r')}</label>
@@ -1356,9 +1362,11 @@ function vFicha(){
     <div class="vit"><label>${inp('alt.nome','text','style="padding:2px 6px;font-size:13px" aria-label="Nome do valor extra"')}</label><div class="big">${inp('alt.atual','number','style="width:80px;font-size:26px;display:inline-block" aria-label="Atual"')} <small>/ ${inp('alt.max','number','style="width:70px;display:inline-block" aria-label="Máximo"')}</small></div>
       <div class="bar"><i data-w="altW" style="width:${m.altW}"></i></div><p class="note">Para cargas, empolgação, acúmulos…</p></div>
   </section>`;
-  const s_cond=()=>`<section class="p c12"><h2>Condições ativas <small>as marcadas com * mudam os números sozinhas</small></h2>
-    <div class="cgrid">${CONDS_FICHA.map(c=>`<label class="tog chk ${C.cs.has(c)?'on':''}"><input type="checkbox" data-act="cond" data-n="${esc(c)}" ${C.cs.has(c)?'checked':''}> ${esc(c)}${['Abalado','Amedrontado','Envenenado','Desprevenido','Enredado','Caído','Lento','Imóvel','Paralisado'].includes(c)?' *':''}</label>`).join('')}</div>
-    <p class="note" style="margin-top:6px">Efeitos completos na aba Campanhas → Regras rápidas, ou no livro p. 317-320. Condições iguais não acumulam.</p></section>`;
+  const s_cond=()=>{const on=CONDS_FICHA().filter(c=>(S.conds||[]).includes(c));return `<section class="p c12"><h2>Condições <small>marque as que você está sofrendo; as com * mudam os números sozinhas</small></h2>
+    <div class="cgrid">${CONDS_FICHA().map(c=>`<div class="ctog"><label class="tog chk ${on.includes(c)?'on':''}"><input type="checkbox" data-act="cond" data-n="${esc(c)}" ${on.includes(c)?'checked':''}> ${esc(c)}${COND_AUTO.includes(c)?'&nbsp;*':''}</label><button class="sm ghost" data-act="condInfo" data-n="${esc(c)}" aria-label="O que ${esc(c)} faz e como causar" title="O que faz e como causar">?</button></div>`).join('')}</div>
+    ${on.length?`<dl class="conds" style="margin-top:10px">${on.map(c=>`<dt>${esc(c)}</dt><dd>${esc(condDe(c)[2])}${COND_COMO[c].s?` <b>Sair:</b> ${esc(COND_COMO[c].s)}`:''}</dd>`).join('')}</dl>`:''}
+    <h3 class="cg">Ações que deixam o alvo com uma condição</h3>${condTabela(C)}
+    <p class="note" style="margin-top:6px">Toque no <b>?</b> para ver o que a condição faz, como causar e como sair. Efeitos iguais não acumulam: vale o mais severo (p. 317). <button class="sm ghost" data-act="irCond">Ver todas no Guia</button></p></section>`};
   const s_atr=()=>`<section class="p c12"><h2>Atributos <small>valor = base + bônus − penalidade</small></h2>
     <div class="attrs">${ATR.map(a=>`<div class="attr"><b>${ATRN[a]}</b><div class="mod">${cv('m'+a,sg(C.m[a]))}</div><div class="val">valor ${cv('at'+a,C.at[a])}</div>
       <div class="auto">${cv('au'+a,C.auto[a])}</div>
@@ -2062,7 +2070,7 @@ function vCamp(){
 
 function regrasHtml(q){q=q.trim().toLowerCase();const hit=t=>!q||t.toLowerCase().includes(q);
   const conds=CONDS.map(([g,L])=>{const ls=L.filter(c=>hit(c.join(' '))||hit(g));if(!ls.length)return '';
-    return `<h3 class="cg">${esc(g)}</h3><dl class="conds">${ls.map(c=>`<dt>${esc(c[0])} <span class="chip plain">${esc(c[1])}</span></dt><dd>${esc(c[2])}</dd>`).join('')}</dl>`}).join('');
+    return `<h3 class="cg">${esc(g)}</h3><dl class="conds">${ls.map(c=>`<dt>${esc(c[0])} <span class="chip plain">${esc(c[1])}</span></dt><dd>${esc(c[2])} <button class="sm ghost" data-act="condInfo" data-n="${esc(c[0])}">Como causar</button></dd>`).join('')}</dl>`}).join('');
   const regs=REGRAS.filter(r=>hit(r.t+' '+r.h.replace(/<[^>]+>/g,' ')));
   return `${conds?`<details class="hab k-ori" ${q?'open':''}><summary><span class="seal" aria-hidden="true">C</span><span class="ht"><b>Condições</b><span class="hsub">Efeitos das condições. Iguais não acumulam: vale a mais severa.</span></span><span class="hend"><span class="chev" aria-hidden="true"></span></span><span class="chips"><span class="chip">F&M p. 317</span></span></summary><div class="body" style="white-space:normal">${conds}</div></details>`:''}
   ${regs.map(r=>`<details class="hab k-gen" ${q?'open':''}><summary><span class="seal" aria-hidden="true">${esc(r.t[0])}</span><span class="ht"><b>${esc(r.t)}</b></span><span class="hend"><span class="chev" aria-hidden="true"></span></span><span class="chips"><span class="chip">${esc(r.f)}</span></span></summary><div class="body" style="white-space:normal">${r.h}</div></details>`).join('')}`||'<p class="note">Nada encontrado.</p>'}
@@ -2090,6 +2098,73 @@ async function handleInvite(){
 (()=>{const p=new URLSearchParams(location.search);const c=p.get('campanha');if(c&&isUuid(c)){localStorage.setItem('fm-convite',c);p.delete('campanha');const q=p.toString();history.replaceState(null,'',location.pathname+(q?'?'+q:'')+location.hash)}})();
 
 
+/* ================= CONDIÇÕES ================= LR p. 317-319 (efeitos), 208-211 (feitiços), 291-303 (ações), 308 (críticos) */
+const CONDS=[
+['Físicas',[['Condenado','Média','Custo em PE de todas as habilidades +1.'],['Engasgando','Média','Fica mudo e precisa segurar o ar.'],['Enjoado','Média','Não pode converter ações na Hierarquia de Ações (usar a Comum como Bônus ou Movimento, por exemplo).'],['Envenenado','Média','−2 em ataques, TRs e perícias enquanto durar.'],['Sangramento','Variável','Perde vida no início do turno; TR de Fortitude no fim para encerrar.'],['Sofrendo','Fraca','−5 em concentração e Prestidigitação para rituais; −3 m de movimento.']]],
+['Incapacitação',[['Atordoado','Extrema','Desprevenido; sem ações nem reações.'],['Inconsciente','Extrema','Sem ações nem reações, caído, larga tudo, não fala. Falha em Reflexos; todo ataque acerta e é crítico.'],['Paralisado','Extrema','Só ações mentais. −10 de Defesa, falha em Reflexos; ataques corpo a corpo que acertam são críticos.'],['Indefeso','Especial','Imóvel e Atordoado. Com uma ação completa ao alcance de toque, dá para matar ou causar Ferimento Complexo.']]],
+['Mentais',[['Abalado','Fraca','−1 em ataques e perícias.'],['Amedrontado','Média','−3 em ataques e perícias (substitui Abalado).'],['Aterrorizado','Forte','Não pode se aproximar voluntariamente da criatura que causou a condição.'],['Confuso','Média','Age de forma aleatória: −4 em Fortitude e Atletismo para ficar de pé; a cada 1,5 m andado rola 1d4 (frente, trás, direita, esquerda) e vai 3 m nessa direção.'],['Enfeitiçado','Média','−2 em todos os testes contra quem enfeitiçou.']]],
+['Movimento',[['Agarrado','Média','Desprevenido e Imóvel. Se quem agarra se mover, leva o alvo junto. Ataque à distância contra os envolvidos tem 50% de chance de acertar o alvo errado.'],['Caído','Fraca','−3 em ataques corpo a corpo; só rasteja 4,5 m ou gasta o movimento para levantar. −3 de Defesa contra corpo a corpo, +3 contra distância. Quem está voando perde o voo até ficar de pé.'],['Enredado','Média','Deslocamento pela metade; −2 em Defesa e ataques.'],['Imóvel','Forte','Não anda, esgueira, levanta nem pula; não recebe deslocamento de nenhuma fonte. Ainda pode Sacar.'],['Lento','Média','Todo movimento pela metade.']]],
+['Sensoriais',[['Cego','Forte','Surpreso e Lento; falha em testes de visão, −5 em Percepção; os alvos dele têm camuflagem total (50% de errar).'],['Desorientado','Fraca','Sem reações contra a próxima ação ofensiva ou ataques de oportunidade; encerra depois disso.'],['Desprevenido','Fraca','−3 na Defesa e em TR de Reflexos.'],['Invisível','Especial','Não pode ser visto; +10 em Furtividade; pode Esconder como ação livre; vantagem na Iniciativa.'],['Surdo','Média','Falha em testes de audição; −5 na Iniciativa (inclusive a atual).'],['Surpreso','Especial','Desprevenido e sem reações contra quem o surpreendeu.']]],
+['Vulnerabilidade',[['Exposto','Forte','Ataques contra ele +4 e, ao acertar, + dano igual ao nível do atacante em cada rolagem de dano.'],['Fragilizado','Forte','RD vira 0 e resistências são anuladas (imunidades não).']]],
+];
+/* condições que trazem outras junto (p. 317): a ficha aplica as duas */
+const COND_TRAZ={Agarrado:['Desprevenido','Imóvel'],Atordoado:['Desprevenido'],Inconsciente:['Caído'],Indefeso:['Imóvel','Atordoado','Desprevenido'],Cego:['Surpreso','Lento','Desprevenido'],Surpreso:['Desprevenido']};
+const COND_AUTO=['Abalado','Amedrontado','Envenenado','Desprevenido','Enredado','Caído','Lento','Imóvel','Paralisado',...Object.keys(COND_TRAZ)];
+/* ações que qualquer personagem tem. per = perícia rolada na ficha */
+const MANOBRAS=[
+ {n:'Derrubar',ac:'Ação comum',per:'Atletismo',vs:'Atletismo ou Acrobacia do alvo',r:'Caído',p:301,
+  ob:'Ajudam: Alabarda e Kusarigama (+2, p. 137-138), 2ª etapa do Treino de Luta (+2, p. 343). Alvo voando cai 1d10 × 1,5 m antes de recuperar o voo (p. 292).'},
+ {n:'Agarrar',ac:'Ação comum',per:'Atletismo',vs:'Atletismo ou Acrobacia do alvo',r:'Agarrado',p:301,
+  ob:'Agarrado já inclui Desprevenido e Imóvel. O alvo repete o teste no começo de cada turno dele para escapar. Ajudam: Chicote e Kusarigama (+2, p. 137-138), 2ª etapa do Treino de Luta (+2, p. 343).'},
+ {n:'Fintar',ac:'Ação bônus',per:'Enganação',vs:'Reflexos do alvo, a até 9 m',r:'Desprevenido',p:302,
+  ob:'Só vale contra os seus ataques e só até o fim do seu turno. Finte antes de atacar. O Leque dá +2 (p. 138).'},
+ {n:'Esconder e atacar',ac:'Ação comum para Esconder',per:'Furtividade',vs:'Atenção de cada criatura',r:'Desprevenido',p:296,
+  ob:'Precisa estar fora da visão do alvo, atrás de cobertura ou no escuro. Vale durante o ataque; depois dele você deixa de estar escondido. −5 se você já se moveu no turno (exceto Esgueirar), −10 se atacou ou fez algo chamativo.'},
+ {n:'Emboscar (antes do combate)',ac:'Antes da iniciativa',per:'Furtividade',vs:'Atenção de cada inimigo',r:'Desprevenido e Desorientado',p:291,
+  ob:'O surpreendido perde o primeiro turno e fica assim até o começo do próximo turno dele.'},
+];
+/* a: ações normais, e: armas, itens e ambiente, h: [habilidade, de onde vem, como], s: como sair */
+const COND_COMO={
+ Condenado:{},Engasgando:{},Surdo:{},Fragilizado:{},Aterrorizado:{},Confuso:{},Paralisado:{},Sofrendo:{},
+ Enjoado:{h:[['Golpe da Mão Aberta','Lutador, nível 6','ação comum, 4 PE: acerte o golpe e o alvo falha em Fortitude']]},
+ Envenenado:{e:['Veneno Intenso aplicado na arma (ação bônus, p. 145-146): acerte o ataque e o alvo falha em Fortitude CD 15. Dura 1 rodada.','Veneno Maldito: Fortitude CD 35. Se passar, fica só Envenenado (p. 149).'],s:'Antídoto do custo certo, como ação bônus (p. 146-149).'},
+ Sangramento:{e:['Crítico com Besta, Dardo, Espada ou Faca, se você tiver o efeito de crítico do grupo (p. 308).'],h:[['Golpe Especial','Especialista em Combate, nível 4','propriedade Sanguinário, +2 PE no ataque']],s:'TR de Fortitude no fim do turno. O extremo exige sucesso crítico (p. 211).'},
+ Atordoado:{h:[['Quebra Crânio','Lutador, manobra finalizadora','empolgação 5: o alvo falha em Fortitude com CD +5']]},
+ Inconsciente:{e:['Chegar a 0 PV leva às Portas da Morte (p. 313).'],s:'Tomar dano, ou alguém gastar uma ação comum para chacoalhar. Nas Portas da Morte, só estabilizando (p. 313).'},
+ Indefeso:{s:'Termina quando acabar o que deixou a criatura Imóvel e Atordoada.'},
+ Abalado:{h:[['Kiai Intimidador','Lutador, nível 2','no crítico corpo a corpo, ação livre: Intimidação contra Vontade'],['Presença Ameaçadora','Restringido, nível 8','1 de estamina: mesmo quem passa em Vontade fica Abalado'],['Aura Macabra','Aptidão de Aura','inimigo que começa o turno a 1,5 m falha em Vontade'],['Presença Nefasta','Feto Amaldiçoado','inimigo que passa em Vontade ao ver você pela primeira vez']]},
+ Amedrontado:{e:['Lágrima de Shinigami (p. 149): 2 rodadas, mesmo se o alvo passar no teste.'],h:[['Kiai Intimidador','Lutador, nível 2','usado em quem já está Abalado'],['Presença Ameaçadora','Restringido, nível 8','1 de estamina: quem falha em Vontade, por 2 rodadas'],['Aura Macabra','Aptidão de Aura','com nível de aptidão em Aura 3 ou mais'],['Presença Nefasta','Feto Amaldiçoado','inimigo que falha em Vontade ao ver você pela primeira vez']]},
+ Enfeitiçado:{h:[['Aura Chamativa','Aptidão de Aura','não aliado que começa o turno a 4,5 m falha em Vontade']]},
+ Agarrado:{a:['Agarrar'],s:'No começo do próprio turno, repetir o teste de Atletismo ou Acrobacia contra quem agarrou.'},
+ Caído:{k:'derrubado derrubar queda chão',a:['Derrubar'],e:['Crítico com Chicote (TR de Reflexos) ou Martelo (TR de Fortitude), se você tiver o efeito de crítico do grupo (p. 308).'],h:[['Investida Aprimorada','Talento','acerte a investida e vença Atletismo contra Atletismo'],['Técnicas Agressivas de Escudo','Talento','ação bônus: empurre com o escudo e escolha derrubar'],['Adepto de Briga','Talento','acertou desarmado sem causar dano: Derrubar ou Agarrar como ação livre'],['Wrestling','Talento, nível 4','solte o agarrado como parte do ataque e ele cai sem teste'],['Postura da Tempestade','Especialista em Combate, nível 10','cada acerto pede TR de Fortitude']],s:'Ação de movimento (Levantar). Um aliado de pé e adjacente também pode gastar o movimento dele para levantar você (p. 293).'},
+ Enredado:{e:['Rede: acertou o ataque, o alvo fica Enredado (p. 138).'],s:'Da rede: ação completa com Atletismo ou Acrobacia CD 20, ou destruir a rede (5 PV).'},
+ Imóvel:{a:['Agarrar'],e:['Crítico com Arco em alvo encostado numa superfície, se você tiver o efeito de crítico do grupo (p. 308).'],h:[['Postura da Tempestade','Especialista em Combate, nível 10','acerte quem já está Caído e ele falha em Fortitude']],s:'Da flecha: arrancar com ação bônus ou de movimento. Do agarrão: escapar dele.'},
+ Lento:{e:['Crítico com arma do grupo Tiro: TR de Fortitude, 1 rodada, se você tiver o efeito de crítico do grupo (p. 308).']},
+ Cego:{e:['Escuridão Total deixa Cego quem não enxerga no escuro (p. 319).'],s:'Da escuridão: sair da área ou ter visão no escuro.'},
+ Desorientado:{a:['Emboscar (antes do combate)'],e:['Crítico do grupo Pugilato: TR de Fortitude, 1 rodada, se você tiver o efeito de crítico do grupo (p. 308).'],h:[['Golpe da Mão Aberta','Lutador, nível 6','ação comum, 4 PE: acerte o golpe e o alvo falha em Fortitude']],s:'Sozinho, depois de perder a reação uma vez.'},
+ Desprevenido:{a:['Fintar','Esconder e atacar','Emboscar (antes do combate)','Agarrar'],e:['Inimigo que você não vê, mas sabe que está perto, já deixa você Desprevenido contra ele (p. 319).','Veneno Desnorteante na arma: Fortitude CD 25, 1 rodada (p. 147).','Exaustão 2 ou mais (p. 324).'],s:'Depende da causa: a finta acaba no fim do turno de quem fintou.'},
+ Invisível:{s:'É uma vantagem: termina quando acaba o efeito que a deu.'},
+ Surpreso:{e:['Quem não sabe que o perigo existe fica Surpreso contra ele (p. 319). Estar Cego também causa.'],a:['Emboscar (antes do combate)']},
+ Exposto:{e:['Veneno Maldito na arma: Fortitude CD 35, 3 rodadas (p. 149).','Lágrima de Shinigami: 2 rodadas, mesmo se o alvo passar no teste (p. 149).'],h:[['Golpe da Mão Aberta','Lutador, nível 6','ação comum, 4 PE: acerte o golpe e o alvo falha em Fortitude']]},
+};
+const COND_FEIT={Fraca:[1,1,'1 rodada no nível 1 até 5 no nível 5'],'Média':[3,2,'1 rodada no nível 2 até 4 no nível 5'],Forte:[5,3,'1 rodada no nível 3 até 3 no nível 5'],Extrema:[8,4,'1 rodada']};
+const condBusca=c=>{const k=COND_COMO[c[0]]||{};return [c[0],c[1],c[2],k.k||'',(k.a||[]).join(' '),(k.e||[]).join(' '),(k.h||[]).map(x=>x.join(' ')).join(' ')].join(' ').toLowerCase()};
+const condDe=n=>{for(const [,L] of CONDS)for(const c of L)if(c[0]===n)return c};
+const manTxt=(m,C)=>`<b>${esc(m.n)}</b> (${esc(m.ac.toLowerCase())}, p. ${m.p}): role ${esc(m.per)}${C?` <b>${sg(C.per[m.per])}</b>`:''} contra ${esc(m.vs)}. ${esc(m.ob)}`;
+/* C = ficha calculada: mostra o bônus do personagem e marca o que ele já tem */
+function condCorpo(c,C){const k=COND_COMO[c[0]]||{},f=COND_FEIT[c[1]];const li=x=>`<li>${x}</li>`;
+  const ac=(k.a||[]).map(n=>li(manTxt(MANOBRAS.find(m=>m.n===n),C)));
+  const out=(k.e||[]).map(x=>li(esc(x))),hb=(k.h||[]).map(([n,o,d])=>li(`<b>${esc(n)}</b> (${esc(o)}): ${esc(d)}.${C&&has(n)?' <span class="chip">você tem</span>':''}`));
+  const fe=f?`Num feitiço de dano custa −${f[0]} ${f[0]>1?'dados':'dado'}, a partir do feitiço de nível ${f[1]}. Duração: ${f[2]} (p. 208-210).`:c[0]==='Sangramento'?'Num feitiço: fraco −1 dado (2d6), médio −3 (3d8), forte −5 (4d10), extremo −8 (6d10) (p. 208-211).':'Não pode ser colocada direto em feitiços: é uma condição especial (p. 210).';
+  return `<p><b>O que faz:</b> ${esc(c[2])}</p>
+  <h4>Com ações normais</h4>${ac.length?`<ul>${ac.join('')}</ul>`:'<p class="note">Nenhuma ação comum, bônus ou de movimento do livro causa esta condição.</p>'}
+  ${out.length?`<h4>Armas, itens e situações</h4><ul>${out.join('')}</ul>`:''}${hb.length?`<h4>Habilidades</h4><ul>${hb.join('')}</ul>`:''}
+  <h4>Com feitiço</h4><p>${C&&C.restr&&(f||c[0]==='Sangramento')?'Seu personagem é Restringido e não conjura feitiços. ':''}${fe}</p>
+  <h4>Como sair</h4><p>${esc(k.s||'')}${k.s&&(f||c[0]==='Sangramento')?' ':''}${f?'Se veio de um feitiço: novo TR, com a mesma CD, no fim de cada turno de quem sofre (p. 209).':''}</p>`}
+function condTabela(C){return `<div class="scroll"><table class="gt mano"><thead><tr><th>Ação</th><th>Gasta</th><th>Você rola</th><th>Contra</th><th>O alvo fica</th></tr></thead><tbody>${MANOBRAS.map(m=>`<tr><td class="g0">${esc(m.n)}</td><td>${esc(m.ac)}</td><td>${esc(m.per)}${C?` <b>${sg(C.per[m.per])}</b>`:''}</td><td>${esc(m.vs)}</td><td><b>${esc(m.r)}</b></td></tr>`).join('')}</tbody></table></div>`}
+function abreCond(n){const c=condDe(n);if(!c)return;let d=document.getElementById('dlgCond');
+  if(!d){d=document.createElement('dialog');d.id='dlgCond';d.setAttribute('aria-labelledby','dlgCondT');document.body.appendChild(d);d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-fecha]'))d.close()})}
+  d.innerHTML=`<div class="dcond"><div class="row" style="justify-content:space-between;align-items:center"><h2 id="dlgCondT">${esc(c[0])} <span class="chip plain">${esc(c[1])}</span></h2><button class="sm ghost" data-fecha>Fechar</button></div>${condCorpo(c,calc(S))}</div>`;d.showModal();d.scrollTop=0}
 const REGRAS=[
 {t:'Integridade da Alma',f:'LR p. 311-312',h:`<p>A Integridade vale o máximo de PV. Dano na alma ignora defesas e PV temporário, reduz a vida máxima e a atual, e pede TR de Integridade (sucesso: metade; crítico: anula). Descanso longo devolve metade da vida máxima perdida.</p>
 <table><tr><th>Estado</th><th>Abaixo de</th><th>Efeito</th></tr><tr><td>Danificado</td><td>75%</td><td>−3 em testes e rolagens; habilidades +2 PE</td></tr><tr><td>Instável</td><td>50%</td><td>−6; +3 PE; Exposto</td></tr><tr><td>Crítico</td><td>25%</td><td>−8 e desvantagem; +5 PE; Exposto e Fragilizado</td></tr><tr><td>0</td><td>—</td><td>Morto</td></tr></table>`},
@@ -2136,14 +2211,7 @@ const REGRAS=[
 <table><tr><th>Nível</th><th>Perda de vida</th></tr><tr><td>Fraco</td><td>2d6</td></tr><tr><td>Médio</td><td>3d8</td></tr><tr><td>Forte</td><td>4d10</td></tr><tr><td>Extremo</td><td>6d10</td></tr></table>`},
 {t:'Concentração',f:'F&M p. 320',h:`<p>TR de Fortitude para manter a concentração:</p><ul><li>Tomou dano: CD 10 ou metade do dano (o maior).</li><li>Movido contra a vontade: CD 5 + distância.</li><li>Empurrado ou agarrado: CD 10 + Atletismo de quem fez.</li><li>Provocado: CD 10 + perícia usada.</li></ul>`}
 ];
-const CONDS=[
-['Físicas',[['Condenado','Média','Custo em PE de todas as habilidades +1.'],['Engasgando','Média','Fica mudo e precisa segurar o ar.'],['Enjoado','Média','Não pode converter ações na Hierarquia de Ações.'],['Envenenado','Média','−2 em ataques, TRs e perícias enquanto durar.'],['Sangramento','Variável','Perde vida no início do turno; TR de Fortitude no fim para encerrar.'],['Sofrendo','Leve','−5 em concentração e Prestidigitação para rituais; −3 m de movimento.']]],
-['Incapacitação',[['Atordoado','Extrema','Desprevenido; sem ações nem reações.'],['Inconsciente','Extrema','Sem ações/reações, caído, larga tudo, não fala. Falha em Reflexos; todo ataque acerta e é crítico. Acorda com dano ou com uma ação comum de alguém (fora das Portas da Morte).'],['Paralisado','Extrema','Só ações mentais. −10 de Defesa, falha em Reflexos; ataques corpo a corpo que acertam são críticos.'],['Indefeso','Especial','Imóvel e Atordoado. Com uma ação completa ao alcance de toque, dá para matar ou causar Ferimento Complexo.']]],
-['Mentais',[['Abalado','Fraca','−1 em ataques e perícias.'],['Amedrontado','Média','−3 em ataques e perícias (substitui Abalado).'],['Aterrorizado','Forte','Não pode se aproximar voluntariamente da fonte.'],['Confuso','Média','Age aleatoriamente: −4 em Fortitude e Atletismo para ficar de pé; a cada 1,5 m rola 1d4 para a direção e anda 3 m.'],['Enfeitiçado','Média','−2 em todos os testes contra quem enfeitiçou.']]],
-['Movimento',[['Agarrado','Média','Desprevenido e Imóvel. Ataque à distância contra os envolvidos tem 50% de acertar o alvo errado.'],['Caído','Fraca','−3 em ataques corpo a corpo; rasteja 4,5 m ou usa movimento para levantar. −3 de Defesa contra corpo a corpo, +3 contra distância.'],['Enredado','Média','Deslocamento pela metade; −2 em Defesa e ataques.'],['Imóvel','Forte','Não anda, esgueira, levanta nem pula; não recebe deslocamento de nenhuma fonte.'],['Lento','Média','Todo movimento pela metade.']]],
-['Sensoriais',[['Cego','Forte','Surpreso e Lento; falha em testes de visão, −5 em Percepção; alvos têm camuflagem total (50%).'],['Desorientado','Fraca','Sem reações contra a próxima ação ofensiva ou ataques de oportunidade; encerra depois disso.'],['Desprevenido','Fraca','−3 na Defesa e em TR de Reflexos.'],['Invisível','Especial','Não pode ser visto; +10 em Furtividade; pode Esconder como ação livre; vantagem na Iniciativa.'],['Surdo','Média','Falha em testes de audição; −5 na Iniciativa (inclusive a atual).'],['Surpreso','Especial','Desprevenido e sem reações contra quem o surpreendeu.']]],
-['Vulnerabilidade',[['Exposto','Forte','Ataques contra ele +4 e, ao acertar, + dano igual ao nível do atacante em cada rolagem de dano.'],['Fragilizado','Forte','RD vira 0 e resistências são anuladas (imunidades não).']]],
-];
+
 /* ================= INÍCIO ================= */
 function vHome(){
   const fs=fichas();if(!fs.find(f=>f.id===S.id)&&S.updated)fs.push(S);
@@ -2199,6 +2267,8 @@ ${gt(['Nível do personagem','Níveis de feitiço liberados'],[['1 a 4','0 e 1']
 <h4>Depois do ataque (instância separada)</h4>${gt(['Nível','Imediata','Sustentada'],[['0','1d12','1d8'],['1','2d12','2d6'],['2','3d12','2d12'],['3','4d12','3d12'],['4','5d12','4d12'],['5','7d12','5d12'],['Máxima','9d12','6d12']])}
 <h4>Dano fixo</h4>${gt(['Nível','Imediata','Sustentada'],[['0','+6','+4'],['1','+12','+8'],['2','+21','+15'],['3','+28','+21'],['4','+35','+28'],['5','+50','+35'],['Máxima','+62','+42']])}
 <ul><li>Padrão: Ação Bônus, e o imediato dura uma rodada. Se valer para um ataque só, dobra.</li><li>Como Ação Comum: +nível/2 dados (dano fixo: +2 × nível).</li></ul>`},
+{c:'cond',t:'Condições com ações normais: derrubar, agarrar, fintar',f:'LR p. 291-303',h:`<p>Estas são as únicas formas que qualquer personagem tem de causar condições sem habilidade, item ou feitiço. Você precisa vencer o teste do alvo.</p>${condTabela(calc(S))}<ul>${MANOBRAS.map(m=>`<li>${manTxt(m,calc(S))}</li>`).join('')}</ul>
+<ul><li><b>Tamanho:</b> em manobras como agarrar ou empurrar, Pequeno tem −2, Grande +2, Enorme +5 e Colossal +10 (p. 297).</li><li><b>Empurrar</b> e <b>Desarmar</b> também são ações comuns, mas não causam condição: uma afasta o alvo 1,5 m (+1,5 m a cada 5 pontos de diferença), a outra derruba o que ele tem nas mãos (p. 301).</li><li>O livro não diz a distância para Derrubar e Agarrar. Combine com o Narrador; o natural é o alcance corpo a corpo.</li></ul>${GF.cat==='cond'?'':'<p><button class="sm pri" data-act="irCond">Ver todas as condições, uma a uma</button></p>'}`},
 {c:'cond',t:'Colocando condições num ataque',f:'F&M p. 208-210',h:`${gt(['Condição','Custo em dados','A partir do nível'],[['Fraca','−1 dado','1'],['Média','−3 dados','2'],['Forte','−5 dados','3'],['Extrema','−8 dados','4']])}
 <ul><li>No máximo uma quantidade de condições igual ao nível. Com TR, a condição entra se o alvo falhar; com ataque, o alvo faz um TR ao ser acertado.</li><li>O alvo repete o TR no fim de cada turno dele para sair.</li></ul>
 ${gt(['Nível','Fraca','Média','Forte','Extrema'],[['1','1 rodada','–','–','–'],['2','2','1','–','–'],['3','3','2','1','–'],['4','4','3','2','1'],['5','5','4','3','1'],['Máxima','cena','5','4','1']])}
@@ -2229,15 +2299,16 @@ ${gt(['Nível','Fraca','Média','Forte','Extrema'],[['1','1 rodada','–','–',
 {c:'inv',t:'Ferramentas amaldiçoadas',f:'LR p. 153-155',h:`${gt(['Grau','Arma','Escudo','Uniforme','Criar: treino / CD'],[['4º','+1','RD 1','1 encant.','+2 / 20'],['3º','+2, 1 encant.','RD 2, 1 encant.','+1 encant.','+3 / 25'],['2º','+3, +1 encant.','RD 3, +1 encant.','+1 encant.','+4 / 30'],['1º','+4, +2 encant.','RD 4, +1 encant.','+1 encant.','+5 / 35'],['Especial','+5, habilidade única','RD 5, habilidade única','habilidade única','+6 / 45']])}
 <p>Cargas de encantamento = bônus de treinamento, divididas entre os encantamentos da peça. Voltam no descanso longo.</p>`},
 ]}
-function vGuia(){const q=GF.q.trim().toLowerCase();const it=guiaItens();
-  const L=it.filter(x=>(!GF.cat||x.c===GF.cat)&&(!q||(x.t+' '+x.h.replace(/<[^>]+>/g,' ')).toLowerCase().includes(q)));
+function condItens(){const C=calc(S);return CONDS.flatMap(([g,L])=>L.map(c=>({c:'cond',t:c[0],sub:`${g} · ${c[1]}`,f:'LR p. '+(/^(Físicas|Incap|Ment)/.test(g)?318:319),h:condCorpo(c,C),b:condBusca(c)})))}
+function vGuia(){const q=GF.q.trim().toLowerCase();const it=guiaItens();if(q||GF.cat==='cond')it.push(...condItens());
+  const L=it.filter(x=>(!GF.cat||x.c===GF.cat)&&(!q||(x.b||(x.t+' '+x.h.replace(/<[^>]+>/g,' ')).toLowerCase()).includes(q)));
   const kind=c=>(GCAT.find(g=>g[0]===c)||[])[2]||'gen',nome=c=>(GCAT.find(g=>g[0]===c)||[])[1]||'';
   return `<div class="grid">
   <section class="p c12"><h2>Guia de criação <small>Livro de Regras v2.5.2, com páginas</small></h2>
-    <p class="note">Tabelas para criar feitiços, domínios, votos, invocações e ferramentas. A criação de inimigos fica no Grimório, fora deste guia.</p>
-    <div class="filters"><label style="flex:2 1 240px">Buscar<input id="gq" value="${esc(GF.q)}" placeholder="ex.: dano em área, RD, voto"></label></div>
+    <p class="note">Tabelas para criar feitiços, domínios, votos, invocações e ferramentas, e o que cada condição faz e como causar. A criação de inimigos fica no Grimório, fora deste guia.</p>
+    <div class="filters"><label style="flex:2 1 240px">Buscar<input id="gq" value="${esc(GF.q)}" placeholder="ex.: derrubado, agarrar, dano em área"></label></div>
     <div class="gcats" role="group" aria-label="Categorias"><button class="sm ${GF.cat?'ghost':'pri'}" data-act="gCat" data-g="">Tudo</button>${GCAT.map(([c,n])=>`<button class="sm ${GF.cat===c?'pri':'ghost'}" data-act="gCat" data-g="${c}">${n}</button>`).join('')}</div></section>
-  <section class="p c12"><div class="list" id="gList">${L.map(x=>`<details class="hab k-${kind(x.c)}" ${q?'open':''}><summary><span class="seal" aria-hidden="true">${esc(nome(x.c)[0])}</span><span class="ht"><b>${esc(x.t)}</b><span class="hsub">${esc(nome(x.c))}</span></span><span class="hend"><span class="chev" aria-hidden="true"></span></span><span class="chips"><span class="chip">${esc(x.f)}</span></span></summary><div class="body guia">${x.h}</div></details>`).join('')||'<p class="note">Nada encontrado.</p>'}</div></section></div>`}
+  <section class="p c12"><div class="list" id="gList">${L.map(x=>`<details class="hab k-${kind(x.c)}" ${q?'open':''}><summary><span class="seal" aria-hidden="true">${esc(nome(x.c)[0])}</span><span class="ht"><b>${esc(x.t)}</b><span class="hsub">${esc(x.sub||nome(x.c))}</span></span><span class="hend"><span class="chev" aria-hidden="true"></span></span><span class="chips"><span class="chip">${esc(x.f)}</span></span></summary><div class="body guia">${x.h}</div></details>`).join('')||'<p class="note">Nada encontrado.</p>'}</div></section></div>`}
 
 /* ================= TEMAS ================= */
 const TEMAS=[
@@ -2349,6 +2420,7 @@ main.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b)return;
   const a=b.dataset.act,i=+b.dataset.i,j=+b.dataset.j;if(b.tagName==='BUTTON')e.preventDefault();
   const T=S.tec;
+  if(a==='condInfo'){abreCond(b.dataset.n);return}
   if(a==='rmFeit'){armDel(b,'Confirmar',()=>{T.feiticos.splice(i,1);queueSave();const sc=scrollY;render();scrollTo(0,sc)});return}
   if(a==='rmInv'){armDel(b,'Confirmar',()=>{T.invoc.splice(i,1);queueSave();const sc=scrollY;render();scrollTo(0,sc)});return}
   if(a==='rmFerr'){armDel(b,'Confirmar',()=>{S.ferr.splice(i,1);queueSave();const sc=scrollY;render();scrollTo(0,sc)});return}
@@ -2366,7 +2438,7 @@ main.addEventListener('click',e=>{
     addRd(){S.rd.push({tipo:'Geral',cond:'-',v:0})},rmRd(){S.rd.splice(i,1)},
     addA(){S.armas.push({nome:'',bonus:'',dano:'',crit:'',props:''})},rmA(){S.armas.splice(i,1)},
     addI(){S.inv.push({nome:'',qtd:1,peso:1,preco:''})},rmI(){S.inv.splice(i,1)},
-    gCat(){GF.cat=b.dataset.g},irGuia(){GF.cat='tec';GF.q='';location.hash='#guia'},irTec(){location.hash='#tecnica'},
+    gCat(){GF.cat=b.dataset.g},irCond(){GF.cat='cond';GF.q='';location.hash='#guia'},irGuia(){GF.cat='tec';GF.q='';location.hash='#guia'},irTec(){location.hash='#tecnica'},
     addFeit(){const f={id:uid(),n:'',tipo:'dtr',nivel:C.restr?'1':'1',conj:'Comum',alc:'',alvo:'',dur:'',red:0,ef:'',vars:[],bal:{}};T.feiticos.push(f);openF=f.id},
     addVar(){const f=T.feiticos[i];(f.vars=f.vars||[]).push({nivel:String(Math.min(C.fMax,(+f.nivel||0)+1)),n:'',d:''});openF=f.id},
     rmVar(){const f=T.feiticos[i];f.vars.splice(j,1);openF=f.id},
