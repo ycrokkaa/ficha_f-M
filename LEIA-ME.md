@@ -54,6 +54,10 @@ Pronto. Sem os passos 2 a 4, o site funciona sem login e salva só no navegador.
 - Em dois aparelhos, vale a versão editada por último. Excluir também sincroniza.
 - Ao sair da conta, as fichas saem do navegador (continuam no banco).
 
+## Condições
+- Em **Ficha → Combate**, cada condição tem um **?** com o que faz, como causar (ações normais, armas, itens, habilidades e feitiços) e como sair, com páginas do livro. O mesmo conteúdo fica em **Guia → Condições**.
+- Efeitos iguais não acumulam: a ficha usa só o mais severo (p. 317). Condições que trazem outras (Agarrado, Atordoado, Cego, Surpreso…) já aplicam as duas.
+
 ## Limites
 - O plano Free do Supabase pausa o projeto depois de uma semana sem uso. Os dados não somem: entre no painel e clique em *Resume project*.
 - Duas abas editando a mesma ficha ao mesmo tempo: a última a salvar vence.
