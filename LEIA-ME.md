@@ -6,6 +6,7 @@ Site estático (HTML + JS, sem build) com a ficha automatizada de **Feiticeiros 
 ## Arquivos
 - `index.html`: o site inteiro.
 - `data.js` e `data.json`: habilidades, talentos, aptidões, armas, itens especiais e encantamentos tirados do Livro de Regras.
+- `img/`: figuras do Livro de Regras em webp, usadas na página inicial e na criação guiada.
 - `config.js`: URL e chave **publicável** do Supabase deste site (projeto `xeatvmntaotcagehwljz`).
 - `supabase.js`: supabase-js v2 (licença MIT em `supabase-LICENSE.txt`), incluída para não depender de CDN.
 - `supabase.sql`: cria as tabelas `fichas` e `campanhas` com segurança por linha (RLS).
@@ -80,3 +81,4 @@ Combine com o Narrador; tudo isso pode ser ajustado nos campos “outros”.
 19. **Dez Sombras em duas versões:** “Dez Sombras · Enciclopédia Maldita” (creditada no livro a Only e Brain Studio) e “Dez Sombras · Brain Studio” (PDF “Versão Definitiva”). Na do Brain Studio, PV e Defesa saem da fórmula do PDF com os atributos da sombra. Onde o PDF se contradiz (modificador de DES de Gama, Orochi, Abismo, Totalidade e Nue Orochi; PV do Agito), a ficha segue os atributos e cada sombra traz a divergência nas notas. Manifestações Incompletas não ocupam feitiço. Os treinos próprios do PDF (p. 35-36) não entram nas contas.
 20. **Contagem do nível:** perícias, TRs, maestrias e atributos são um **mínimo** (talentos e itens podem dar mais). Atributos: conta a coluna de bônus, ou o que passar de 72 no total (soma dos valores fixos). Afinidade com Técnica soma todos os níveis 5/10/15/20 já alcançados, mesmo se o talento veio depois. Sombras e Rika não contam nas invocações do Controlador. “Ignorar” desliga o aviso até o número mudar.
 21. **Feitiços passivos:** reduzem o PE máximo em 2 × nível (p. 235).
+- **Criação guiada (Criar feiticeiro):** usa os três métodos da p. 18. Na compra por pontos, 9 devolve 1 ponto e 8 devolve 2, e 15 é o máximo antes dos bônus. Trocar de origem tira só o bônus que a própria criação lançou.

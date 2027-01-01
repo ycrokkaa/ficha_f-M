@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#141414">
+<meta name="theme-color" content="#0b0a0a">
 <title>Ficha Feiticeiros & Maldições</title>
 <meta name="description" content="Ficha de personagem automatizada para Feiticeiros & Maldições (Livro de Regras v2.5.2): atributos, perícias, vida, PE, aptidões, feitiços com custo e assistente de equilíbrio, domínio, votos, invocações e ferramentas amaldiçoadas, com campanhas e escudo do mestre.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Kaisei+Tokumin:wght@700;800&family=Yuji+Syuku&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <script>
-window.TEMA_FONTES={"manga": "Potta+One&family=Yuji+Boku", "jujutsu": "RocknRoll+One", "ofuda": "Shippori+Antique+B1", "noite": "Shippori+Mincho+B1:wght@800", "agua": "Zen+Antique", "chamas": "Dela+Gothic+One", "trovao": "Reggae+One", "glicinia": "Kaisei+Decol:wght@700", "pergaminho": "Zen+Old+Mincho:wght@900", "fofo": "Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@400;500;700", "yozakura": "Space+Mono:wght@400;700", "caverna": "M+PLUS+Rounded+1c:wght@500;800", "violeta": "Zen+Maru+Gothic:wght@500;700"};
+window.TEMA_FONTES={"grimorio": "Baskervville+SC:wght@500..700&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700", "manga": "Potta+One&family=Yuji+Boku", "jujutsu": "RocknRoll+One", "ofuda": "Shippori+Antique+B1", "noite": "Shippori+Mincho+B1:wght@800", "agua": "Zen+Antique", "chamas": "Dela+Gothic+One", "trovao": "Reggae+One", "glicinia": "Kaisei+Decol:wght@700", "pergaminho": "Zen+Old+Mincho:wght@900", "fofo": "Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@400;500;700", "yozakura": "Space+Mono:wght@400;700", "caverna": "M+PLUS+Rounded+1c:wght@500;800", "violeta": "Zen+Maru+Gothic:wght@500;700"};
 window.carregaFonte=function(t){var q=TEMA_FONTES[t];if(!q||document.getElementById('fonte-'+t))return;var l=document.createElement('link');l.id='fonte-'+t;l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+q+'&display=swap';document.head.appendChild(l)};
-try{var t=localStorage.getItem('fm-tema')||'manga',m=localStorage.getItem('fm-modo')||'';document.documentElement.setAttribute('data-tema',t);carregaFonte(t);if(t==='washi'&&m)document.documentElement.setAttribute('data-theme',m)}catch(e){}
+try{var t=localStorage.getItem('fm-tema')||'grimorio',m=localStorage.getItem('fm-modo')||'';document.documentElement.setAttribute('data-tema',t);carregaFonte(t);if(t==='washi'&&m)document.documentElement.setAttribute('data-theme',m)}catch(e){}
 </script>
 <style>
 /* VOICE: ficha de mesa, direta; consulta rápida no meio do combate
@@ -26,7 +26,7 @@ try{var t=localStorage.getItem('fm-tema')||'manga',m=localStorage.getItem('fm-mo
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 
 /* ===== TEMAS: cada tema só troca variáveis ===== */
-:root{--onred:#fff;--acc2:var(--ind);--onacc2:#fff;--hd:#141414;--hdink:#f3efe6;--hdacc:#b3202a;--hdshadow:#b3202a;--gold:#d9b45a;--frA:#141414;--frB:#2e6b4f;
+:root,[data-tema]{--bgimg:initial;--herobg:initial;--vitline:initial;--hdline:initial;--onred:#fff;--acc2:var(--ind);--onacc2:#fff;--hd:#141414;--hdink:#f3efe6;--hdacc:#b3202a;--hdshadow:#b3202a;--gold:#d9b45a;--frA:#141414;--frB:#2e6b4f;
  --display:"Kaisei Tokumin",serif;--kfont:"Yuji Syuku",serif;--r1:10px;--r2:14px;--shadow:none;
  --pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20'%3E%3Cg fill='none' stroke='white' stroke-width='1.3'%3E%3Ccircle cx='20' cy='20' r='18'/%3E%3Ccircle cx='20' cy='20' r='13'/%3E%3Ccircle cx='20' cy='20' r='8'/%3E%3Ccircle cx='0' cy='10' r='18'/%3E%3Ccircle cx='40' cy='10' r='18'/%3E%3C/g%3E%3C/svg%3E");--patsize:40px 20px;--patop:.13}
 [data-tema=washi]{--bg:light-dark(#f3efe6,#0e0f12);--paper:light-dark(#fffdf8,#181a1f);--ink:light-dark(#141414,#ece8df);--mute:light-dark(#655f55,#a29c91);--line:light-dark(#d8d0c0,#30333a);--red:light-dark(#b3202a,#ff5a63);--redbg:light-dark(#f8e1e2,#3b1519);--ind:light-dark(#23395b,#8fb0e0);--field:light-dark(#fff,#111317)}
@@ -165,21 +165,21 @@ try{var t=localStorage.getItem('fm-tema')||'manga',m=localStorage.getItem('fm-mo
 .tcard:hover{transform:translateY(-3px);box-shadow:0 10px 24px #0003}
 .tcard:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 .tcard.on{border-color:var(--red);box-shadow:0 0 0 2px var(--red)}
-.tprev{position:relative;height:96px;background:var(--hd) var(--herobg,none);color:var(--hdink);padding:12px 14px;overflow:hidden}
+.tprev{position:relative;height:96px;background:var(--herobg,none);background-color:var(--hd);color:var(--hdink);padding:12px 14px;overflow:hidden}
 .tprev::before{content:"";position:absolute;inset:0;background-image:var(--pat);background-size:var(--patsize);opacity:var(--patop)}
 .tprev::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--hdline,transparent)}
 .tprev b{position:relative;display:block;font:800 22px/1.05 var(--display);text-transform:uppercase;text-shadow:2px 2px 0 var(--hdshadow)}
 .tprev i{position:absolute;right:12px;top:6px;font:44px/1 var(--kfont);font-style:normal;color:var(--hdacc);opacity:.6}
-.tbody{background:var(--bg) var(--bgimg,none);padding:12px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.tbody{background:var(--bgimg,none);background-color:var(--bg);padding:12px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
 .tmini{background:var(--paper);border:1px solid var(--line);border-radius:var(--r1);padding:8px 10px;display:flex;align-items:center;gap:10px}
 .tmini .big{font:800 24px/1 var(--display)}
 .tmini .bar{flex:1;margin:0}
 .tsw{display:flex;gap:6px}.tsw span{width:20px;height:20px;border-radius:50%;border:1px solid #0003}
-.tbtn{align-self:flex-start;background:var(--red);color:var(--onred);border-radius:6px;padding:4px 10px;font-size:13px;font-weight:700}
+.tbtn{align-self:flex-start;background:var(--redf);color:var(--onred);border-radius:6px;padding:4px 10px;font-size:13px;font-weight:700}
 .tname{font-weight:700;color:var(--ink)}.tdesc{font-size:13px;color:var(--mute)}
 
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg) var(--bgimg,none) fixed;color:var(--ink);font:16px/1.5 var(--body,"Zen Kaku Gothic New"),system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bgimg,none);background-color:var(--bg);background-attachment:fixed;color:var(--ink);font:16px/1.5 var(--body,"Zen Kaku Gothic New"),system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:var(--display),serif;font-weight:800;line-height:1.05;margin:0}
 h2{font-size:20px;margin-bottom:10px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
 h2 small{font-family:var(--body,"Zen Kaku Gothic New");font-size:13px;color:var(--mute);font-weight:500}
@@ -190,7 +190,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible,summary:focus-visib
 input[type=checkbox]{width:22px;height:22px;accent-color:var(--red);padding:0;margin:0;flex:none}
 input[type=number]{text-align:right}
 button{cursor:pointer;border:1px solid var(--ink);background:var(--paper);border-radius:6px;padding:8px 12px;min-height:40px}
-button.pri{background:var(--red);border-color:var(--red);color:var(--onred)}
+button.pri{background:var(--redf);border-color:var(--red);color:var(--onred)}
 button.ghost{border-color:var(--line)}
 button.sm{min-height:32px;padding:4px 9px;font-size:14px}
 header{background:var(--hd);color:var(--hdink);padding:14px max(4vw,14px) 0;position:relative;overflow:hidden}
@@ -211,7 +211,7 @@ header>*:not(.waves){position:relative}
 .chars button{background:#0000;color:inherit;border-color:color-mix(in srgb,currentColor 35%,transparent)}
 #acct{display:flex;gap:8px;align-items:center;color:var(--hdink);font-size:14px}
 #acct img{width:28px;height:28px;border-radius:50%;border:2px solid var(--hdink)}
-button.danger{background:var(--red)!important;color:var(--onred)!important;border-color:var(--red)!important}
+button.danger{background:var(--redf)!important;color:var(--onred)!important;border-color:var(--red)!important}
 #status{font-size:13px;opacity:.8;white-space:nowrap}
 nav{display:flex;gap:4px;margin-top:12px;overflow-x:auto}
 nav a{flex:none;color:inherit;text-decoration:none;padding:10px 14px;border-radius:8px 8px 0 0;white-space:nowrap;opacity:.75;font-weight:500}
@@ -219,7 +219,7 @@ nav a.on{background:var(--bg);color:var(--ink);opacity:1;box-shadow:inset 0 3px 
 main{padding:18px max(4vw,14px) 60px;max-width:1320px;margin:0 auto}
 .grid{display:grid;gap:14px;grid-template-columns:repeat(12,minmax(0,1fr))}
 .p{background:var(--paper);border:1px solid var(--line);border-radius:var(--r1);padding:14px;box-shadow:var(--shadow)}
-.p>h2::before{content:"";width:5px;height:.95em;background:var(--red);border-radius:2px;align-self:center;flex:none}
+.p>h2::before{content:"";width:5px;height:.95em;background:var(--redf);border-radius:2px;align-self:center;flex:none}
 .c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}.c8{grid-column:span 8}.c12{grid-column:span 12}
 @media(max-width:1050px){.c4,.c5,.c6,.c7,.c8{grid-column:span 12}}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
@@ -232,7 +232,7 @@ label>input,label>select,label>textarea{margin-top:3px;color:var(--ink)}
 .vit .big{font-family:var(--display);font-weight:800;font-size:clamp(28px,4vw,40px);line-height:1}
 .vit .big small{font-size:.45em;color:var(--mute)}
 .bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:8px 0}
-.bar i{display:block;height:100%;background:var(--red);transition:width .3s}
+.bar i{display:block;height:100%;background:var(--redf);transition:width .3s}
 .bar.pe i{background:var(--ind)}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
 .mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
@@ -304,12 +304,12 @@ details.regra{margin-top:10px;border:1px dashed var(--line);border-radius:var(--
 details.regra summary{cursor:pointer;font-weight:700}
 details.regra ul{margin:8px 0 4px;padding-left:20px;font-size:14px}
 details.regra li{margin:3px 0}
-.tag.ok{border-color:var(--red);color:var(--onred);background:var(--red)}
+.tag.ok{border-color:var(--red);color:var(--onred);background:var(--redf)}
 /* respirações próprias */
 .rpc{border-left:4px solid var(--ind)}
 .rpc[open]{box-shadow:var(--shadow,none)}
 .rpk{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ind);color:var(--paper);font-family:var(--kfont,serif);font-size:16px;flex:0 0 auto}
-.iblk.on{box-shadow:0 0 0 3px var(--red);}.iativa{background:var(--red);color:#fff;font-weight:800;letter-spacing:.08em;padding:4px 10px;margin:-12px -12px 10px;font-size:13px}
+.iblk.on{box-shadow:0 0 0 3px var(--red);}.iativa{background:var(--redf);color:#fff;font-weight:800;letter-spacing:.08em;padding:4px 10px;margin:-12px -12px 10px;font-size:13px}
 .iuse{align-items:center;margin:8px 0}.pasv{border-left:3px solid var(--red);padding:6px 10px;margin:0 0 8px;font-size:14px}.usar{margin-right:6px}
 [data-tema=manga] .iblk.on{box-shadow:5px 5px 0 #c8102e;outline:3px solid #c8102e}
 .imgs{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin:8px 0}.islot{border:2px dashed var(--line);border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:6px;min-height:120px;cursor:pointer}
@@ -333,7 +333,7 @@ details.regra li{margin:3px 0}
 [data-tema=manga] .icard{border:2px solid #000;border-radius:0}
 .trow{display:grid;grid-template-columns:minmax(150px,1.2fr) auto minmax(180px,2fr);gap:8px 12px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line)}
 .tsteps{display:flex;gap:4px}.tstep{min-width:40px;padding:6px 8px;border:1px solid var(--line);background:transparent;color:inherit;border-radius:6px;cursor:pointer;font-weight:700}
-.tstep.on{background:var(--red);border-color:var(--red);color:#fff}.tdesc{font-size:13px}
+.tstep.on{background:var(--redf);border-color:var(--red);color:#fff}.tdesc{font-size:13px}
 @media (max-width:700px){.trow{grid-template-columns:1fr}}
 [data-tema=manga] .tstep{border:2px solid #000;border-radius:0}[data-tema=manga] .tstep.on{background:#c8102e;border-color:#000}
 .rph{font-family:var(--display);font-size:17px;margin:14px 0 8px;padding-bottom:4px;border-bottom:1px dashed var(--line)}
@@ -344,14 +344,14 @@ details.regra li{margin:3px 0}
 .rpf textarea{min-height:84px}
 /* início */
 .home{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
-.hero{position:relative;overflow:hidden;border-radius:var(--r2);padding:28px clamp(16px,4vw,40px);background:var(--hd) var(--herobg,none);color:var(--hdink);border:2px solid var(--hdacc)}
+.hero{position:relative;overflow:hidden;border-radius:var(--r2);padding:28px clamp(16px,4vw,40px);background:var(--herobg,none);background-color:var(--hd);color:var(--hdink);border:2px solid var(--hdacc)}
 .hero::after{content:"";position:absolute;inset:0;background-image:var(--pat);background-size:var(--patsize);opacity:var(--patop);pointer-events:none}
 .hero h2{font-size:clamp(30px,6vw,58px);text-transform:uppercase;letter-spacing:.02em;text-shadow:3px 3px 0 var(--hdshadow);display:block}
 .hero .amp{color:var(--hdacc);text-shadow:none}
 .hero p{opacity:.85;margin:8px 0 18px}
 .hkanji{position:absolute;right:clamp(10px,4vw,40px);top:10px;font:clamp(60px,12vw,140px)/1 var(--kfont),serif;color:var(--hdacc);opacity:.28;pointer-events:none}
 .choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;position:relative;z-index:1}
-.choice{all:unset;cursor:pointer;display:grid;grid-template-columns:auto 1fr;gap:2px 14px;align-items:center;padding:16px 18px;border-radius:12px;background:var(--red);color:var(--onred);box-shadow:0 4px 0 color-mix(in srgb,var(--red) 55%,#000);transition:transform .12s}
+.choice{all:unset;cursor:pointer;display:grid;grid-template-columns:auto 1fr;gap:2px 14px;align-items:center;padding:16px 18px;border-radius:12px;background:var(--redf);color:var(--onred);box-shadow:0 4px 0 color-mix(in srgb,var(--red) 55%,#000);transition:transform .12s}
 .choice.ind{background:var(--acc2);color:var(--onacc2);box-shadow:0 4px 0 color-mix(in srgb,var(--acc2) 55%,#000)}
 .choice:hover{transform:translateY(-2px)}.choice:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .choice .ck{grid-row:span 2;font:40px/1 var(--kfont),serif;width:56px;height:56px;display:grid;place-items:center;border:2px solid color-mix(in srgb,currentColor 55%,transparent);border-radius:50%}
@@ -438,7 +438,7 @@ ul.joga{margin:6px 0 0;padding-left:18px}ul.joga li{margin:4px 0}
 .plate{margin-top:12px;text-align:center;background:var(--hd);color:var(--hdink);border:2px solid var(--gold);border-radius:4px;padding:8px 10px;position:relative}
 .plate b{display:block;font:800 22px/1.1 var(--display),serif;letter-spacing:.03em;text-transform:uppercase;text-shadow:2px 2px 0 var(--hdshadow);word-break:break-word}
 .plate small{display:block;font-size:12px;color:var(--gold);letter-spacing:.12em;text-transform:uppercase;margin-top:4px}
-.plate .hanko{position:absolute;top:-14px;right:-10px;width:44px;height:44px;border-radius:6px;background:var(--red);color:var(--onred);display:grid;place-items:center;font:20px/1 var(--kfont),serif;transform:rotate(8deg);box-shadow:0 2px 6px #0006}
+.plate .hanko{position:absolute;top:-14px;right:-10px;width:44px;height:44px;border-radius:6px;background:var(--redf);color:var(--onred);display:grid;place-items:center;font:20px/1 var(--kfont),serif;transform:rotate(8deg);box-shadow:0 2px 6px #0006}
 .portrait{width:100%;aspect-ratio:3/4;max-height:340px;border:0;border-radius:2px;position:relative;display:grid;place-items:center;overflow:hidden;background:var(--field);color:var(--mute);font-size:14px;text-align:center;cursor:pointer}
 .portrait img{width:100%;height:100%;object-fit:cover}
 .scroll{overflow-x:auto}
@@ -470,11 +470,11 @@ dialog::backdrop{background:#0008}
  --bgimg:linear-gradient(90deg,transparent 0 calc(100% - 6px),#b1241c14 0) 0 0/48px 100%;
  --pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='40'%3E%3Cpath d='M0 0L10 10L20 0M0 20L10 30L20 20M10 10V20M10 30V40' fill='none' stroke='white' stroke-width='1.2'/%3E%3C/svg%3E");--patsize:20px 40px;--patop:.12;--hdline:#d8392c}
 [data-tema=ofuda] .p{border:1px solid var(--line);border-top:4px solid var(--red)}
-[data-tema=ofuda] .p>h2::before{width:14px;height:14px;border-radius:2px;background:var(--red);transform:rotate(45deg)}
+[data-tema=ofuda] .p>h2::before{width:14px;height:14px;border-radius:2px;background:var(--redf);transform:rotate(45deg)}
 [data-tema=ofuda] .seal{border-radius:3px}
 [data-tema=ofuda] .plate .hanko{border-radius:2px}
 
-/* ===== Mangá Amaldiçoado (padrão): tinta preta, retícula, painéis e vermelho de sangue ===== */
+/* ===== Mangá Amaldiçoado: tinta preta, retícula, painéis e vermelho de sangue ===== */
 [data-tema=manga]{color-scheme:light;--bg:#101010;--paper:#f6f3ec;--ink:#111;--mute:#4d4a45;--line:#1a1a1a;--red:#c8102e;--redbg:#f7d9dd;--ind:#111;--field:#fff;--onred:#fff;
  --acc2:#f6f3ec;--onacc2:#111;--hd:#0a0a0a;--hdink:#fff;--hdacc:#c8102e;--hdshadow:#000;--gold:#c8102e;--frA:#111;--frB:#f6f3ec;
  --display:"Potta One",sans-serif;--kfont:"Yuji Boku",serif;--r1:0;--r2:0;--shadow:6px 6px 0 #000;--vitline:#111;
@@ -565,6 +565,192 @@ dialog::backdrop{background:#0008}
 .calc{border-bottom:1px dashed var(--line);padding:6px 0 10px}.calc:last-child{border-bottom:0}.calc p{margin:4px 0}
 details.regra{white-space:normal}
 @media(max-width:600px){.lrow{grid-template-columns:1fr 1fr}.lchip{padding:6px 10px}.lchip b{font-size:18px}.lchip small{font-size:11px}}
+
+/* ===== VISUAL 2027: cabeçalho compacto, home com arte e criação guiada (valem para todos os temas) ===== */
+[data-tema]{--redf:var(--red);--num:var(--display);--bgink:var(--ink);--bgmute:var(--mute)}
+[data-tema=manga]{--bgink:#f6f3ec;--bgmute:#bdb8ae}
+/* cabeçalho: uma linha no desktop, barra de fichas discreta embaixo */
+header{padding:0}
+.top{flex-wrap:nowrap;gap:8px 20px;padding:8px max(2.4vw,14px);min-height:60px}
+.brand{gap:10px;flex:none}.brand svg{width:30px;height:30px}.brand .kanji{display:none}
+.brand h1{font-size:20px;white-space:nowrap}
+nav{flex:1 1 auto;margin:0;gap:0;scrollbar-width:none;padding-right:26px;scroll-padding:0 40px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 34px),#0000);mask-image:linear-gradient(90deg,#000 calc(100% - 34px),#0000)}
+nav::-webkit-scrollbar{display:none}
+nav a{padding:10px 9px;border-radius:0;font-size:15px;font-weight:600;min-height:44px;display:flex;align-items:center}
+nav a[hidden]{display:none}
+nav a:hover{opacity:1}
+nav a:focus-visible{outline:2px solid var(--hdacc);outline-offset:-3px;opacity:1}
+nav a.on{background:none;color:inherit;box-shadow:inset 0 -3px 0 var(--hdacc)}
+#nav a[data-falta]::after{margin-left:5px;min-width:18px;padding:0 5px;background:var(--redf);color:var(--onred)}
+#acct{flex:none}#acct button{white-space:nowrap}
+.chars{padding:6px max(2.4vw,14px) 9px;border-top:1px solid color-mix(in srgb,var(--hdink) 14%,transparent);background:color-mix(in srgb,var(--hdink) 4%,transparent);gap:6px}
+.chars select{padding:4px 8px;min-height:34px;font-size:15px;width:auto}
+body[data-route=inicio] .chars,body[data-route=criar] .chars{display:none}
+@media(max-width:1379px){.top{flex-wrap:wrap}.top nav{order:3;flex:1 0 100%}.top{padding-bottom:0}.brand{flex:1 1 auto}}
+@media(max-width:600px){.top{gap:8px 10px}#acct button{font-size:13px;padding:4px 8px}.brand h1{font-size:16px}.brand svg{width:26px;height:26px}.top{min-height:52px}.chars{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.chars>*{flex:none}.chars select{max-width:170px}}
+
+.row:has(>label>small){align-items:start}
+.portrait:not(:has(img)){align-content:end;padding-bottom:18px;color:var(--ink);background:linear-gradient(#0000 55%,var(--field) 88%),url(img/ret.webp) 50% 0/auto 100% no-repeat var(--field)}
+
+/* home */
+.hero.heroimg{margin:-18px calc(50% - 50vw) 0;border:0;border-bottom:3px solid var(--hdacc);outline:0;border-radius:0;min-height:min(600px,76vh);display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:0;padding:48px max(4vw,calc(50vw - 550px)) 52px;isolation:isolate}
+.hero.heroimg::before{content:"";position:absolute;inset:0 0 0 auto;width:min(74%,1150px);z-index:-1;background:url(img/hero.webp) 60% 62%/cover no-repeat;opacity:var(--heroop,.62);
+ -webkit-mask-image:linear-gradient(90deg,#0000,#000 46%),linear-gradient(#000 62%,#0000);mask-image:linear-gradient(90deg,#0000,#000 46%),linear-gradient(#000 62%,#0000);-webkit-mask-composite:source-in;mask-composite:intersect}
+.hero.heroimg h2{font-size:clamp(40px,7.2vw,88px);line-height:.98;margin:0;max-width:9em}
+.hero.heroimg p{font-size:18px;line-height:1.5;max-width:30em;margin:16px 0 22px;opacity:1}
+.hbtns{display:flex;flex-wrap:wrap;gap:10px;position:relative;z-index:1}
+.hbtns button{min-height:46px;padding:10px 20px;font-weight:700}
+.hbtns button:not(.pri){background:color-mix(in srgb,var(--hd) 72%,transparent);color:var(--hdink);border-color:color-mix(in srgb,var(--hdink) 45%,transparent)}
+.faixas{display:flex;flex-direction:column;color:var(--bgink)}
+.faixa{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:1fr auto 1fr;gap:10px clamp(20px,5vw,64px);padding:34px 0;border-top:1px solid color-mix(in srgb,var(--bgink) 18%,transparent)}
+.faixa:first-child{border-top:0}
+.faixa figure{margin:0;grid-row:1/-1;grid-column:1;overflow:hidden;border:1px solid color-mix(in srgb,var(--bgink) 24%,transparent);border-radius:var(--r1);line-height:0;align-self:center}
+.faixa .cena{width:100%;aspect-ratio:16/10;object-fit:cover}
+.faixa>:not(figure){grid-column:2}.faixa>div{grid-row:1/-1;align-self:center}
+.faixa h3{font-size:clamp(24px,3vw,34px);align-self:end}.faixa p{margin:6px 0;color:var(--bgmute);max-width:34em}.faixa button{justify-self:start;align-self:start;background:var(--paper);color:var(--ink)}
+.faixa:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+.faixa:nth-child(even) figure{grid-column:2}.faixa:nth-child(even)>:not(figure){grid-column:1}
+@media(max-width:760px){.hero.heroimg{min-height:520px;padding-bottom:34px}.hero.heroimg::before{width:100%;background-position:78% 20%;-webkit-mask-image:linear-gradient(#000 30%,#0000 82%);mask-image:linear-gradient(#000 30%,#0000 82%);-webkit-mask-composite:source-over;mask-composite:add}
+ .faixa,.faixa:nth-child(even){display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:22px 0}.faixa figure{align-self:stretch}.faixa h3,.faixa button{align-self:start}}
+
+[data-tema=fofo]{--heroop:.34}[data-tema] .hero.heroimg h2::after{content:none}
+
+/* criação guiada */
+.wz{--b:color-mix(in srgb,var(--bgink) 22%,transparent);max-width:1100px;margin:0 auto;padding-bottom:84px;color:var(--bgink)}
+.wz button{transition:border-color .12s,background-color .12s}
+.wz button:focus-visible,.wz input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wz label{color:var(--bgmute)}
+.wzsteps{list-style:none;display:flex;margin:0 0 26px;padding:4px 0;overflow-x:auto;scrollbar-width:none}
+.wzsteps::-webkit-scrollbar{display:none}
+.wzsteps li{display:flex;align-items:center;flex:1 0 auto}.wzsteps li:last-child{flex:0 0 auto}
+.wzsteps li:not(:last-child)::after{content:"";flex:1 1 18px;min-width:18px;height:1px;background:var(--b);margin:0 10px}
+.wzsteps .wzs{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;display:flex;align-items:center;gap:7px;font:700 17px/1 var(--display),serif;color:var(--bgmute);white-space:nowrap;padding:0 2px;border-bottom:2px solid transparent}
+.wzsteps .wzs:hover{color:var(--bgink)}.wzsteps .wzs.on{color:var(--bgink);border-color:var(--red)}
+.wzsteps .wzs:focus-visible{outline:3px solid var(--red);outline-offset:-2px}
+.wzs .wzok{display:none;font:700 14px/1 system-ui,sans-serif;color:var(--okc,light-dark(#2c7a4b,#7fd1a6))}.wzs.ok .wzok{display:inline}
+[data-tema=manga] .wzs .wzok{color:#7fd1a6}
+.wzhead{margin-bottom:20px}.wzhead h2{font-size:clamp(28px,4.4vw,42px);margin:0}.wzhead p{margin:8px 0 0;max-width:62ch;color:var(--bgmute)}
+.wz .pg{font-size:.86em;white-space:nowrap;opacity:.85}
+.wzh{font-size:24px;margin:30px 0 10px}.wzh+p{margin:0 0 12px;color:var(--bgmute);max-width:62ch}
+.wzconc{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:start}
+.wzret{cursor:pointer;aspect-ratio:3/4;display:grid;place-items:center;overflow:hidden;border:1px solid var(--b);border-radius:var(--r1);background:linear-gradient(color-mix(in srgb,var(--ink) 20%,var(--paper)),var(--paper));text-align:center;position:relative}
+.wzret img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.wzret:focus-within{outline:3px solid var(--red);outline-offset:2px}
+.wzcampos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.wzcampos .larga,.wzcampos label:has(textarea){grid-column:1/-1}
+.wzcampos input,.wzcampos select{min-height:44px}
+.wzcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.wzcard{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;flex-direction:column;gap:4px;overflow:hidden;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:var(--r1);padding-bottom:14px}
+.wzcard>b,.wzcard>small{padding:0 14px}.wzcard>b{font:700 19px/1.2 var(--display),serif;margin-top:10px}.wzcard>small{font-size:14px;line-height:1.45;color:var(--mute)}
+.wzimg{display:flex;align-items:flex-end;justify-content:center;height:190px;padding-top:10px;background:linear-gradient(color-mix(in srgb,var(--ink) 20%,var(--paper)),color-mix(in srgb,var(--ink) 4%,var(--paper)));overflow:hidden}
+.wzimg img{height:100%;max-width:92%;object-fit:contain;object-position:50% 100%;transition:transform .25s}
+.wzcard:hover{border-color:var(--red)}.wzcard:hover .wzimg img{transform:scale(1.04);transform-origin:50% 100%}
+.wzcard:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wzcard.on{border-color:var(--red);box-shadow:0 0 0 2px var(--red)}
+.wztag{display:none;position:absolute;top:0;right:0;background:var(--redf);color:var(--onred);font:700 13px/1 var(--num),system-ui;padding:7px 11px}.wzcard.on .wztag{display:block}
+.wzdet{margin-top:16px;padding:16px 18px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:var(--r1);font-size:15px;line-height:1.6}
+.wzdet h3,.wzdet h4{font-family:var(--display);margin:0 0 6px}.wzdet label{color:var(--mute)}.wzdet p{margin:6px 0;max-width:78ch}
+.wzseg{display:flex;max-width:520px;border:1px solid var(--b);border-radius:var(--r1);overflow:hidden;margin-bottom:16px}
+.wzseg button{flex:1 1 0;border:0;border-radius:0;min-height:44px;padding:8px 6px;background:var(--paper);color:var(--mute);font-weight:600;box-shadow:none}
+.wzseg button+button{border-left:1px solid var(--line)}.wzseg button.on{background:var(--redf);color:var(--onred)}
+.wzseg button:focus-visible{outline-offset:-4px}
+.wzatr{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:34px;align-items:center}
+.wzrows{display:flex;flex-direction:column;gap:6px}
+.wzrow{display:grid;grid-template-columns:minmax(0,1fr) 44px 42px 44px 44px;align-items:center;gap:2px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:var(--r1);padding:3px 10px 3px 12px;min-height:54px}
+.wzrow b{display:block;font-weight:600}.wzrow small{display:block;color:var(--mute);font-size:13px;line-height:1.25}
+.wzrow button{min-height:44px;padding:0;border:0;background:none;box-shadow:none;font-size:22px;line-height:1}.wzrow button:hover:not(:disabled){color:var(--red)}.wz button:disabled{opacity:.35;cursor:not-allowed}
+.wzrow .v{font:700 24px/1 var(--num),system-ui;text-align:center}.wzrow .m{font:700 17px/1 var(--num),system-ui;text-align:right;color:var(--red)}
+.wzroda{position:relative;width:100%;max-width:420px;aspect-ratio:1;margin:0 auto;container-type:inline-size}
+.wzroda>img{position:absolute;left:50%;top:52%;height:62%;max-width:66%;object-fit:contain;transform:translate(-50%,-50%);opacity:.72;-webkit-mask-image:linear-gradient(#000 62%,#0000);mask-image:linear-gradient(#000 62%,#0000)}
+.wzroda::before{content:"";position:absolute;inset:11%;border:1px solid var(--b);border-radius:50%}
+.wzn{--g:calc(var(--i)*60deg - 90deg);position:absolute;left:50%;top:50%;width:21cqw;height:21cqw;margin:-10.5cqw;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:var(--paper);color:var(--ink);border:2px solid var(--red);transform:rotate(var(--g)) translate(39cqw) rotate(calc(var(--g)*-1))}
+.wzn b{font:700 clamp(22px,8cqw,32px)/1 var(--num),system-ui}.wzn small{font:600 clamp(11px,3.3cqw,14px)/1 var(--num),system-ui;color:var(--mute);white-space:nowrap}
+.wzcap{position:absolute;left:50%;top:66%;transform:translate(-50%,-50%);font:700 18px/1 var(--display),serif;background:var(--paper);color:var(--ink);padding:6px 12px;border-radius:var(--r1);white-space:nowrap}
+.wzgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.wzp{display:grid;grid-template-columns:minmax(0,1fr) auto 24px;align-items:center;gap:0 8px;min-height:48px;padding:6px 10px 6px 12px;text-align:left;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:var(--r1);box-shadow:none;font-weight:400}
+.wzp b{font-weight:600;grid-column:1;line-height:1.2}.wzp small{grid-column:1;grid-row:2;color:var(--mute);font-size:12px;line-height:1.2}.wzp .v{grid-column:2;grid-row:1/3;font:700 20px/1 var(--num),system-ui}.wzp>i{grid-column:3;grid-row:1/3;font:700 15px/1 var(--num),system-ui;text-align:center;color:var(--mute)}
+.wzp:hover{border-color:var(--red)}.wzp.t{border-color:var(--red);background:var(--redbg)}.wzp.t>i{color:var(--red)}
+.wzp.m{background:var(--redf);border-color:var(--redf);color:var(--onred)}.wzp.m small,.wzp.m>i{color:inherit}
+.wzapt{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.wzapt>*{display:grid;grid-template-columns:1fr 1fr;gap:4px;text-align:center;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:var(--r1);padding:10px 8px 8px}
+.wzapt>*>:not(button){grid-column:1/-1}.wzapt small{color:var(--mute);font-size:13px}.wzapt b,.wzapt .v{font:700 30px/1 var(--num),system-ui}.wzapt button{min-height:42px;padding:0;font-size:20px;background:var(--field);border:1px solid var(--line);box-shadow:none}
+.wzq{min-height:46px;margin-bottom:10px;background:var(--field);color:var(--ink)}
+.wzlist{display:flex;flex-direction:column;gap:6px}
+.wzit{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-left:3px solid var(--line);border-radius:var(--r1);padding:10px 12px}
+.wzit b{display:block;font-weight:700}.wzit small{display:block;color:var(--mute);font-size:14px;line-height:1.45}.wzit.on{border-color:var(--red);background:var(--redbg)}.wzit button{min-height:42px}
+.wzres{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.wzres>*{background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:var(--r1);padding:14px}
+.wzfalta{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.wzfalta>*{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:var(--redbg);color:var(--ink);border-left:3px solid var(--red);padding:8px 12px;border-radius:0 var(--r1) var(--r1) 0}
+.wzfalta button{min-height:40px}
+.wznav{display:flex;justify-content:space-between;gap:10px;margin-top:30px;padding-top:18px;border-top:1px solid var(--b)}
+.wznav button{min-height:46px;padding:10px 20px;font-weight:700}.wznav button:only-child{margin-left:auto}
+.wzbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:center;gap:clamp(14px,3vw,38px);padding:9px max(4vw,14px) calc(9px + env(safe-area-inset-bottom));background:var(--hd);color:var(--hdink);border-top:2px solid var(--hdacc);overflow-x:auto;scrollbar-width:none}
+.wzbar span{display:flex;flex-direction:column;flex:none}.wzbar small{font-size:12px;line-height:1.2;opacity:.8}.wzbar b{font:700 21px/1.1 var(--num),system-ui}
+body[data-route=criar] #toast{bottom:82px}
+@media(max-width:820px){.wzcards{grid-template-columns:repeat(2,minmax(0,1fr))}.wzatr{grid-template-columns:1fr;gap:20px}.wzroda{max-width:340px}.wzapt{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}}
+@media(max-width:560px){.wzcards{gap:10px}.wzimg{height:150px}.wzcard>b{font-size:16px}.wzcard>b,.wzcard>small{padding:0 10px}.wzcard>small{font-size:13px}.wzconc{grid-template-columns:96px minmax(0,1fr);gap:12px}.wzcampos{grid-template-columns:1fr}.wzgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.wzp{padding:6px 8px;grid-template-columns:minmax(0,1fr) auto 16px;gap:0 5px}.wzp b{font-size:14px;overflow-wrap:anywhere}.wzbar{justify-content:space-between;gap:12px}.wzbar b{font-size:18px}.wzbar small{font-size:11px}.wzit{grid-template-columns:1fr}.wzit button{justify-self:start}.wzsteps{margin-bottom:18px}.wznav button{flex:1 1 0;padding:10px 8px}}
+@media(prefers-reduced-motion:reduce){.wz button,.wzimg img{transition:none}.wzcard:hover .wzimg img{transform:none}}
+
+.tcard .tname{color:var(--bgink)}.tcard .tdesc{color:var(--bgmute)}
+.themes .tcard:not([data-tema=grimorio]) .bar{background-color:var(--line)}.themes .tcard:not([data-tema=grimorio]) .bar i{background-color:var(--red)}.themes .tcard:not([data-tema=grimorio]) .bar.pe i{background-color:var(--ind)}
+
+/* ===== Grimório (padrão): carvão com textura, osso e vermelho-sangue, versalete e números condensados ===== */
+[data-tema=grimorio]{color-scheme:dark;--bg:#1b1a1a;--paper:#100f0f;--ink:#f0eae2;--mute:#aaa29b;--line:#383331;--red:#ec6f74;--redf:#93191f;--redbg:#2c1113;--ind:#9db4cc;--field:#090808;--onred:#fff;
+ --acc2:#26221f;--onacc2:#f0eae2;--hd:#0b0a0a;--hdink:#f0eae2;--hdacc:#a81d25;--hdshadow:transparent;--gold:#c8a567;--frA:#100f0f;--frB:#26221f;
+ --display:"Baskervville SC";--body:"Barlow";--num:"Barlow Condensed";--r1:2px;--r2:2px;--vitline:#383331;--heroop:.5;
+ --bgimg:url(img/textura.webp);--herobg:none;--pat:none;--patop:0;--hdline:#383331}
+[data-tema=grimorio] body{font-size:16px}
+[data-tema=grimorio] h1,[data-tema=grimorio] h2,[data-tema=grimorio] h3{font-weight:700;letter-spacing:.005em}
+[data-tema=grimorio] header::after{height:1px}
+[data-tema=grimorio] .brand svg{display:none}
+[data-tema=grimorio] .brand h1,[data-tema=grimorio] .hero h2{text-transform:none;text-shadow:none;letter-spacing:0}
+[data-tema=grimorio] .hero .amp,[data-tema=grimorio] .brand .amp{color:#ec6f74}
+[data-tema=grimorio] .top #acct .pri,[data-tema=grimorio] button.pri{background:var(--redf);border-color:#b8323a;color:#fff;font-weight:600}
+[data-tema=grimorio] button.pri:hover{background:#ab2028}
+[data-tema=grimorio] button{border-color:#5a524e;font-weight:600}[data-tema=grimorio] button.ghost{border-color:var(--line)}
+[data-tema=grimorio] button:hover{border-color:#8d827b}[data-tema=grimorio] .wzrow button,[data-tema=grimorio] .del{border:0}
+[data-tema=grimorio] button,[data-tema=grimorio] input,[data-tema=grimorio] select,[data-tema=grimorio] textarea{border-radius:2px}
+[data-tema=grimorio] input,[data-tema=grimorio] select,[data-tema=grimorio] textarea{border-color:#4a4340}
+[data-tema=grimorio] .p{padding:0 16px 16px;box-shadow:0 1px 0 #ffffff08 inset}
+[data-tema=grimorio] .p>h2{font-size:22px;margin:0 -16px 14px;padding:11px 16px 9px;border-bottom:1px solid var(--line);background:#181615}
+[data-tema=grimorio] .p>h2::before{display:none}
+[data-tema=grimorio] .lemb{padding:12px 16px}
+[data-tema=grimorio] .vit{border-width:1px;border-top:3px solid var(--redf);padding:10px 14px 12px}
+[data-tema=grimorio] .vit:nth-child(2){border-top-color:#58718c}[data-tema=grimorio] .vit:nth-child(3){border-top-color:#8f7646}[data-tema=grimorio] .vit:nth-child(n+4){border-top-color:#4a4340}
+[data-tema=grimorio] :is(.vit .big,.attr .mod,.stat b,td.tot,.lchip b,.tmini .big,.gfcd,.count b,.apt b,.seal,.rpnum){font-family:var(--num),system-ui;font-weight:700;letter-spacing:0}
+[data-tema=grimorio] .vit .big{font-size:clamp(34px,4.4vw,46px)}[data-tema=grimorio] td.tot{font-size:20px}[data-tema=grimorio] .stat b{font-size:30px;line-height:1.1}[data-tema=grimorio] .lchip b{font-size:25px}
+[data-tema=grimorio] .bar{height:7px;border-radius:0;background:#2b2725}[data-tema=grimorio] .bar i{background:#b3262e}[data-tema=grimorio] .bar.pe i{background:#6d8cab}[data-tema=grimorio] .bar.alma i{background:#b0905a}
+[data-tema=grimorio] :is(.attr,.stat,.apt,.lchip,.hab,.hgroup,.card,.tog,.fc,.pj,.count,.tcard,.iblk,.icard,.iit,dialog,.hbi,.dad,.islot,.warn,.balres,.code,.hctl){border-radius:2px}
+[data-tema=grimorio] .attr{background:none;border:0;padding:4px}
+[data-tema=grimorio] .attr>b{font-size:17px;margin-bottom:8px}
+[data-tema=grimorio] .attrs .attr .mod{width:76px;height:76px;margin:0 auto 4px;display:grid;place-items:center;border:2px solid #a81d25;border-radius:50%;background:#090808;font-size:34px}
+[data-tema=grimorio] .attr .ins input{font-family:var(--num),system-ui;font-weight:600}
+[data-tema=grimorio] .stat{background:#151312}
+[data-tema=grimorio] th{background:#26110f;color:#f0eae2;font-weight:600;padding:7px 6px}
+[data-tema=grimorio] .scroll thead th,[data-tema=grimorio] .p>table thead th{background:var(--redf)}
+[data-tema=grimorio] td{padding:4px 6px}[data-tema=grimorio] tbody tr:hover td{background:#ffffff08}
+[data-tema=grimorio] .lchip{background:#171514;border-left-width:3px}[data-tema=grimorio] .lchip.falta{border-left-color:#c8323b;background:#231214}[data-tema=grimorio] .lchip span{text-transform:none;letter-spacing:0;font-size:13px}
+[data-tema=grimorio] .lhead b{font-size:22px}
+[data-tema=grimorio] .chip,[data-tema=grimorio] .tag{border-radius:2px}
+[data-tema=grimorio] .seal{border-radius:2px}
+[data-tema=grimorio] .frame{padding:0;background:#090808;border-radius:2px;box-shadow:0 0 0 1px #4a4340}
+[data-tema=grimorio] .frame::before,[data-tema=grimorio] .frame .tsuba{display:none}
+[data-tema=grimorio] .plate{border:0;border-radius:0;background:none;text-align:left;padding:0;margin-top:12px;padding-right:44px}
+[data-tema=grimorio] .plate b{font-size:24px;text-transform:none;text-shadow:none;letter-spacing:0}
+[data-tema=grimorio] .plate small{text-transform:none;letter-spacing:0;font-size:14px;color:var(--mute)}
+[data-tema=grimorio] .plate .hanko{top:0;right:0;width:36px;height:36px;border-radius:2px;transform:none;box-shadow:none}
+[data-tema=grimorio] .fcimg{background:#090808;border:1px solid #4a4340;border-radius:2px}[data-tema=grimorio] .fcb b{font-size:20px}
+[data-tema=grimorio] .choice{border-radius:2px;box-shadow:none}
+[data-tema=grimorio] .tprev b{text-transform:none;text-shadow:none}[data-tema=grimorio].tcard .tprev{background:linear-gradient(90deg,#0b0a0a 30%,#0b0a0a33),url(img/hero.webp) 60% 62%/cover}
+[data-tema=grimorio] .tcard:not([data-tema=grimorio]) .tprev b{text-transform:uppercase}
+[data-tema=grimorio] dialog{border-top:3px solid var(--redf);padding:22px}
+[data-tema=grimorio] #toast{border-radius:2px}
+[data-tema=grimorio] .wzsteps .wzs.on{color:#ec6f74}
+[data-tema=grimorio] .wzcard>b{font-family:var(--body),system-ui;font-size:18px}
+[data-tema=grimorio] .wz :is(.wzcard,.wzp)>small{font-weight:400}
+[data-tema=grimorio] .cena{filter:brightness(.84)}
+[data-tema=grimorio] .hero.heroimg h2{max-width:6em}
+[data-tema=grimorio] .wzn{background:#090808;border-color:#a81d25}
 </style>
 </head>
 <body>
@@ -573,8 +759,13 @@ details.regra{white-space:normal}
   <div class="top">
     <div class="brand">
       <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="4" width="24" height="40" rx="2" style="fill:var(--hdink)"/><rect x="15" y="8" width="18" height="32" fill="none" style="stroke:var(--hdacc)" stroke-width="2"/><circle cx="24" cy="18" r="5" style="fill:var(--hdacc)"/><path d="M24 26v10M19 31h10" style="stroke:var(--hd)" stroke-width="2.5" stroke-linecap="round"/></svg>
-      <span class="kanji" aria-hidden="true">呪術</span><div><h1>Feiticeiros <span class="amp">&</span> Maldições</h1><p>Ficha automatizada · Livro de Regras v2.5.2</p></div>
+      <span class="kanji" aria-hidden="true">呪術</span><div><h1>Feiticeiros <span class="amp">&</span> Maldições</h1></div>
     </div>
+  <nav id="nav" aria-label="Principal">
+    <a href="#inicio">Início</a><a href="#ficha">Ficha</a><a href="#habilidades">Habilidades</a><a href="#tecnica">Técnica amaldiçoada</a><a href="#marcial" hidden>Estilo marcial</a><a href="#invocacoes">Invocações</a><a href="#registro">Registro e inventário</a><a href="#guia">Guia</a><a href="#campanhas">Campanhas</a><a href="#temas">Temas</a>
+  </nav>
+    <span id="acct" class="hidden"></span>
+  </div>
     <div class="chars">
       <select id="charSel" aria-label="Personagem"></select>
       <button class="sm" id="bNew">Nova</button>
@@ -582,12 +773,7 @@ details.regra{white-space:normal}
       <button class="sm" id="bIO">Exportar / importar</button>
       <button class="sm" id="bDelTop" title="Excluir a ficha aberta">Excluir</button>
       <span id="status">carregando…</span>
-      <span id="acct" class="hidden"></span>
     </div>
-  </div>
-  <nav id="nav">
-    <a href="#inicio">Início</a><a href="#ficha">Ficha</a><a href="#habilidades">Habilidades</a><a href="#tecnica">Técnica amaldiçoada</a><a href="#marcial" hidden>Estilo marcial</a><a href="#invocacoes">Invocações</a><a href="#registro">Registro e inventário</a><a href="#guia">Guia</a><a href="#campanhas">Campanhas</a><a href="#temas">Temas</a>
-  </nav>
 </header>
 <main id="main"><p class="muted">Carregando o livro…</p></main>
 
@@ -1039,18 +1225,18 @@ function refreshChars(){const fs=fichas();if(!fs.find(f=>f.id===S.id))fs.push(S)
 /* ================= RENDER ================= */
 let C={};
 const route=()=>(location.hash||'#inicio').slice(1).split('?')[0];
-const VIEWS=()=>({ficha:vFicha,habilidades:vHabs,tecnica:vTec,marcial:vMarcial,invocacoes:vInv,registro:vReg,campanhas:vCamp,inicio:vHome,temas:vTemas,guia:vGuia});
+const VIEWS=()=>({ficha:vFicha,habilidades:vHabs,tecnica:vTec,marcial:vMarcial,invocacoes:vInv,registro:vReg,campanhas:vCamp,inicio:vHome,temas:vTemas,guia:vGuia,criar:vCriar});
 let rendering=false;
 function render(){if(rendering)return;rendering=true;try{render_()}finally{rendering=false}}
 function render_(){
-  C=calc(S);const r=route();
+  C=calc(S);const r=route();document.body.dataset.route=VIEWS()[r]?r:'inicio';
   if((r==='tecnica'||r==='invocacoes')&&C.restr){history.replaceState(null,'','#marcial');return render_()}
   const nt=document.querySelector('#nav a[href="#tecnica"]'),nm=document.querySelector('#nav a[href="#marcial"]');if(nt&&nm){nt.hidden=C.restr;nm.hidden=!C.restr}const ni=document.querySelector('#nav a[href="#invocacoes"]');if(ni)ni.hidden=C.restr
   document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+r));
   $('#main').innerHTML=(VIEWS()[r]||vHome)();
   if(r==='campanhas')enterCamp();else campTimer(false);
   if(r==='habilidades')renderCatalog();
-  upd();
+  upd();wzPos(r);
 }
 function flat(){
   const pct=(a,b)=>(b?Math.max(0,Math.min(100,a/b*100)):0)+'%';
@@ -1085,7 +1271,7 @@ function vFicha(){
     ${i>0?`<button class="del" data-act="delClass" data-i="${i}" aria-label="Remover multiclasse">×</button>`:''}</div>`).join('');
   const m=flat(),orgs=Object.keys(DATA.orig),clas=Object.keys(DATA.clas);
   const tecOpts=[['','Automático ('+C.atrTec+')'],...['INT','SAB','PRE','FOR','DES','CON'].map(a=>[a,ATRN[a]])];
-  return `<div class="grid">${lembrete()}
+  return `<div class="grid">${wzRetoma()}${lembrete()}
   <section class="p c8"><h2>Personagem</h2>
     <div class="row"><label style="flex:2 1 200px">Nome${inp('nome','text','data-r="names"')}</label><label>Jogador${inp('jogador')}</label><label>Campanha${inp('campanha')}</label></div>
     <div class="row" style="margin-top:8px">
@@ -1911,17 +2097,16 @@ function vHome(){
       <div class="fcb"><b>${esc(s.nome||'Sem nome')}</b><small>${esc(s.classes.map(x=>x.esp+' '+x.nivel).join(' / '))} · ${esc(s.origem)}</small>
       <small>PV ${c.pvAtual}/${c.pvMax} · ${c.restr?'Estamina':'PE'} ${c.peAtual}/${c.peMax}${s.campId&&CINFO[s.campId]?' · '+esc(CINFO[s.campId].nome):''}</small>
       <div class="row" style="gap:6px;margin-top:8px"><button class="sm pri" data-act="hAbrir" data-id="${esc(s.id)}">Abrir</button><button class="sm ghost" data-act="hDup" data-id="${esc(s.id)}">Duplicar</button><button class="sm ghost" data-act="hDel" data-id="${esc(s.id)}">Excluir</button></div></div></article>`}).join('');
-  const login=supaOn()&&!RB;
+  const faixa=(n,h,p,b,act)=>`<div class="faixa"><figure><img class="cena" src="img/cena-${n}.webp" alt="" loading="lazy"></figure><h3>${h}</h3><p>${p}</p><button ${act}>${b}</button></div>`;
   return `<div class="home">
-  <section class="hero"><span class="hkanji" aria-hidden="true">呪術</span>
-    <h2>Feiticeiros <span class="amp">&</span> Maldições</h2><p>Monte sua ficha automatizada ou reúna sua mesa numa campanha.</p>
-    <div class="choices">
-      <button class="choice" data-act="hNova"><span class="ck" aria-hidden="true">術</span><b>Criar ficha</b><small>Atributos, vida, PE, aptidões e feitiços calculados sozinhos.</small></button>
-      <button class="choice ind" data-act="hCamp"><span class="ck" aria-hidden="true">帳</span><b>Criar campanha</b><small>Você vira o mestre, convida por link e tem o escudo.</small></button>
-    </div>
-    ${login?`<p class="note" style="margin-top:14px">Entre com o Google para salvar na sua conta e usar campanhas. <button class="sm pri" id="bIn">Entrar com Google</button></p>`:''}</section>
+  <section class="hero heroimg">
+    <h2>Feiticeiros <span class="amp">&</span> Maldições</h2><p>Crie seu feiticeiro passo a passo. A ficha faz as contas do livro 2.5.2 enquanto você joga.</p>
+    <div class="hbtns"><button class="pri" data-act="hNova">Criar feiticeiro</button><button data-act="hCamp">Criar campanha</button></div></section>
   <section class="p"><h2>Minhas fichas <small>${fs.length}</small></h2>
     ${cards?`<div class="fcgrid">${cards}</div>`:'<p class="note">Nenhuma ficha ainda. Toque em Criar ficha.</p>'}</section>
+  <section class="faixas">${faixa(1,'A ficha faz a conta','Vida, energia, Defesa, CD, perícias e ataques mudam sozinhos quando você sobe de nível ou pega uma habilidade. Se faltar escolher algo, ela avisa.','Criar feiticeiro','data-act="hNova"')}
+  ${faixa(2,'A mesa inteira numa campanha','Quem narra manda um link, e as fichas do grupo aparecem juntas no escudo, com vida, energia e condições.','Abrir campanhas','data-act="hCamp"')}
+  ${faixa(3,'Feitiços e domínios equilibrados','O guia traz as tabelas do livro com a página. O assistente soma dados, alcance e custo e mostra quando o feitiço passa do limite.','Abrir o guia','data-act="hIr" data-h="#guia"')}</section>
   </div>`;
 }
 
@@ -2000,7 +2185,8 @@ function vGuia(){const q=GF.q.trim().toLowerCase();const it=guiaItens();
 
 /* ================= TEMAS ================= */
 const TEMAS=[
- {id:'manga',nome:'Mangá Amaldiçoado',k:'呪',d:'O padrão deste site: tinta preta, retícula de mangá, painéis com contorno grosso e vermelho de sangue. Letreiro em pincel.',pad:'Retícula e linhas de ação'},
+ {id:'grimorio',nome:'Grimório',k:'呪',d:'O padrão deste site: carvão com textura, vermelho-sangue e títulos em versalete, com a arte do livro em destaque.',pad:'Papel escuro'},
+ {id:'manga',nome:'Mangá Amaldiçoado',k:'呪',d:'Tinta preta, retícula de mangá, painéis com contorno grosso e vermelho de sangue. Letreiro em pincel.',pad:'Retícula e linhas de ação'},
  {id:'washi',nome:'Papel Washi',k:'紙',d:'Papel claro e tinta sumi com vermelho. Pode seguir o claro ou escuro do aparelho.',pad:'Ondas seigaiha'},
  {id:'jujutsu',nome:'Energia Amaldiçoada',k:'呪',d:'Índigo escuro com violeta e azul brilhando devagar, como energia vazando.',pad:'Treliça kagome'},
  {id:'ofuda',nome:'Talismã Ofuda',k:'符',d:'Papel de talismã, tinta preta e selos vermelhos. Sóbrio e fácil de ler.',pad:'Penas de flecha (yabane)'},
@@ -2016,7 +2202,7 @@ const TEMAS=[
  {id:'violeta',nome:'Céu Violeta',k:'星',d:'Preto com roxo e lilás que brilha: estrelas cadentes, brilhos, lótus e vitórias-régias.',pad:'Estrelas cadentes, lótus e vitórias-régias'},
  {id:'contraste',nome:'Alto contraste',k:'視',d:'Preto, branco e amarelo, bordas grossas e sem padrões. Para leitura fácil.',pad:'Sem padrão'},
 ];
-const temaAtual=()=>document.documentElement.getAttribute('data-tema')||'manga';
+const temaAtual=()=>document.documentElement.getAttribute('data-tema')||'grimorio';
 function aplicaTema(id,modo){const el=document.documentElement;el.setAttribute('data-tema',id);carregaFonte(id);
   if(modo!==undefined){try{modo?localStorage.setItem('fm-modo',modo):localStorage.removeItem('fm-modo')}catch(e){}}
   const m=(()=>{try{return localStorage.getItem('fm-modo')||''}catch(e){return ''}})();
@@ -2053,7 +2239,8 @@ main.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');i
   if(!/^(esc|camp|h[A-Z]|tema)/.test(a))return;e.preventDefault();
   if(a==='temaUsar'){aplicaTema(b.dataset.id);render();return}
   if(a==='temaModo'){aplicaTema('washi',b.dataset.v);render();return}
-  if(a==='hNova'){await saveNow();S=blank();queueSave();refreshChars();location.hash='#ficha';return}
+  if(a==='hNova'){await wzComeca();return}
+  if(a==='hIr'){location.hash=b.dataset.h;scrollTo(0,0);return}
   if(a==='hCamp'){location.hash='#campanhas';return}
   if(a==='hAbrir'){const id=b.dataset.id;if(id!==S.id){await saveNow();const f=loadLocal().fichas[id];if(f){S=migrate(f);const all=loadLocal();all.atual=S.id;saveLocal(all)}}refreshChars();location.hash='#ficha';return}
   if(a==='hDup'){await saveNow();const f=(loadLocal().fichas||{})[b.dataset.id]||S;const c=JSON.parse(JSON.stringify(f));c.id=uid();c.nome=(f.nome||'Ficha')+' (cópia)';c.campId='';c.updated=Date.now();S=migrate(c);await saveNow();render();return}
@@ -2169,7 +2356,7 @@ function loadImg(file){const img=new Image(),url=URL.createObjectURL(file);
   img.onerror=()=>status('imagem inválida');img.src=url}
 addEventListener('hashchange',render);
 $('#charSel').addEventListener('change',e=>{const f=loadLocal().fichas?.[e.target.value];if(f){saveNow();S=migrate(f);const all=loadLocal();all.atual=S.id;saveLocal(all);render();refreshChars()}});
-$('#bNew').addEventListener('click',()=>{saveNow();S=blank();queueSave();if(route()!=='ficha')location.hash='#ficha';else render();refreshChars()});
+$('#bNew').addEventListener('click',()=>{wzComeca()});
 $('#bDup').addEventListener('click',()=>{saveNow();const c=JSON.parse(JSON.stringify(S));c.id=uid();c.nome=(S.nome||'Ficha')+' (cópia)';c.campId='';c.updated=Date.now();S=c;queueSave();render();refreshChars()});
 const dlg=$('#dlgIO');
 $('#bIO').addEventListener('click',()=>{$('#ioMsg').textContent='';$('#tImp').value='';dlg.showModal()});
@@ -2399,6 +2586,177 @@ function hbImportar(){const T=S.tec;let n=0;
   HB={itens:[],tec:null,msg:`${n} feitiço(s) importados. Eles estão na lista acima, marcados como homebrew; revise tipo e efeito.`};toast(n+' feitiço(s) importados')}
 document.addEventListener('change',e=>{const t=e.target;if(t.id==='hbFile'&&t.files[0]){lerHomebrew(t.files[0],($('#hbPag')||{}).value);t.value=''}
   else if(t.dataset&&t.dataset.hbk!==undefined){HB.itens[+t.dataset.hbk].ok=t.checked;const b=document.querySelector('[data-act=hbImp]');if(b)b.textContent=`Importar ${HB.itens.filter(f=>f.ok).length} feitiço(s) na ficha`}});
+
+/* ================= CRIAÇÃO GUIADA ================= */
+/* o que é só da criação mora em S.wz: met (método), b (bases por método), ob (bônus de origem já lançado), or/es (origem e especialização escolhidas), vis, fim */
+const CUSTO_AT={8:-2,9:-1,10:0,11:2,12:3,13:4,14:5,15:7},FIXOS=[15,14,13,12,10,8];
+const ATR_TX={FOR:'golpes, Atletismo, carga',DES:'Defesa, iniciativa, armas leves',CON:'vida, Fortitude, Integridade',INT:'Feitiçaria, investigação, Astúcia',SAB:'Percepção, Medicina, Vontade',PRE:'Persuasão, Intimidação, Enganação'};
+const ORIG_TX={'Inato':['inato','Nasceu com a técnica. +2 em um atributo e +1 em outro, um talento e um feitiço a mais.'],'Herdado':['herdado','A técnica vem do sangue. Atributos, perícias e herança mudam conforme o clã.'],'Derivado':['derivado','O poder veio de fora. +2 e +1 em atributos, uma aptidão de Aura e mais atributo ao subir de nível.'],
+ 'Restringido':['restringido','Trocou a energia amaldiçoada por um corpo fora do comum. +1 em Força, Destreza e Constituição e mais 2 pontos físicos.'],'Feto Amaldiçoado Híbrido':['feto','Meio humano, meio maldição. +2 e +1 em atributos e uma característica de anatomia.'],'Sem Técnica':['semtecnica','Compensa com esforço. 4 pontos de atributo e 2 perícias a mais, sem feitiços.'],'Corpo Amaldiçoado Mutante':['corpo','Um boneco que ganhou consciência. 2 pontos de atributo e três núcleos.']};
+const ESP_TX={'Lutador':['lutador','O corpo é a arma: combos, resistência e pancada de perto.'],'Especialista em Combate':['combate','Armas, estilos e posturas para dominar o campo de batalha.'],'Especialista em Técnica':['tecnica','Quem mais tira dos próprios feitiços e tem mais energia.'],'Controlador':['controlador','Luta com invocações e dá ordens do lado de fora do golpe.'],'Suporte':['suporte','Cura, protege e deixa o grupo inteiro melhor.'],'Restringido':['restringido','Sem energia amaldiçoada: estamina, ferramentas e técnicas marciais.']};
+const WZP=()=>[['conceito','Conceito'],['atributos','Atributos'],['especializacao','Especialização'],['pericias','Perícias'],['tecnica',C.restr?'Estilo marcial':'Técnica'],['habilidades','Habilidades'],['final','Final']];
+const wzPasso=()=>{const p=(location.hash.split('?p=')[1]||'').split('&')[0];return WZP().some(x=>x[0]===p)?p:'conceito'};
+const wzSt=()=>S.wz||(S.wz={met:'',b:{},ob:{},or:true,es:true,vis:{},velha:true});
+/* a base 15, 14, 13, 12, 10, 8 já entra pronta: o jogador só troca de lugar */
+function wzNova(){const b=blank();b.nome='';b.wz={met:'fixo',b:{},ob:{},or:false,es:false,vis:{}};ATR.forEach((a,i)=>b.atributos[a].base=FIXOS[i]);return b}
+async function wzComeca(){await saveNow();S=wzNova();wzCat='';wzQ='';queueSave();if(route()==='criar')history.replaceState(null,'','#criar');refreshChars();if(location.hash!=='#criar')location.hash='#criar';else{render();scrollTo(0,0)}}
+
+/* ---------- bônus de origem ---------- */
+function obRegra(){const o=S.origem,k=S.cla;
+  if(o==='Herdado'){if(!k)return null;const d={'Clã Gojo':['INT','SAB'],'Clã Inumaki':['INT','PRE'],'Clã Kamo':['CON','SAB']}[k];return {par:true,de:d||ATR}}
+  if(o==='Restringido')return {pts:2,max:2,de:FIS,fixo:{FOR:1,DES:1,CON:1}};
+  if(o==='Sem Técnica')return {pts:4,max:3,de:ATR};if(o==='Corpo Amaldiçoado Mutante')return {pts:2,max:2,de:ATR};
+  return {par:true,de:ATR}}
+const obSoma=()=>Object.values(wzSt().ob).reduce((a,v)=>a+v,0);
+function obPoe(novo){const w=wzSt();ATR.forEach(a=>{const d=(novo[a]||0)-(w.ob[a]||0);if(d)S.atributos[a].bonus=(+S.atributos[a].bonus||0)+d});w.ob=novo}
+function obZera(){const r=obRegra();obPoe(r&&r.fixo?{...r.fixo}:{})}
+function obHtml(){const r=obRegra(),w=wzSt();
+  if(!r)return `<p>Falta escolher o clã no passo <button class="sm" data-act="wzIr" data-k="conceito">Conceito</button></p>`;
+  const jaTem=ATR.some(a=>(+S.atributos[a].bonus||0)!==(w.ob[a]||0))?'<p class="note">Esta ficha já tem outros bônus lançados. Confira na aba Ficha para não somar duas vezes.</p>':'';
+  if(r.par){const de2=r.de.find(a=>w.ob[a]===2)||'',de1=r.de.find(a=>w.ob[a]===1)||'';
+    const op=(v,fora)=>`<option value="">escolha</option>${r.de.filter(a=>a!==fora).map(a=>`<option value="${a}" ${v===a?'selected':''}>${ATRN[a]}</option>`).join('')}`;
+    return `<div class="row"><label>+2 em<select data-wz="ob2">${op(de2,de1)}</select></label><label>+1 em<select data-wz="ob1">${op(de1,de2)}</select></label></div>${jaTem}`}
+  const fx=r.fixo||{},usado=r.de.reduce((a,k)=>a+(w.ob[k]||0)-(fx[k]||0),0);
+  return `<p>${r.fixo?'Força, Destreza e Constituição já receberam +1. ':''}<b>${usado} de ${r.pts}</b> pontos usados${r.max<r.pts?`, até ${r.max} no mesmo atributo`:''}.</p>
+  <div class="wzapt" style="grid-template-columns:repeat(auto-fit,minmax(110px,1fr))">${r.de.map(a=>{const n=(w.ob[a]||0)-(fx[a]||0);return `<div><small>${ATRN[a]}</small><b>+${w.ob[a]||0}</b><button data-act="wzOb" data-k="${a}" data-n="-1" ${n<=0?'disabled':''} aria-label="Tirar de ${ATRN[a]}">−</button><button data-act="wzOb" data-k="${a}" data-n="1" ${usado>=r.pts||n>=r.max?'disabled':''} aria-label="Somar em ${ATRN[a]}">+</button></div>`}).join('')}</div>${jaTem}`}
+const obOk=()=>{const r=obRegra();return !!r&&obSoma()===(r.par?3:r.pts+(r.fixo?3:0))};
+
+/* ---------- atributos ---------- */
+const wzBase=()=>Object.fromEntries(ATR.map(a=>[a,+S.atributos[a].base||0]));
+const wzCompra=()=>ATR.reduce((a,k)=>a+(CUSTO_AT[+S.atributos[k].base]??0),0);
+function wzMet(m){const w=wzSt();if(m===w.met)return;w.b[w.met||'antes']=wzBase();
+  let b=w.b[m];if(!b)b=m==='fixo'?Object.fromEntries(ATR.map((a,i)=>[a,FIXOS[i]])):m==='compra'?Object.fromEntries(ATR.map(a=>[a,10])):wzRola();
+  w.met=m==='antes'?'':m;ATR.forEach(a=>S.atributos[a].base=b[a])}
+function wzRola(){const u=()=>{const x=new Uint32Array(1);do crypto.getRandomValues(x);while(x[0]>=4294967292);return x[0]%6+1};
+  return Object.fromEntries(ATR.map(a=>{const d=[u(),u(),u(),u()].sort((x,y)=>x-y);return [a,d[1]+d[2]+d[3]]}))}
+/* fixos e rolagem: + e − trocam de lugar com o valor vizinho; compra: gasta pontos */
+function wzAlvo(a,d){const w=wzSt(),v=+S.atributos[a].base||0;
+  if(w.met==='compra'){const n=v+d;return n in CUSTO_AT&&wzCompra()-(CUSTO_AT[v]??0)+CUSTO_AT[n]<=17?{n}:null}
+  if(!w.met)return null;
+  const o=ATR.filter(k=>k!==a&&(d>0?+S.atributos[k].base>v:+S.atributos[k].base<v)).sort((x,y)=>d*(S.atributos[x].base-S.atributos[y].base))[0];return o?{n:+S.atributos[o].base,o}:null}
+function wzAtr(a,d){const t=wzAlvo(a,d);if(!t)return;if(t.o)S.atributos[t.o].base=+S.atributos[a].base;S.atributos[a].base=t.n}
+
+/* ---------- situação de cada passo ---------- */
+function wzOk(p){const w=wzSt(),L=contagens(),f=(...k)=>!L.some(x=>k.includes(x.k)&&x.est==='falta');
+  if(p==='conceito')return !!(S.nome||'').trim()&&!!w.or&&(S.origem!=='Herdado'||!!S.cla);
+  if(p==='atributos')return !!w.or&&(w.velha||!!w.vis.atributos)&&obOk()&&(w.met!=='compra'||wzCompra()===17);
+  if(p==='especializacao')return !!w.es;
+  if(p==='pericias')return !!w.es&&f('per','tr','mest','trm');
+  if(p==='tecnica')return !!w.vis.tecnica&&(C.semTec&&!C.restr||!!(S.tec.nome||'').trim()&&f('feit','marca'));
+  if(p==='habilidades')return !!w.vis.habilidades&&!!w.es&&!L.some(x=>x.est!=='ok'&&!x.ign&&(x.href==='#habilidades'||x.k==='ptapt'));
+  return !!w.fim}
+const wzOnde=x=>x.k==='cla'?'conceito':x.k==='atr'?'atributos':/^(per|mest|tr|trm)$/.test(x.k)?'pericias':/^(feit|marca|refino)$/.test(x.k)?'tecnica':x.href==='#habilidades'||x.k==='ptapt'?'habilidades':'';
+
+/* ---------- telas ---------- */
+const wzHead=(t,d,p)=>`<div class="wzhead"><h2 tabindex="-1" id="wzT">${t}</h2><p>${d}${p?` <span class="pg">Livro, p. ${p}</span>`:''}</p></div>`;
+const wzCard=(act,k,on,img,tx)=>`<button class="wzcard ${on?'on':''}" data-act="${act}" data-k="${esc(k)}" aria-pressed="${!!on}"><span class="wzimg"><img src="img/${img}.webp" alt=""></span><b>${esc(k)}</b><small>${esc(tx)}</small><span class="wztag">Escolhida</span></button>`;
+const wzTraits=L=>L.map(f=>`<p><b>${esc(f.n)}.</b> ${esc(f.d)}</p>`).join('');
+let wzCat='',wzQ='',wzLim=24;
+const WZ={
+conceito(){const w=wzSt(),o=DATA.orig[S.origem],k=DATA.clas[S.cla];
+  return `${wzHead('Quem é essa pessoa?','Nome, imagem e uma ideia já bastam para começar. O resto pode vir depois.',15)}
+  <div class="wzconc"><label class="wzret" for="fImg"><img src="${S.imagem?esc(S.imagem):'img/ret.webp'}" alt="${S.imagem?'Retrato do personagem':'Escolher retrato'}" ${S.imagem?'':'style="opacity:.55"'}><input type="file" id="fImg" accept="image/*" style="position:absolute;inset:0;opacity:0;cursor:pointer" aria-label="Escolher retrato"></label>
+    <div class="wzcampos"><label>Nome${inp('nome','text','data-r="names" placeholder="Como a mesa vai chamar" autocomplete="off"')}</label><label>Jogador${inp('jogador')}</label><label class="larga">Traços de personalidade${ta('reg.tracos')}</label></div></div>
+  <h3 class="wzh">Origem</h3><p>De onde vem o poder do personagem. <span class="pg">Livro, p. 26</span></p>
+  <div class="wzcards">${Object.keys(DATA.orig).map(n=>wzCard('wzOrig',n,w.or&&S.origem===n,'orig-'+(ORIG_TX[n]||['inato'])[0],(ORIG_TX[n]||['',''])[1])).join('')}</div>
+  ${w.or&&o?`<div class="wzdet"><h3>${esc(S.origem)}</h3>${S.origem==='Herdado'?`<label>Clã${sel('cla',[['','Escolha o clã'],...Object.keys(DATA.clas),['Outro','Outro (escreva nas notas)']],'data-wz="cla"')}</label>${k?wzTraits(k.f):'<p>O clã decide os atributos, as perícias e a herança.</p>'}`:wzTraits(o.f)}</div>`:''}`},
+atributos(){const w=wzSt(),m=w.met,g=wzCompra();
+  const tx={fixo:'Distribua 15, 14, 13, 12, 10 e 8 entre os seis atributos.',compra:'Tudo começa em 10. Gaste 17 pontos; baixar para 9 ou 8 devolve pontos.',rolagem:'Cada valor é 4d6 sem o menor dado. Depois é só pôr cada um no lugar.','':'Os valores abaixo vieram da ficha. Escolha um método só se quiser refazer.'}[m];
+  return `${wzHead('Atributos',tx,18)}
+  <div class="wzatr"><div><div class="wzseg" role="group" aria-label="Método">${[...(w.velha?[['antes','Como estava']]:[]),['fixo','Valores fixos'],['compra','Compra por pontos'],['rolagem','Rolagem']].map(([k,l])=>`<button class="${(m||'antes')===k?'on':''}" data-act="wzMet" data-k="${k}" aria-pressed="${(m||'antes')===k}">${l}</button>`).join('')}</div>
+    <div class="wzrows">${ATR.map(a=>`<div class="wzrow"><div><b>${ATRN[a]}</b><small>${ATR_TX[a]}</small></div><button data-act="wzAt" data-k="${a}" data-n="-1" ${wzAlvo(a,-1)?'':'disabled'} aria-label="Diminuir ${ATRN[a]}">−</button><span class="v">${S.atributos[a].base}</span><button data-act="wzAt" data-k="${a}" data-n="1" ${wzAlvo(a,1)?'':'disabled'} aria-label="Aumentar ${ATRN[a]}">+</button><span class="m">${sg(mod(+S.atributos[a].base||0))}</span></div>`).join('')}</div>
+    ${m==='compra'?`<p role="status"><b>${17-g}</b> ${17-g===1?'ponto livre':'pontos livres'} de 17.</p>`:m==='rolagem'?'<p><button data-act="wzRola">Rolar de novo</button></p>':m?'<p class="note" style="color:inherit;opacity:.8">Os botões trocam o valor com o do atributo vizinho.</p>':''}</div>
+    <div class="wzroda" role="img" aria-label="${ATR.map(a=>ATRN[a]+' '+C.at[a]).join(', ')}"><img src="img/atr.webp" alt="">${ATR.map((a,i)=>`<div class="wzn" style="--i:${i}"><b>${C.at[a]}</b><small>${a} ${sg(C.m[a])}</small></div>`).join('')}<span class="wzcap">Com os bônus</span></div></div>
+  <h3 class="wzh">Bônus de origem</h3><p>${w.or?esc(S.origem==='Herdado'&&S.cla?S.cla:S.origem)+'. Já entra na roda e na ficha.':'Escolha a origem primeiro.'}</p><div class="wzdet" style="margin-top:0">${w.or?obHtml():'<button class="sm" data-act="wzIr" data-k="conceito">Escolher a origem</button>'}</div>`},
+especializacao(){const w=wzSt(),c=S.classes[0],e=ESP[c.esp],L=C.restr||w.or&&S.origem==='Restringido'?['Restringido']:Object.keys(ESP).filter(x=>x!=='Restringido');
+  return `${wzHead('Especialização','É como o feiticeiro luta e cresce. Define a vida, a energia e as habilidades de cada nível.',43)}
+  ${L.length===1?'<p>A origem Restringido só segue esta especialização.</p>':''}
+  <div class="wzcards">${L.map(n=>wzCard('wzEsp',n,w.es&&c.esp===n,'esp-'+ESP_TX[n][0],`${ESP_TX[n][1]} ${ESP[n].pv1} PV no 1º nível; ${ESP[n].est?ESP[n].est+' de estamina':ESP[n].pe+' PE'} por nível.`)).join('')}</div>
+  ${w.es?`<div class="wzdet"><h3>${esc(c.esp)}</h3><div class="row"><label>Atributo-chave${sel('classes.0.chave',e.chave.map(a=>[a,ATRN[a]+' ('+sg(C.m[a])+')']),'data-r')}</label><label>Nível inicial${inp('classes.0.nivel','number','min="1" max="20" data-r')}</label></div>
+    <p><b>Testes de resistência:</b> ${e.tr}. <b>Perícias:</b> ${e.per}. <b>Equipamento:</b> ${e.eq}.</p>
+    <h4>O que você já recebe</h4>${(DATA.base[c.esp]||[]).filter(b=>b.l<=(+c.nivel||1)).map(b=>`<details class="regra"><summary>${esc(b.n)} <small>nível ${b.l}</small></summary><p style="white-space:pre-line">${esc(b.d)}</p></details>`).join('')}</div>`:''}`},
+pericias(){const e=S.classes[0].esp,L=contagens(),n=k=>L.find(x=>x.k===k)||{tem:0,deve:0};
+  const p=(g,k,l,s,v)=>{const x=(S[g]||{})[k]||{},q=x.m?'mestre':x.t?'treinada':'sem treino';return `<button class="wzp ${x.m?'m':x.t?'t':''}" data-act="wzPer" data-g="${g}" data-k="${esc(k)}" aria-label="${esc(l)}, ${q}, ${sg(v)}"><b>${esc(l)}</b><small>${esc(s)}</small><span class="v">${sg(v)}</span><i aria-hidden="true">${x.m?'M':x.t?'T':'+'}</i></button>`};
+  return `${wzHead('Perícias e resistências','Toque para treinar, toque de novo para virar mestre e mais uma vez para tirar.',278)}
+  <div class="wzdet" style="margin:0 0 16px"><h3>O que ${esc(e)} treina</h3><p>Perícias: ${ESP[e].per}. Testes de resistência: ${ESP[e].tr}.</p>${S.origem==='Herdado'?`<p>${esc(S.cla||'O clã')} treina mais 2, ou deixa você mestre em 1.</p>`:S.origem==='Sem Técnica'?'<p>Estudos Dedicados treina mais 2 à sua escolha.</p>':''}
+    <p role="status"><b>${n('per').tem} de ${n('per').deve}</b> perícias e <b>${n('tr').tem} de ${n('tr').deve}</b> testes de resistência.</p></div>
+  <div class="wzgrid">${PER.map(([k,a,c])=>p('per',k,k,a+(c?', complementar':''),C.per[k])).join('')}</div>
+  <p>As marcadas com * só podem ser usadas com treino.</p>
+  <h3 class="wzh">Ofícios</h3><p>Escreva o tipo e toque no botão ao lado para treinar.</p>
+  <div class="wzlist">${S.oficios.map((o,i)=>{const k='Ofício#'+i,t=(S.per[k]||{}).t;return `<div class="wzit ${t?'on':''}"><div>${inp('oficios.'+i,'text',`placeholder="ex.: ferreiro" aria-label="Tipo do ofício ${i+1}"`)}</div><button data-act="wzOf" data-k="${k}" aria-pressed="${!!t}">${t?'Treinado '+sg(C.per[k]):'Treinar'}</button></div>`}).join('')}</div>
+  <h3 class="wzh">Testes de resistência</h3><div class="wzgrid" style="margin-top:10px">${TRS.map(([k,a])=>p('tr',k,k,a,C.tr[k])).join('')}</div>`},
+tecnica(){const tm=C.restr;
+  if(C.semTec&&!tm)return `${wzHead('Técnica','Quem é Sem Técnica não tem feitiços. Você usa energia, aptidões e talentos, que ficam no próximo passo.',37)}`;
+  return `${wzHead(tm?'Estilo marcial':'Técnica amaldiçoada',tm?'O Restringido não tem técnica: ele cria um estilo de luta e técnicas marciais.':'Diga o que a técnica é e o que ela faz sem gastar energia. Depois monte os feitiços.',tm?123:196)}
+  <div class="wzdet" style="margin-top:0"><label>Nome${inp('tec.nome','text',`placeholder="${tm?'ex.: Estilo da Lâmina Partida':'ex.: Manipulação de Sangue'}"`)}</label><label style="margin-top:10px">${tm?'Como você luta':'Conceito'}${ta('tec.desc')}</label>${tm?'':`<label style="margin-top:10px">Funcionamento básico${ta('tec.func','O que a técnica faz sem gastar feitiços')}</label>`}</div>
+  <h3 class="wzh">${tm?'Técnicas marciais':'Feitiços'}</h3><p role="status"><b>${nFeitUsados()} de ${C.nFeit}</b>, até o nível ${C.fMax}. Toque em um para editar.</p>
+  <div class="hlist">${S.tec.feiticos.map(feitCard).join('')}</div><p><button class="pri" data-act="addFeit">Adicionar ${tm?'técnica marcial':'feitiço'}</button></p>${tm?'':`<div class="grid" style="margin-top:20px">${prontasHtml()}</div>`}`},
+habilidades(){const esp=S.classes[0].esp,L=contagens().filter(x=>x.href==='#habilidades'&&x.k!=='esc'||x.k==='dad');
+  const cats=[...new Set(ALL.map(h=>h.c))].filter(c=>!(c==='Aptidão Amaldiçoada'&&C.restr)).filter(c=>{const m=c.match(/^(?:Habilidade|Opção) de (.+)$/);return !m||(m[1]==='Origem'?S.origem==='Feto Amaldiçoado Híbrido':S.classes.some(x=>x.esp===m[1]))});
+  const falta=L.find(x=>x.est==='falta'),d=falta?falta.cat||(falta.k==='apt'?'Aptidão Amaldiçoada':cats.includes('Habilidade de '+esp)&&C.N>1?'Habilidade de '+esp:'Talento'):'';if(!cats.includes(wzCat))wzCat=cats.includes(d)?d:cats[0];
+  return `${wzHead('Habilidades','O que a especialização e a origem dão já está na ficha. Aqui você escolhe o resto.',46)}
+  ${C.aptPts?`<h3 class="wzh">Níveis de aptidão</h3><p role="status"><b>${C.aptGasto} de ${C.aptPts}</b> pontos, até 5 em cada. <span class="pg">Livro, p. 173</span></p><div class="wzapt">${APT.map(([k,n])=>`<div><small>${n}</small><b>${+S.aptN[k]||0}</b><button data-act="wzApt" data-k="${k}" data-n="-1" ${+S.aptN[k]?'':'disabled'} aria-label="Diminuir ${n}">−</button><button data-act="wzApt" data-k="${k}" data-n="1" ${C.aptGasto>=C.aptPts||+S.aptN[k]>=5?'disabled':''} aria-label="Aumentar ${n}">+</button></div>`).join('')}</div>`:''}
+  ${L.some(x=>x.deve)?`<h3 class="wzh">Para escolher neste nível</h3><ul class="wzfalta" style="margin-top:10px">${L.filter(x=>x.deve||x.est!=='ok').map(x=>`<li ${x.est==='ok'?'style="border-color:var(--line);background:var(--paper)"':''}><span><b>${esc(x.l)}</b>: ${x.tem} de ${x.deve}${x.est==='over'?', passou do limite':''}</span>${x.est==='falta'?`<button class="sm" data-act="wzCat" data-k="${esc(x.cat||(x.k==='apt'?'Aptidão Amaldiçoada':x.k==='hab'&&C.N>1?'Habilidade de '+esp:x.k==='dad'?'Opção de Restringido':'Talento'))}">Ver opções</button>`:''}</li>`).join('')}</ul>`:'<p>Neste nível você não precisa escolher mais nada.</p>'}
+  ${S.habs.length?`<h3 class="wzh">Escolhidas por você</h3><div class="hlist" style="margin-top:10px">${S.habs.map((h,i)=>habCard(h,{have:true,custo:h.custo,ctl:passivoCtl(h,i),end:`<button class="sm" data-act="rmHab" data-i="${i}" aria-label="Remover ${esc(h.n)}">Remover</button>`})).join('')}</div>`:''}
+  <h3 class="wzh" id="wzLista">Opções do livro</h3>
+  <div class="row" style="margin:10px 0"><label>Lista<select data-wz="cat">${cats.map(c=>`<option ${c===wzCat?'selected':''}>${esc(c)}</option>`).join('')}</select></label><label>Buscar<input id="wzq" class="wzq" style="margin-bottom:0" value="${esc(wzQ)}" placeholder="nome ou texto"></label></div>
+  <div id="wzOps">${wzOps()}</div>`},
+final(){const L=contagens().filter(x=>x.est!=='ok'&&!x.ign),inc=WZP().slice(0,6).filter(([k])=>!wzOk(k));
+  const av=L.map(x=>{const p=wzOnde(x);return `<li><span><b>${esc(x.l)}</b>: ${faltaTxt(x)}</span>${p?`<button class="sm" data-act="wzIr" data-k="${p}">Resolver</button>`:`<button class="sm" data-act="avIr" data-h="${x.href}">Abrir na ficha</button>`}</li>`});
+  inc.filter(([k])=>!L.some(x=>wzOnde(x)===k)).forEach(([k,l])=>av.push(`<li><span><b>${l}</b>: passo incompleto</span><button class="sm" data-act="wzIr" data-k="${k}">Abrir</button></li>`));
+  const tr=Object.entries(S.per||{}).filter(([,p])=>p&&(p.t||p.m)).map(([k,p])=>{const m=k.match(/^Ofício#(\d)/);return (m?'Ofício '+(S.oficios[m[1]]||''):k.replace('*','')).trim()+(p.m?' (mestre)':'')});
+  return `${wzHead(esc(S.nome||'Sem nome'),esc([wzSt().or?S.origem==='Herdado'&&S.cla?'Herdado do '+S.cla:S.origem:'',wzSt().es?S.classes.map(c=>c.esp+' '+c.nivel).join(' / '):''].filter(Boolean).join(', ')))}
+  <div class="wzres"><div><b>Combate</b><p>${C.pvMax} PV, ${C.peMax} ${C.restr?'de estamina':'PE'}<br>Defesa ${C.def}, Atenção ${C.aten}, iniciativa ${sg(C.ini)}<br>Deslocamento ${String(C.desl).replace('.',',')} m</p></div>
+    <div><b>Atributos</b><p>${ATR.map(a=>`${ATRN[a]} ${C.at[a]} (${sg(C.m[a])})`).join('<br>')}</p></div>
+    <div><b>Perícias treinadas</b><p>${esc(tr.join(', '))||'nenhuma'}</p></div>
+    ${C.semTec&&!C.restr?'':`<div><b>${esc(S.tec.nome||(C.restr?'Estilo sem nome':'Técnica sem nome'))}</b><p>${S.tec.feiticos.map(f=>esc(f.n||'sem nome')).join('<br>')||'nenhum feitiço'}</p></div>`}
+    ${S.habs.length?`<div><b>Habilidades</b><p>${S.habs.map(h=>esc(h.n)).join('<br>')}</p></div>`:''}</div>
+  ${av.length?`<h3 class="wzh">Ainda falta</h3><p>Dá para abrir a ficha assim e completar depois: ela continua avisando.</p><ul class="wzfalta">${av.join('')}</ul>`:'<p role="status" style="margin-top:18px"><b>Tudo certo para este nível.</b></p>'}`}
+};
+function wzOps(){const o=F;let L;F={q:wzQ,cat:wzCat,lvl:'meu',only:false,apt:true};try{L=catFilter()}finally{F=o}
+  return `<div class="hlist">${L.slice(0,wzLim).map(h=>{const t=S.habs.findIndex(x=>x.id===h.id);return habCard(h,{have:t>=0,end:t>=0?`<button class="sm" data-act="wzTira" data-k="${esc(h.id)}">Remover</button>`:`<button class="sm pri" data-act="addHab" data-id="${esc(h.id)}">Adicionar</button>`})}).join('')||'<p>Nada encontrado nesta lista para o seu nível.</p>'}</div>${L.length>wzLim?`<p>Mostrando ${wzLim} de ${L.length}. <button data-act="wzMais">Mostrar mais</button></p>`:''}`}
+function vCriar(){wzSt();const p=wzPasso(),P=WZP(),i=P.findIndex(x=>x[0]===p),w=S.wz;
+  const b=(l,v)=>`<span><small>${l}</small><b>${v}</b></span>`,e=w.es;
+  return `<div class="wz" data-passo="${p}"><ol class="wzsteps">${P.map(([k,l])=>{const ok=wzOk(k);return `<li><button class="wzs ${k===p?'on':''} ${ok?'ok':''}" data-act="wzIr" data-k="${k}" ${k===p?'aria-current="step"':''}><i class="wzok" aria-hidden="true">✓</i>${l}${ok?'<span style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden"> (pronto)</span>':''}</button></li>`}).join('')}</ol>
+  ${WZ[p]()}
+  <div class="wznav">${i?`<button data-act="wzIr" data-k="${P[i-1][0]}">Voltar</button>`:`<button data-act="wzFim">Ir direto para a ficha</button>`}${i<P.length-1?`<button class="pri" data-act="wzIr" data-k="${P[i+1][0]}">Próximo: ${P[i+1][1]}</button>`:'<button class="pri" data-act="wzFim" data-ok="1">Abrir a ficha</button>'}</div>
+  <div class="wzbar" aria-label="Resumo">${b('Nível',cv('N',C.N))}${b('PV',e?cv('pvMax',C.pvMax):'–')}${b(C.restr?'Estamina':'PE',e?cv('peMax',C.peMax):'–')}${b('Defesa',cv('def',C.def))}${b('Atenção',cv('aten',C.aten))}${b('CD',e?cv('cd',C.cd):'–')}${b('Treino',cv('tb',sg(C.tb)))}${b('Grau',esc(grauNivel(C.N).replace(' Grau','')))}</div></div>`}
+/* faixa na aba Ficha para retomar a criação */
+const wzRetoma=()=>S.wz&&!S.wz.fim&&!S.wz.velha?`<section class="p c12" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between"><span>A criação guiada desta ficha ainda está aberta.</span><span class="row"><button class="sm" data-act="wzFim" data-ok="1">Dispensar</button><button class="sm pri" data-act="wzVolta">Continuar o passo a passo</button></span></section>`:'';
+
+/* ---------- eventos ---------- */
+/* redesenha sem perder a rolagem nem o foco do teclado */
+function wzRe(b){const sc=scrollY,d=b&&b.dataset,at=d?['act','k','n','g','wz'].filter(x=>d[x]!==undefined).map(x=>`[data-${x}="${CSS.escape(d[x])}"]`).join(''):'';queueSave();render();scrollTo(0,sc);
+  if(at){const x=main.querySelector(at);if(x&&!x.disabled)x.focus({preventScroll:true})}}
+main.addEventListener('click',e=>{const b=e.target.closest('[data-act^="wz"]');if(!b)return;e.preventDefault();const a=b.dataset.act,k=b.dataset.k,n=+b.dataset.n,w=wzSt();
+  if(a==='wzIr'||a==='wzFim'||a==='wzVolta'){const p=wzPasso();if(route()==='criar')w.vis[p]=true;
+    if(a==='wzFim'&&b.dataset.ok)w.fim=true;if(!(S.nome||'').trim()&&a==='wzFim')S.nome='Novo feiticeiro';queueSave();
+    if(a==='wzFim'){refreshChars();if(route()==='ficha')render();else{location.hash='#ficha';scrollTo(0,0)}return}
+    wzLim=24;location.hash='#criar?p='+(a==='wzVolta'?(WZP().find(([x])=>!wzOk(x))||['final'])[0]:k);return}
+  if(a==='wzOrig'){if(S.origem==='Restringido'&&k!=='Restringido'&&S.classes[0].esp==='Restringido'){S.classes[0].esp='Lutador';S.classes[0].chave='FOR';w.es=false}
+    if(S.origem!==k||!w.or){S.origem=k;if(k!=='Herdado')S.cla='';w.or=true;if(k==='Restringido'){S.classes=[{...S.classes[0],esp:'Restringido',chave:S.classes[0].chave||'FOR'}];w.es=true}obZera()}}
+  else if(a==='wzEsp'){const c=S.classes[0];c.esp=k;w.es=true;if(!ESP[k].chave.includes(c.chave))c.chave=[...ESP[k].chave].sort((x,y)=>C.at[y]-C.at[x])[0]}
+  else if(a==='wzMet')wzMet(k);else if(a==='wzAt')wzAtr(k,n);else if(a==='wzRola'){const r=wzRola();ATR.forEach(x=>S.atributos[x].base=r[x])}
+  else if(a==='wzOb')obPoe({...w.ob,[k]:Math.max(0,(w.ob[k]||0)+n)});
+  else if(a==='wzPer'){const g=S[b.dataset.g],x=g[k]=g[k]||{};if(x.m){x.m=false;x.t=false}else if(x.t)x.m=true;else x.t=true}
+  else if(a==='wzOf'){const x=S.per[k]=S.per[k]||{};x.t=!x.t;if(!x.t)x.m=false}
+  else if(a==='wzApt')S.aptN[k]=Math.max(0,Math.min(5,(+S.aptN[k]||0)+n));
+  else if(a==='wzCat'){wzCat=k;wzQ='';wzLim=24;render();const t=$('#wzLista');if(t)t.scrollIntoView({block:'start'});return}
+  else if(a==='wzMais'){wzLim+=24;$('#wzOps').innerHTML=wzOps();return}
+  else if(a==='wzTira'){const i=S.habs.findIndex(h=>h.id===k);if(i>=0)S.habs.splice(i,1)}
+  else return;wzRe(b)});
+main.addEventListener('change',e=>{const t=e.target,z=t.dataset.wz;if(!z)return;const w=wzSt();
+  if(z==='cla')obZera();else if(z==='cat'){wzCat=t.value;wzLim=24}
+  else if(z==='ob2'||z==='ob1'){const q=z==='ob2'?2:1,o={};for(const a in w.ob)if(w.ob[a]&&w.ob[a]!==q)o[a]=w.ob[a];if(t.value)o[t.value]=q;obPoe(o)}
+  wzRe(t)});
+main.addEventListener('input',e=>{if(e.target.id==='wzq'){wzQ=e.target.value;wzLim=24;$('#wzOps').innerHTML=wzOps()}});
+/* ao trocar de passo: topo da página, passo e aba ativos à vista no celular */
+let wzUlt='';
+function wzPos(r){const k=r+(r==='criar'?wzPasso():'');const novo=k!==wzUlt;wzUlt=k;
+  for(const el of document.querySelectorAll('#nav a.on,.wzs.on')){const c=el.closest('#nav,.wzsteps');c.scrollLeft+=el.getBoundingClientRect().left-c.getBoundingClientRect().left-(c.clientWidth-el.offsetWidth)/2}
+  if(novo&&r==='criar'){scrollTo(0,0);const t=$('#wzT');if(t)t.focus({preventScroll:true})}}
+/* fechar ou recarregar a página antes dos 0,7 s não perde a última mudança */
+addEventListener('pagehide',()=>{if(!S||!saveT)return;const f=(loadLocal().fichas||{})[S.id];if(!f||(S.updated||0)>(f.updated||0))saveNow()});
 start();
 }
 </script>
